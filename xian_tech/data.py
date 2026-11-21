@@ -181,16 +181,9 @@ TECHNOLOGY_TRACKS = [
         "points": [
             "Deterministic execution and clear operational boundaries",
             "Observability-first metrics, structured logs, and tracing adapters",
-            "Deployment and recovery flows suited to real operators",
+            "Replay from genesis or restore a verified full node-store snapshot",
         ],
-        "code_sample": (
-            "# Node configuration\n"
-            "xian_node = Node(\n"
-            "    network='mainnet',\n"
-            "    state_sync=True,\n"
-            "    metrics=True\n"
-            ")"
-        ),
+        "code_sample": "# Check a local node\nxian node health localnet-1",
     },
     {
         "title": "Secure Upgrades",
