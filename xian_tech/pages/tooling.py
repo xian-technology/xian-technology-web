@@ -58,7 +58,7 @@ result = xian.send_tx(
 )
 print(f"Success: {bool(result.receipt and result.receipt.success)}")"""
 SDK_BDS_STATE_QUERY = """query QueryState {
-  allStates(condition: {key: "currency.balances:some_address"}) {
+  allStates(first: 1, condition: {key: "currency.balances:some_address"}) {
     edges {
       node {
         key
@@ -69,6 +69,7 @@ SDK_BDS_STATE_QUERY = """query QueryState {
 }"""
 SDK_BDS_EVENTS_QUERY = """query TransferEventQuery {
   allEvents(
+    first: 50
     filter: {dataIndexed: {contains: {to: "some_address"}}}
     condition: {event: "Transfer"}
   ) {
