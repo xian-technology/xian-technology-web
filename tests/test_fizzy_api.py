@@ -1,3 +1,6 @@
+from contextlib import nullcontext
+from types import SimpleNamespace
+
 import pytest
 
 from xian_tech import fizzy_api
@@ -20,7 +23,7 @@ def test_pagination_cycle_stops_before_repeated_request(monkeypatch):
     def request(*args):
         calls.append(args[3])
         assert len(calls) < 3, "unbounded pagination cycle"
-        return [{"id": 1}], {"Link": '<https://tasks.example/1/cards>; rel="next"'}
+        return [{"id": 1}], {"Link": '<https://tasks.example/1/cards>; rel="next"'}, args[3]
 
     monkeypatch.setattr(fizzy_api, "_request_json", request)
     with pytest.raises(ValueError, match="cycle"):
@@ -46,7 +49,8 @@ def test_relative_links_and_lowercase_headers(monkeypatch):
 
     def request(base, account, token, path, params):
         calls.append(path)
-        return ([{"id": len(calls)}], {"link": '<?page=2>; rel="next"'} if len(calls) == 1 else {})
+        headers = {"link": '<?page=2>; rel="next"'} if len(calls) == 1 else {}
+        return [{"id": len(calls)}], headers, path
 
     monkeypatch.setattr(fizzy_api, "_request_json", request)
     assert fizzy_api.get_paginated("https://tasks.example", "1", "secret", "/cards") == [
@@ -56,13 +60,45 @@ def test_relative_links_and_lowercase_headers(monkeypatch):
     assert calls == ["https://tasks.example/1/cards", "https://tasks.example/1/cards?page=2"]
 
 
+def test_relative_next_link_follows_the_effective_redirect_url(monkeypatch):
+    calls = []
+    first_url = "https://tasks.example/1/cards"
+    effective_url = "https://tasks.example/1/board/cards"
+
+    def open_request(request, *, timeout):
+        calls.append(request.full_url)
+        if request.full_url == first_url:
+            response = SimpleNamespace(
+                read=lambda: b'[{"id": 1}]',
+                headers={"Link": '<?page=2>; rel="next"'},
+                geturl=lambda: effective_url,
+            )
+        else:
+            assert request.full_url == f"{effective_url}?page=2"
+            response = SimpleNamespace(
+                read=lambda: b'[{"id": 2}]',
+                headers={},
+                geturl=lambda: request.full_url,
+            )
+        return nullcontext(response)
+
+    monkeypatch.setattr(
+        fizzy_api, "build_opener", lambda handler: SimpleNamespace(open=open_request)
+    )
+    assert fizzy_api.get_paginated("https://tasks.example", "1", "token", "/cards") == [
+        {"id": 1},
+        {"id": 2},
+    ]
+    assert calls == [first_url, f"{effective_url}?page=2"]
+
+
 def test_page_limit_stops_endless_distinct_links(monkeypatch):
     calls = []
     monkeypatch.setattr(fizzy_api, "MAX_PAGES", 2)
 
     def request(*args):
         calls.append(args[3])
-        return [], {"Link": f'<?page={len(calls) + 1}>; rel="next"'}
+        return [], {"Link": f'<?page={len(calls) + 1}>; rel="next"'}, args[3]
 
     monkeypatch.setattr(fizzy_api, "_request_json", request)
     with pytest.raises(ValueError, match="page limit"):

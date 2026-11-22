@@ -204,3 +204,10 @@ def limiter_from_env() -> ContactRateLimiter:
 def trusted_proxy_hops_from_env() -> int:
     raw = os.getenv("CONTACT_TRUSTED_PROXY_HOPS", "").strip()
     return int(raw) if raw.isdigit() else 0
+
+
+def submission_cooldown_from_env() -> int:
+    try:
+        return int(os.environ["CONTACT_SUBMISSION_COOLDOWN_SECONDS"])
+    except (ValueError, KeyError):
+        return 30

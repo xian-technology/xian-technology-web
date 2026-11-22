@@ -2,7 +2,13 @@ from typing import Any
 
 import reflex as rx
 
-from ..components.common import icon_watermark_hover_card, linked_heading, page_layout, section
+from ..components.common import (
+    icon_watermark_hover_card,
+    link_icon,
+    linked_heading,
+    page_layout,
+    section,
+)
 from ..theme import (
     ACCENT,
     ACCENT_GLOW,
@@ -323,7 +329,7 @@ def _team_card(member: dict[str, Any]) -> rx.Component:
             rx.hstack(
                 *[
                     rx.link(
-                        rx.icon(tag=social["icon"], size=18),
+                        link_icon(social["icon"], 18),
                         href=social["href"],
                         is_external=True,
                         color=TEXT_MUTED,

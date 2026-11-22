@@ -215,6 +215,18 @@ def text_with_inline_code(text: str, **text_kwargs: Any) -> rx.Component:
     return rx.text(*parts, **text_kwargs)
 
 
+_LINK_ICON_TAGS = {
+    "github": "git_fork",
+    "linkedin": "briefcase_business",
+    "twitter": "at_sign",
+    "youtube": "circle_play",
+}
+
+
+def link_icon(tag: str, size: int) -> rx.Component:
+    return rx.icon(tag=_LINK_ICON_TAGS.get(tag, tag), size=size)
+
+
 def section_action_links(
     links: list[SectionActionLink],
     *,
@@ -234,7 +246,7 @@ def section_action_links(
         show_label = link.get("show_label", True)
         show_label_from = link.get("show_label_from", "md")
 
-        link_children: list[rx.Component] = [rx.icon(tag=icon, size=link.get("icon_size", 18))]
+        link_children: list[rx.Component] = [link_icon(icon, link.get("icon_size", 18))]
         if show_label:
             label_display: Any = "inline"
             if show_label_from != "base":
@@ -1638,12 +1650,14 @@ def footer() -> rx.Component:
                             rx.link(
                                 rx.icon(tag="mail", size=20),
                                 href="mailto:info@xian.technology",
+                                aria_label="Email",
                                 color=TEXT_PRIMARY,
                                 _hover={"color": ACCENT},
                             ),
                             rx.link(
                                 rx.icon(tag="message_square_text", size=20),
                                 href="/contact",
+                                aria_label="Contact form",
                                 color=TEXT_PRIMARY,
                                 _hover={"color": ACCENT},
                             ),
@@ -1653,8 +1667,9 @@ def footer() -> rx.Component:
                         rx.text("Follow", size="3", weight="bold", color=TEXT_PRIMARY),
                         rx.hstack(
                             rx.link(
-                                rx.icon(tag="github", size=20),
+                                link_icon("github", 20),
                                 href="https://github.com/xian-technology",
+                                aria_label="GitHub",
                                 is_external=True,
                                 color=TEXT_PRIMARY,
                                 _hover={"color": ACCENT},
@@ -1662,20 +1677,23 @@ def footer() -> rx.Component:
                             rx.link(
                                 rx.icon(tag="send", size=20),
                                 href="https://t.me/xian_technology",
+                                aria_label="Telegram",
                                 is_external=True,
                                 color=TEXT_PRIMARY,
                                 _hover={"color": ACCENT},
                             ),
                             rx.link(
-                                rx.icon(tag="twitter", size=20),
+                                link_icon("twitter", 20),
                                 href="https://x.com/xian_technology",
+                                aria_label="X",
                                 is_external=True,
                                 color=TEXT_PRIMARY,
                                 _hover={"color": ACCENT},
                             ),
                             rx.link(
-                                rx.icon(tag="youtube", size=20),
+                                link_icon("youtube", 20),
                                 href="https://www.youtube.com/xian-technology",
+                                aria_label="YouTube",
                                 is_external=True,
                                 color=TEXT_PRIMARY,
                                 _hover={"color": ACCENT},

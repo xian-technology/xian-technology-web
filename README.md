@@ -87,7 +87,8 @@ contact-form delivery; the static site renders without them.
 | `CONTACT_RATE_GLOBAL_WINDOW_SECONDS`    | Window for the global contact limit                                         | `3600`                         |
 | `CONTACT_TRUSTED_PROXY_HOPS`            | Reverse proxies in front of the app; selects the client address from `X-Forwarded-For` (0 = socket peer) | `0`                            |
 
-Non-finite rate-limit values use the listed defaults.
+Non-finite rate-limit values use the listed defaults. An invalid contact
+cooldown uses the default of 30 seconds.
 
 `rxconfig.py` exposes:
 

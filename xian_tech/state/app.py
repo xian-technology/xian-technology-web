@@ -14,6 +14,7 @@ from ..contact_guard import (
     contact_email_error,
     contact_message_error,
     limiter_from_env,
+    submission_cooldown_from_env,
     trusted_proxy_hops_from_env,
     validate_contact_submission,
 )
@@ -458,7 +459,7 @@ class State(rx.State):
         self.contact_submission_inflight = True
         yield
 
-        cooldown_seconds = int(os.getenv("CONTACT_SUBMISSION_COOLDOWN_SECONDS", "30"))
+        cooldown_seconds = submission_cooldown_from_env()
         now = time.time()
         if self.contact_cooldown_remaining > 0:
             remaining = self.contact_cooldown_remaining

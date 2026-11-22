@@ -71,7 +71,7 @@ def _request_json(
     token: str,
     path: str,
     params: dict[str, Any] | None = None,
-) -> tuple[Any, dict[str, str]]:
+) -> tuple[Any, dict[str, str], str]:
     url = _build_url(base_url, account_slug, path)
     if params:
         url += "?" + urlencode(params, doseq=True)
@@ -87,7 +87,7 @@ def _request_json(
         with build_opener(_SameOriginRedirect(base_url)).open(req, timeout=30) as resp:
             body = resp.read()
             payload = json.loads(body) if body else None
-            return payload, dict(resp.headers)
+            return payload, dict(resp.headers), resp.geturl()
     except HTTPError as exc:
         body = exc.read().decode("utf-8", errors="ignore")
         raise RuntimeError(f"Fizzy API error {exc.code}: {body}") from exc
@@ -114,13 +114,13 @@ def get_paginated(
         if len(seen) >= MAX_PAGES:
             raise ValueError("Fizzy pagination page limit exceeded")
         seen.add(next_url)
-        data, headers = _request_json(base_url, account_slug, token, next_url, None)
+        data, headers, page_url = _request_json(base_url, account_slug, token, next_url, None)
         if isinstance(data, list):
             results.extend(item for item in data if isinstance(item, dict))
         link = _parse_link_next(
             next((value for key, value in headers.items() if key.lower() == "link"), None)
         )
-        next_url = urljoin(next_url, link) if link else ""
+        next_url = urljoin(page_url, link) if link else ""
     return results
 
 
@@ -130,7 +130,7 @@ def get_board_columns(
     token: str,
     board_id: str,
 ) -> list[dict[str, Any]]:
-    data, _ = _request_json(base_url, account_slug, token, f"/boards/{board_id}/columns")
+    data, _, _ = _request_json(base_url, account_slug, token, f"/boards/{board_id}/columns")
     if isinstance(data, list):
         return [item for item in data if isinstance(item, dict)]
     return []

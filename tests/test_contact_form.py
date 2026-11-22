@@ -145,3 +145,16 @@ def test_submission_is_ignored_while_one_is_in_flight_or_cooling_down(monkeypatc
     assert cooling.contact_error == "Please wait 12 seconds before sending another message."
     assert cooling.contact_submission_inflight is False
     assert sent == []
+
+
+def test_invalid_cooldown_setting_uses_default_without_locking_contact_form(monkeypatch):
+    sent = []
+    monkeypatch.setenv("CONTACT_SUBMISSION_COOLDOWN_SECONDS", "NaN")
+    monkeypatch.setattr(app_state, "send_contact_email", lambda *a, **k: sent.append(a))
+    state = make_state("198.51.100.10")
+
+    submit(state, FORM)
+
+    assert len(sent) == 1
+    assert state.contact_cooldown_remaining == 30
+    assert state.contact_submission_inflight is False
