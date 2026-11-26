@@ -30,7 +30,7 @@ Styling & Typography
 - Button variants use `rx.button(..., variant="outline", size="3")`; pass `_hover` dicts for interactive states.  
   
 State & Data Management  
-- Define state in subclasses of `rx.State` when interactivity is required; keep them in `xian_tech/state.py` if expanded.  
+- Define state in subclasses of `rx.State`. The existing state modules live in `xian_tech/state/`.
 - Use `@rx.var` for derived values; methods invoked from events (on_click, on_change) should mutate state attributes explicitly.  
 - For static marketing sections, prefer simple constants/lists and pure component factories to avoid unnecessary state.  
   
