@@ -6,7 +6,6 @@ from typing import Any, Iterable
 
 from .data import (
     CORE_COMPONENTS,
-    ECOSYSTEM_INITIATIVES,
     TECHNOLOGY_TRACKS,
     _slugify,
 )
@@ -51,14 +50,6 @@ def _normalize_entry(entry: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _normalize_sections(sections: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
-    return [_normalize_entry(section) for section in sections]
-
-
-def _normalize_entries(entries: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
-    return [_normalize_entry(entry) for entry in entries]
-
-
 def _ensure_unique_ids(entries: Iterable[dict[str, Any]]) -> None:
     seen: set[str] = set()
     duplicates: set[str] = set()
@@ -87,9 +78,7 @@ def _discover_page_sections() -> list[dict[str, Any]]:
 
 
 def _build_search_entries() -> list[dict[str, Any]]:
-    entries: list[dict[str, Any]] = []
-    page_sections = _discover_page_sections()
-    entries.extend(_normalize_sections(page_sections))
+    entries = _discover_page_sections()
 
     for track in TECHNOLOGY_TRACKS:
         entries.append(
@@ -115,33 +104,6 @@ def _build_search_entries() -> list[dict[str, Any]]:
             "href": "/contracting",
             "external": False,
             "keywords": ["Get started", "Terminal prompt", "Documentation"],
-        }
-    )
-
-    for item in ECOSYSTEM_INITIATIVES:
-        entries.append(
-            {
-                "id": f"ecosystem-{_slugify(item['title'])}",
-                "title": item["title"],
-                "subtitle": item["description"],
-                "category": "Developers",
-                "badge": "Program",
-                "href": "/ecosystem",
-                "external": False,
-                "keywords": item["links"],
-            }
-        )
-
-    entries.append(
-        {
-            "id": "ecosystem-partner",
-            "title": "Partner With Us",
-            "subtitle": "Collaboration pathways for researchers, builders, and educators.",
-            "category": "Developers",
-            "badge": "CTA",
-            "href": "/ecosystem",
-            "external": False,
-            "keywords": ["Request partnership", "Collaboration"],
         }
     )
 
@@ -192,7 +154,7 @@ def _build_search_entries() -> list[dict[str, Any]]:
             }
         )
 
-    entries = _normalize_entries(entries)
+    entries = [_normalize_entry(entry) for entry in entries]
     _ensure_unique_ids(entries)
     return entries
 

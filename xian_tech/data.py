@@ -208,36 +208,6 @@ TECHNOLOGY_TRACKS = [
     },
 ]
 
-ECOSYSTEM_INITIATIVES = [
-    {
-        "title": "Research Guild",
-        "icon": "microscope",
-        "description": (
-            "Collaborative working group dedicated to provable correctness, type-safe "
-            "smart contract patterns, and cryptographic resilience."
-        ),
-        "links": ["Research papers", "Technical specifications", "Formal verification"],
-    },
-    {
-        "title": "Builder Studio",
-        "icon": "construction",
-        "description": (
-            "Hands-on support for teams shipping production dApps on Xian Network, "
-            "from architecture reviews to on-call debugging."
-        ),
-        "links": ["Architecture review", "Code audits", "Performance optimization"],
-    },
-    {
-        "title": "Education Program",
-        "icon": "book_open",
-        "description": (
-            "Curriculum, workshops, and tooling walkthroughs that help Python engineers "
-            "become confident blockchain developers in weeks, not months."
-        ),
-        "links": ["Getting started guide", "Video tutorials", "Live workshops"],
-    },
-]
-
 COMMUNITY_STREAMS = [
     {
         "title": "Contract Uplift Missions",
@@ -267,7 +237,6 @@ __all__ = [
     "CORE_COMPONENTS",
     "BDS_COMPONENTS",
     "COMMUNITY_STREAMS",
-    "ECOSYSTEM_INITIATIVES",
     "NAV_LINKS",
     "NOTEWORTHY_QUOTES",
     "SITE_URL",
