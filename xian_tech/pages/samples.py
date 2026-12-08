@@ -85,16 +85,12 @@ def send_and_confirm(recipient: str, amount: int | str) -> dict:
 
     # Submit transfer transaction.
     submit = xian.send(amount=amount, to_address=recipient)
-    if not submit.submitted or submit.accepted is False:
+    if submit.admission == "rejected" or not submit.submitted:
         raise RuntimeError(submit.message or "submit failed")
 
-    # If no hash is returned, forward submit response as-is.
-    tx_hash = submit.tx_hash
-    if not tx_hash:
-        return submit.response
-
-    # Otherwise wait for final tx resolution.
-    return wait_for_tx(xian, tx_hash)
+    if not submit.tx_hash:
+        raise RuntimeError("No transaction hash was returned. Confirm on-chain before retrying.")
+    return wait_for_tx(xian, submit.tx_hash)
 
 
 # Example usage.
@@ -124,16 +120,12 @@ async def transfer_with_confirmation(recipient: str, amount: int | str) -> dict:
     async with XianAsync(NODE_URL, wallet=wallet, config=XianClientConfig(vm_profile="xian_vm_v2")) as client:
         # Broadcast transfer.
         submit = await client.send(amount=amount, to_address=recipient)
-        if not submit.submitted or submit.accepted is False:
+        if submit.admission == "rejected" or not submit.submitted:
             raise RuntimeError(submit.message or "submit failed")
 
-        # Return immediate response if hash is unavailable.
-        tx_hash = submit.tx_hash
-        if not tx_hash:
-            return submit.response
-
-        # Otherwise wait for a final success/fail result.
-        return await wait_for_tx(client, tx_hash)
+        if not submit.tx_hash:
+            raise RuntimeError("No transaction hash was returned. Confirm on-chain before retrying.")
+        return await wait_for_tx(client, submit.tx_hash)
 
 
 # Example usage.
@@ -207,16 +199,12 @@ async def send_and_confirm_ws(recipient: str, amount: int | str) -> tuple[bool, 
     # Submit via HTTP RPC and confirm via websocket events.
     async with XianAsync(NODE_HTTP, wallet=wallet, config=XianClientConfig(vm_profile="xian_vm_v2")) as client:
         submit = await client.send(amount=amount, to_address=recipient)
-        if not submit.submitted or submit.accepted is False:
+        if submit.admission == "rejected" or not submit.submitted:
             raise RuntimeError(submit.message or "submit failed")
 
-        # If no hash is available, treat submission as accepted.
-        tx_hash = submit.tx_hash
-        if not tx_hash:
-            return (True, "submitted without tx hash")
-
-        # Block until we receive this tx event.
-        return await wait_for_tx_event(tx_hash)
+        if not submit.tx_hash:
+            raise RuntimeError("No transaction hash was returned. Confirm on-chain before retrying.")
+        return await wait_for_tx_event(submit.tx_hash)
 
 
 # Example usage.
@@ -291,8 +279,10 @@ submit = xian.send_tx(
     chi=chi,
     wait_for_tx=True,
 )
-if submit.receipt is None or not submit.receipt.success:
-    raise RuntimeError(submit.receipt.message if submit.receipt else "submit failed")
+if not submit.finalized or submit.receipt is None:
+    raise RuntimeError(submit.message or "No execution receipt was available")
+if not submit.receipt.success:
+    raise RuntimeError(submit.receipt.message or "Transaction failed")
 
 print(
     {
