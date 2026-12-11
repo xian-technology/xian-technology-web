@@ -13,6 +13,7 @@ from xian_tech.pages.samples import SCENARIO_TRANSFER_WS_TRACKING
 def sample(monkeypatch, request):
     messages = asyncio.Queue()
     acknowledged = False
+    funded_wallet = object()
 
     async def receive():
         nonlocal acknowledged
@@ -48,6 +49,7 @@ def sample(monkeypatch, request):
 
     @asynccontextmanager
     async def client(*args, **kwargs):
+        assert kwargs["wallet"] is funded_wallet
         yield SimpleNamespace(send=send)
 
     monkeypatch.setitem(sys.modules, "websockets", SimpleNamespace(connect=connect))
@@ -63,9 +65,9 @@ def sample(monkeypatch, request):
     monkeypatch.setitem(
         sys.modules, "xian_py.transaction", SimpleNamespace(decode_str=lambda text: text)
     )
-    namespace = {}
-    exec(SCENARIO_TRANSFER_WS_TRACKING.split("# Example usage.", 1)[0], namespace)
-    return namespace
+    namespace = {"__name__": "transfer_sample"}
+    exec(SCENARIO_TRANSFER_WS_TRACKING, namespace)
+    return namespace["send_and_confirm_ws"], funded_wallet
 
 
 @pytest.mark.parametrize(
@@ -78,4 +80,5 @@ def sample(monkeypatch, request):
     indirect=["sample"],
 )
 def test_websocket_transfer_tracks_a_commit_during_submission(sample, expected):
-    assert asyncio.run(sample["send_and_confirm_ws"]("recipient", 5)) == expected
+    send_and_confirm, wallet = sample
+    assert asyncio.run(send_and_confirm(wallet, "recipient", 5)) == expected

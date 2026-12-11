@@ -59,10 +59,11 @@ SEARCH_SECTIONS = [
     },
 ]
 
-SCENARIO_TRANSFER_SYNC = '''from xian_py import Wallet, Xian, XianClientConfig
+SCENARIO_TRANSFER_SYNC = '''from os import environ
 
-# Node RPC endpoint.
-NODE_URL = "http://node-ip:26657"
+from xian_py import Wallet, Xian, XianClientConfig
+
+NODE_URL = environ.get("XIAN_NODE_URL", "http://127.0.0.1:37000")
 
 
 def wait_for_tx(xian: Xian, tx_hash: str, timeout_seconds: int = 45) -> dict:
@@ -78,9 +79,7 @@ def wait_for_tx(xian: Xian, tx_hash: str, timeout_seconds: int = 45) -> dict:
     return receipt.raw
 
 
-def send_and_confirm(recipient: str, amount: int | str) -> dict:
-    # Build wallet + sync client for this workflow.
-    wallet = Wallet()
+def send_and_confirm(wallet: Wallet, recipient: str, amount: int | str) -> dict:
     xian = Xian(NODE_URL, wallet=wallet, config=XianClientConfig(vm_profile="xian_vm_v2"))
 
     # Submit transfer transaction.
@@ -93,15 +92,18 @@ def send_and_confirm(recipient: str, amount: int | str) -> dict:
     return wait_for_tx(xian, submit.tx_hash)
 
 
-# Example usage.
-result = send_and_confirm("recipient_address", 5)
-print(result)'''
+# Example usage with the funded localnet account.
+if __name__ == "__main__":
+    wallet = Wallet(private_key=environ["XIAN_DEV_PRIVATE_KEY"])
+    result = send_and_confirm(wallet, environ["XIAN_DEV_RECIPIENT"], 5)
+    print(result)'''
 
 SCENARIO_TRANSFER_ASYNC = '''import asyncio
+from os import environ
+
 from xian_py import Wallet, XianAsync, XianClientConfig
 
-# Node RPC endpoint.
-NODE_URL = "http://node-ip:26657"
+NODE_URL = environ.get("XIAN_NODE_URL", "http://127.0.0.1:37000")
 
 
 async def wait_for_tx(client: XianAsync, tx_hash: str, timeout_seconds: int = 45) -> dict:
@@ -113,9 +115,7 @@ async def wait_for_tx(client: XianAsync, tx_hash: str, timeout_seconds: int = 45
     return receipt.raw
 
 
-async def transfer_with_confirmation(recipient: str, amount: int | str) -> dict:
-    wallet = Wallet()
-
+async def transfer_with_confirmation(wallet: Wallet, recipient: str, amount: int | str) -> dict:
     # Reuse a single async client session for submit + polling.
     async with XianAsync(NODE_URL, wallet=wallet, config=XianClientConfig(vm_profile="xian_vm_v2")) as client:
         # Broadcast transfer.
@@ -128,18 +128,22 @@ async def transfer_with_confirmation(recipient: str, amount: int | str) -> dict:
         return await wait_for_tx(client, submit.tx_hash)
 
 
-# Example usage.
-print(asyncio.run(transfer_with_confirmation("recipient_address", 5)))'''
+# Example usage with the funded localnet account.
+if __name__ == "__main__":
+    wallet = Wallet(private_key=environ["XIAN_DEV_PRIVATE_KEY"])
+    print(asyncio.run(transfer_with_confirmation(wallet, environ["XIAN_DEV_RECIPIENT"], 5)))'''
 
 SCENARIO_TRANSFER_WS_TRACKING = '''import asyncio
 import json
+from os import environ
+
 import websockets
 
 from xian_py import Wallet, XianAsync, XianClientConfig
 from xian_py.transaction import decode_str
 
 # HTTP and websocket endpoints for the same node.
-NODE_HTTP = "http://node-ip:26657"
+NODE_HTTP = environ.get("XIAN_NODE_URL", "http://127.0.0.1:37000").rstrip("/")
 NODE_WS = NODE_HTTP.replace("http://", "ws://").replace("https://", "wss://") + "/websocket"
 
 
@@ -200,9 +204,7 @@ async def wait_for_tx_event(ws, tx_hash: str, timeout_seconds: int = 45) -> tupl
             return (success, detail if detail != "None" else "")
 
 
-async def send_and_confirm_ws(recipient: str, amount: int | str) -> tuple[bool, object]:
-    wallet = Wallet()
-
+async def send_and_confirm_ws(wallet: Wallet, recipient: str, amount: int | str) -> tuple[bool, object]:
     # Subscribe before submitting so an immediate commit is captured.
     async with websockets.connect(NODE_WS, ping_interval=20, ping_timeout=30) as ws:
         await subscribe_to_tx_events(ws)
@@ -219,18 +221,22 @@ async def send_and_confirm_ws(recipient: str, amount: int | str) -> tuple[bool, 
             raise TimeoutError(f"Timed out confirming {submit.tx_hash}. Look it up before retrying.") from error
 
 
-# Example usage.
-print(asyncio.run(send_and_confirm_ws("recipient_address", 5)))'''
+# Example usage with the funded localnet account.
+if __name__ == "__main__":
+    wallet = Wallet(private_key=environ["XIAN_DEV_PRIVATE_KEY"])
+    print(asyncio.run(send_and_confirm_ws(wallet, environ["XIAN_DEV_RECIPIENT"], 5)))'''
 
 SCENARIO_CONTRACT_GUARDRAILS = '''from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from os import environ
+
 from xian_runtime_types.decimal import ContractingDecimal
 from xian_py import Wallet, Xian, XianClientConfig, chi_to_supply
 
-NODE_URL = "http://node-ip:26657"
+NODE_URL = environ.get("XIAN_NODE_URL", "http://127.0.0.1:37000")
 
-# Wallet + client setup.
-wallet = Wallet()
+# Use a funded localnet account.
+wallet = Wallet(private_key=environ["XIAN_DEV_PRIVATE_KEY"])
 xian = Xian(NODE_URL, wallet=wallet, config=XianClientConfig(vm_profile="xian_vm_v2"))
 
 # Swap simulation target + acceptance threshold.
@@ -282,7 +288,8 @@ if simulated_tokens_out < EXPECTED_MIN_OUT:
     )
 
 # 3) Supply the simulated chi plus the SDK's fixed 2-chi margin, which absorbs
-#    a transaction that lands in between (execution charges only chi used).
+#    a transaction that lands in between. Paid execution also charges half
+#    of the unused budget.
 chi = chi_to_supply(int(simulation["chi_used"]))
 submit = xian.send_tx(
     DEX_CONTRACT,
