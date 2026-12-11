@@ -248,7 +248,7 @@ HIGHLIGHTS = [
         "title": "Standalone & portable",
         "icon": "plug",
         "body": (
-            "The contracting library can run independently and could integrate with other node systems—not just CometBFT—"
+            "The contracting library can run independently and integrate with other node systems "
             "or power entirely different use cases."
         ),
         "detail": (

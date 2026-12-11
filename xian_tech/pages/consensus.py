@@ -20,36 +20,36 @@ from ..theme import (
 
 SEARCH_SECTIONS = [
     {
-        "title": "CometBFT Consensus",
-        "subtitle": "Byzantine fault-tolerant replication with a language-agnostic ABCI interface.",
+        "title": "Malachite Consensus",
+        "subtitle": "Byzantine fault-tolerant agreement and certified block history.",
         "category": "Technology",
         "badge": "Page",
         "href": "/consensus",
-        "keywords": ["CometBFT", "Consensus", "ABCI", "BFT"],
+        "keywords": ["Malachite", "Consensus", "ABCI", "BFT"],
     },
     {
-        "title": "Language-agnostic application layer",
-        "subtitle": "ABCI lets the application be written in any language while CometBFT handles consensus.",
+        "title": "Application boundary",
+        "subtitle": "The consensus node and Xian application communicate over a private Unix socket.",
         "category": "Technology",
         "badge": "Section",
         "href": "/consensus",
         "keywords": ["ABCI", "Application", "Language-agnostic"],
     },
     {
-        "title": "ABCI execution flow",
-        "subtitle": "CheckTx, FinalizeBlock, and Commit coordinate validation and state changes.",
+        "title": "Block execution flow",
+        "subtitle": "The application executes the decided block and commits the resulting state.",
         "category": "Technology",
         "badge": "Section",
         "href": "/consensus",
         "keywords": ["CheckTx", "FinalizeBlock", "Commit"],
     },
     {
-        "title": "Security and extensibility",
-        "subtitle": "ABCI++ hooks and evidence handling for advanced consensus workflows.",
+        "title": "Validator security",
+        "subtitle": "Validators sign proposals and votes with dedicated consensus keys.",
         "category": "Technology",
         "badge": "Section",
         "href": "/consensus",
-        "keywords": ["ABCI++", "Evidence", "Validators"],
+        "keywords": ["Evidence", "Validators", "Signing"],
     },
     {
         "title": "How it works",
@@ -63,14 +63,7 @@ SEARCH_SECTIONS = [
 
 
 def consensus_page() -> rx.Component:
-    """CometBFT consensus overview."""
-    def info_card(title: str, body: str, icon: str = "circle_help") -> rx.Component:
-        return icon_watermark_hover_card(
-            rx.heading(title, size="5", color=TEXT_PRIMARY, weight="bold"),
-            rx.text(body, size="3", color=TEXT_MUTED, line_height="1.7"),
-            icon=icon,
-            padding="2.25rem",
-        )
+    """Malachite consensus overview."""
 
     def choice_card(title: str, body: str, icon: str) -> rx.Component:
         return icon_watermark_hover_card(
@@ -105,8 +98,8 @@ def consensus_page() -> rx.Component:
                 ),
                 rx.text(
                     "Network consensus keeps all validators aligned on one ordered history so blocks are finalized "
-                    "predictably and every node sees the same state. CometBFT provides this foundation for Xian, giving "
-                    "us a reliable, fast consensus core to build Python-first applications on top of.",
+                    "predictably and every node sees the same state. Malachite coordinates proposals and votes, relays "
+                    "pending transactions, and synchronizes certified decisions between peers.",
                     size="4",
                     color=TEXT_MUTED,
                     width="100%",
@@ -120,12 +113,11 @@ def consensus_page() -> rx.Component:
             section_panel(
                 rx.vstack(
                     rx.flex(
-                        linked_heading("CometBFT", size="6", color=TEXT_PRIMARY, weight="bold"),
+                        linked_heading("Malachite", size="6", color=TEXT_PRIMARY, weight="bold"),
                         section_action_links(
                             [
-                                {"label": "Repo", "icon": "github", "href": "https://github.com/cometbft/cometbft"},
-                                {"label": "DeepWiki", "icon": "brain", "href": "https://deepwiki.com/cometbft/cometbft"},
-                                {"label": "Docs", "icon": "book_open", "href": "https://github.com/cometbft/cometbft/tree/v0.40.0/docs"},
+                                {"label": "Node source", "icon": "github", "href": "https://github.com/xian-technology/xian-abci/tree/main/malachite-node"},
+                                {"label": "Consensus guide", "icon": "book_open", "href": "https://docs.xian.technology/concepts/consensus"},
                             ]
                         ),
                         direction={"base": "column", "md": "row"},
@@ -135,10 +127,9 @@ def consensus_page() -> rx.Component:
                         width="100%",
                     ),
                     rx.text(
-                        "CometBFT provides Byzantine fault-tolerant state machine replication and delivers the same ordered "
-                        "transaction log to every non-faulty node. It separates consensus from the application state via ABCI, "
-                        "so Xian can use its Python contracting engine while relying on a proven consensus core. "
-                        "CometBFT itself is implemented in Go for performance, while Xian keeps the user-facing stack in Python.",
+                        "The Rust node establishes an ordered history through Byzantine fault-tolerant consensus. "
+                        "The Xian application executes the same decided block on each node. A private Unix socket "
+                        "connects the two processes.",
                         size="3",
                         color=TEXT_MUTED,
                         line_height="1.7",
@@ -155,29 +146,14 @@ def consensus_page() -> rx.Component:
                         "shield",
                     ),
                     choice_card(
-                        "Scalability",
-                        "CometBFT is designed for high throughput and is reported to reach thousands of TPS; real results depend on the application and configuration.",
+                        "Certified history",
+                        "Replicas synchronize certified decisions and expose committed blocks and receipts by height.",
                         "layers",
                     ),
                     choice_card(
-                        "Interoperability",
-                        "ABCI enables application-specific chains, and the Cosmos ecosystem uses CometBFT to connect independent networks.",
-                        "link",
-                    ),
-                    choice_card(
-                        "Fast finality",
-                        "Blocks finalize in seconds once more than two-thirds precommit, delivering deterministic settlement without reorgs.",
+                        "Deterministic finality",
+                        "A valid commit carries precommits from strictly more than two-thirds of voting power.",
                         "bolt",
-                    ),
-                    choice_card(
-                        "Developer freedom",
-                        "ABCI lets developers write chain logic in their language of choice while CometBFT handles consensus and networking.",
-                        "code",
-                    ),
-                    choice_card(
-                        "Modernized Tendermint",
-                        "CometBFT is the fork and successor to Tendermint Core, continuing the design with efficiency improvements for today’s networks.",
-                        "satellite",
                     ),
                     columns={
                         "base": "repeat(1, minmax(0, 1fr))",
@@ -187,58 +163,6 @@ def consensus_page() -> rx.Component:
                     spacing="4",
                     width="100%",
                     align="stretch",
-                ),
-                subsection(
-                    "Properties",
-                    rx.text(
-                        "Additionally, the following properties make CometBFT the perfect choice for us. "
-                        "They reinforce reliability, help the network stay consistent under load, and keep the "
-                        "consensus layer predictable so the Python application layer can stay focused on contracts.",
-                        size="3",
-                        color=TEXT_MUTED,
-                        line_height="1.7",
-                        width="100%",
-                    ),
-                    rx.grid(
-                        choice_card(
-                            "BFT replication",
-                            "CometBFT keeps every non-faulty node on the same ordered transaction log and tolerates Byzantine failures below one-third of the validator set.",
-                            "shield",
-                        ),
-                        choice_card(
-                            "Consensus engine + ABCI",
-                            "The consensus engine is decoupled from the application via ABCI, so the state machine can be written in any language.",
-                            "link",
-                        ),
-                        choice_card(
-                            "Mempool validation",
-                            "CheckTx validates incoming transactions and only relays valid ones to peers before they enter consensus.",
-                            "check",
-                        ),
-                        choice_card(
-                            "Multi-connection ABCI",
-                            "CometBFT maintains multiple ABCI connections (mempool, consensus, snapshot, and query) to keep responsibilities separated.",
-                            "layers",
-                        ),
-                        choice_card(
-                            "Instant finality",
-                            "Blocks finalize deterministically—no probabilistic forks or reorgs once a block is committed.",
-                            "bolt",
-                        ),
-                        choice_card(
-                            "Light client protocol",
-                            "CometBFT specifies a light client protocol for securely verifying the latest state without running a full node.",
-                            "satellite",
-                        ),
-                        columns={
-                            "base": "repeat(1, minmax(0, 1fr))",
-                            "md": "repeat(2, minmax(0, 1fr))",
-                            "lg": "repeat(3, minmax(0, 1fr))",
-                        },
-                        spacing="4",
-                        width="100%",
-                        align="stretch",
-                    ),
                 ),
                 subsection(
                     "How it works",
@@ -251,14 +175,6 @@ def consensus_page() -> rx.Component:
                         color=TEXT_MUTED,
                         line_height="1.7",
                         width="100%",
-                    ),
-                    rx.image(
-                        src="/cometbft.png",
-                        alt="CometBFT consensus flow diagram",
-                        width="100%",
-                        max_width="960px",
-                        border_radius="12px",
-                        align_self="center",
                     ),
                 ),
             ),

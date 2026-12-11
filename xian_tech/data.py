@@ -45,10 +45,10 @@ NAV_LINKS = [
         "label": "Technology",
         "href": "/consensus",
         "children": [
-            {"label": "Consensus", "href": "/consensus", "description": "CometBFT backbone securing the network."},
+            {"label": "Consensus", "href": "/consensus", "description": "Malachite consensus and certified block history."},
             {"label": "Contracting", "href": "/contracting", "description": "Python-native smart contracts and patterns."},
             {"label": "Node & Network", "href": "/node-network", "description": "Running nodes and bootstrapping networks."},
-            {"label": "ABCI", "href": "/abci", "description": "Python ABCI app bridging consensus and execution."},
+            {"label": "Application", "href": "/abci", "description": "The boundary between consensus and execution."},
             {"label": "Data Service & Tooling", "href": "/tooling", "description": "SDKs, integrations, and developer utilities."},
             {"label": "Roadmap", "href": "/roadmap", "description": "Milestones and upcoming work across the stack."},
         ],
@@ -78,13 +78,13 @@ NAV_LINKS = [
 
 CORE_COMPONENTS = [
     {
-        "title": "CometBFT Consensus Engine",
-        "description": "Battle-tested consensus infrastructure underpinning programmable Xian networks.",
+        "title": "Malachite Consensus",
+        "description": "Validator agreement, deterministic finality, and certified block history.",
         "href": "/consensus",
         "icon": "satellite",
     },
     {
-        "title": "Python ABCI for CometBFT",
+        "title": "Xian Application",
         "description": "The node application that connects consensus, deterministic execution, queries, and operational services.",
         "href": "/abci",
         "icon": "link",

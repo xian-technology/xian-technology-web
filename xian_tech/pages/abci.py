@@ -20,49 +20,42 @@ from ..theme import (
 
 SEARCH_SECTIONS = [
     {
-        "title": "ABCI (Application Blockchain Interface)",
-        "subtitle": "The interface between CometBFT consensus and the Xian application layer.",
+        "title": "The Xian Application Boundary",
+        "subtitle": "The interface between Malachite consensus and the Xian application.",
         "category": "Technology",
         "badge": "Page",
         "href": "/abci",
-        "keywords": ["ABCI", "CometBFT", "Application", "FinalizeBlock", "Commit"],
+        "keywords": ["ABCI", "Malachite", "Application", "FinalizeBlock", "Commit"],
     },
     {
-        "title": "Language-agnostic interface",
-        "subtitle": "ABCI lets the application be written in any language while CometBFT handles consensus.",
+        "title": "Private application socket",
+        "subtitle": "A versioned Unix socket connects the two node processes.",
         "category": "Technology",
         "badge": "Section",
         "href": "/abci",
-        "keywords": ["ABCI", "Language-agnostic", "Interface"],
+        "keywords": ["ABCI", "Socket", "Interface"],
     },
     {
         "title": "Execution pipeline",
-        "subtitle": "CheckTx, FinalizeBlock, and Commit define the core ABCI flow.",
+        "subtitle": "Admission, execution, and persistence have distinct responsibilities.",
         "category": "Technology",
         "badge": "Section",
         "href": "/abci",
         "keywords": ["CheckTx", "FinalizeBlock", "Commit"],
     },
     {
-        "title": "ABCI++ hooks",
-        "subtitle": "PrepareProposal, ProcessProposal, ExtendVote, and VerifyVoteExtension add richer consensus hooks.",
+        "title": "Consistent checkpoints",
+        "subtitle": "The node publishes a committed height after both processes agree on it.",
         "category": "Technology",
         "badge": "Section",
         "href": "/abci",
-        "keywords": ["ABCI++", "PrepareProposal", "ProcessProposal", "ExtendVote"],
+        "keywords": ["Checkpoint", "Commit", "Recovery"],
     },
 ]
 
 
 def abci_page() -> rx.Component:
-    """Python ABCI overview."""
-    def info_card(title: str, body: str, icon: str = "circle_help") -> rx.Component:
-        return icon_watermark_hover_card(
-            rx.heading(title, size="5", color=TEXT_PRIMARY, weight="bold"),
-            rx.text(body, size="3", color=TEXT_MUTED, line_height="1.7"),
-            icon=icon,
-            padding="2.25rem",
-        )
+    """Xian application overview."""
 
     def choice_card(title: str, body: str, icon: str) -> rx.Component:
         return icon_watermark_hover_card(
@@ -78,14 +71,6 @@ def abci_page() -> rx.Component:
             padding="2rem",
         )
 
-    def bullet(text: str) -> rx.Component:
-        return rx.hstack(
-            rx.icon(tag="check", size=18, color=ACCENT),
-            rx.text(text, size="3", color=TEXT_MUTED, line_height="1.7"),
-            spacing="3",
-            align_items="center",
-        )
-
     return page_layout(
         section(
             rx.vstack(
@@ -97,17 +82,16 @@ def abci_page() -> rx.Component:
                     border_radius="8px",
                 ),
                 rx.heading(
-                    "ABCI - Application Blockchain Interface",
+                    "The Xian Application Boundary",
                     size="8",
                     color=TEXT_PRIMARY,
                     line_height="1.15",
                     weight="bold",
                 ),
                 rx.text(
-                    "ABCI is the precise interface between the CometBFT consensus engine and the application logic "
-                    "of an app-specific blockchain. It keeps consensus language-agnostic, so teams can build a full "
-                    "custom chain in the programming language that fits their project—Xian uses Python for its execution "
-                    "layer, validation, and contract logic.",
+                    "A Xian node runs Malachite consensus and the Xian application in separate processes. "
+                    "A versioned private Unix socket carries transaction admission, proposal checks, block "
+                    "execution, and state queries.",
                     size="4",
                     color=TEXT_MUTED,
                     width="100%",
@@ -121,12 +105,12 @@ def abci_page() -> rx.Component:
             section_panel(
                 rx.vstack(
                         rx.flex(
-                            linked_heading("ABCI", size="6", color=TEXT_PRIMARY, weight="bold"),
+                            linked_heading("Xian Application", size="6", color=TEXT_PRIMARY, weight="bold"),
                             section_action_links(
                                 [
                                     {"label": "Repo", "icon": "github", "href": "https://github.com/xian-technology/xian-abci"},
                                     {"label": "DeepWiki", "icon": "brain", "href": "https://deepwiki.com/xian-technology/xian-abci"},
-                                    {"label": "Docs", "icon": "book_open", "href": "https://docs.xian.technology/"},
+                                    {"label": "Application guide", "icon": "book_open", "href": "https://docs.xian.technology/concepts/abci"},
                                 ]
                             ),
                             direction={"base": "column", "md": "row"},
@@ -136,9 +120,9 @@ def abci_page() -> rx.Component:
                             width="100%",
                         ),
                         rx.text(
-                            "CometBFT calls into the ABCI app to validate transactions, execute blocks, and persist state. "
-                            "That ABCI app is the chain’s logic program, and in Xian it bridges consensus hooks to Python "
-                            "contract execution and state transitions.",
+                            "The application validates inputs, executes the decided transaction sequence with the "
+                            "native Xian VM, and persists the resulting state in LMDB. The public node RPC keeps "
+                            "the familiar abci_query method for current state, simulation, and optional indexed reads.",
                             size="3",
                             color=TEXT_MUTED,
                             line_height="1.7",
@@ -150,34 +134,19 @@ def abci_page() -> rx.Component:
                     ),
                 rx.grid(
                     choice_card(
-                        "Mempool validation (CheckTx)",
-                        "CometBFT validates incoming transactions with CheckTx and only relays valid ones to peers before consensus.",
+                        "Transaction admission",
+                        "The node checks signed bytes before queuing and relaying a transaction.",
                         "check",
                     ),
                     choice_card(
-                        "FinalizeBlock execution",
-                        "FinalizeBlock executes the decided block and returns transaction results in a single method.",
+                        "Decided block execution",
+                        "The application stages execution and returns transaction results, validator updates, and the next application root.",
                         "bolt",
                     ),
                     choice_card(
-                        "Commit + state commitment",
-                        "Commit persists the state and returns a cryptographic commitment that is placed into the next block header.",
+                        "Committed checkpoint",
+                        "The node advances its RPC head once the block history and application state agree on the checkpoint.",
                         "shield",
-                    ),
-                    choice_card(
-                        "ABCI 2.0 (ABCI++) hooks",
-                        "PrepareProposal and ProcessProposal let the application shape and validate proposals; ExtendVote and VerifyVoteExtension attach and verify application data on votes.",
-                        "code",
-                    ),
-                    choice_card(
-                        "FinalizeBlock unifies execution",
-                        "ABCI 2.0 coalesces BeginBlock, DeliverTx, and EndBlock into FinalizeBlock to simplify the execution pipeline.",
-                        "layers",
-                    ),
-                    choice_card(
-                        "Multiple ABCI connections",
-                        "CometBFT opens separate ABCI connections for mempool validation, consensus execution, snapshots, and queries.",
-                        "link",
                     ),
                     columns={
                         "base": "repeat(1, minmax(0, 1fr))",
@@ -189,24 +158,14 @@ def abci_page() -> rx.Component:
                     align="stretch",
                 ),
                 subsection(
-                    "How it works",
+                    "Recovering an interrupted commit",
                     rx.text(
-                        "CometBFT proposes and finalizes blocks, then calls into the ABCI app so the application can "
-                        "validate transactions, execute state transitions, and return results. ABCI keeps consensus and "
-                        "application logic cleanly separated, while allowing the application to be written in any language—"
-                        "including Xian’s Python execution layer.",
+                        "On startup, a pending checkpoint lets the consensus process finish or verify an interrupted "
+                        "application commit before serving the new height.",
                         size="3",
                         color=TEXT_MUTED,
                         line_height="1.7",
                         width="100%",
-                    ),
-                    rx.image(
-                        src="/abci.png",
-                        alt="ABCI flow diagram",
-                        width="100%",
-                        max_width="960px",
-                        border_radius="12px",
-                        align_self="center",
                     ),
                 ),
             ),

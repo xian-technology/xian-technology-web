@@ -20,12 +20,13 @@ from ..theme import (
     TEXT_PRIMARY,
 )
 
-SETUP_FLOW_COMMANDS = """git clone https://github.com/xian-technology/xian-node.git
-cd xian-node
-make setup
-make <profile>-build
-make <profile>-up
-make init"""
+SETUP_FLOW_COMMANDS = """uv sync --project xian-cli --frozen
+cargo build --locked --release --manifest-path xian-abci/malachite-node/Cargo.toml
+uv run --project xian-cli xian network localnet init --home ./malachite-dev
+uv run --project xian-cli xian network localnet start --home ./malachite-dev
+uv run --project xian-cli xian network localnet status --home ./malachite-dev"""
+
+NODE_DOCS = "https://docs.xian.technology/node/"
 
 SEARCH_SECTIONS = [
     {
@@ -38,19 +39,19 @@ SEARCH_SECTIONS = [
     },
     {
         "title": "Quickstart",
-        "subtitle": "Minimal bootstrap flow to get a node profile running.",
+        "subtitle": "Build the native node and start a local Malachite network.",
         "category": "Technology",
         "badge": "Section",
         "href": "/node-network",
-        "keywords": ["Quickstart", "Docker", "Compose", "Setup"],
+        "keywords": ["Quickstart", "Malachite", "Localnet", "Setup"],
     },
     {
-        "title": "Node Profiles",
-        "subtitle": "Core node, Core + BDS, and Core dev mode at a glance.",
+        "title": "Node Roles",
+        "subtitle": "Local development, validators, and archival replicas.",
         "category": "Technology",
         "badge": "Section",
         "href": "/node-network",
-        "keywords": ["Core node", "BDS", "Dev mode", "Makefile"],
+        "keywords": ["Validator", "Replica", "BDS", "Localnet"],
     },
     {
         "title": "Operations Checklist",
@@ -81,7 +82,7 @@ def node_network_page() -> rx.Component:
             align_items="center",
         )
 
-    def stack_card(title: str, body: str, command: str, icon: str) -> rx.Component:
+    def role_card(title: str, body: str, icon: str) -> rx.Component:
         return icon_watermark_hover_card(
             rx.flex(
                 hover_icon_chip(icon, size=22),
@@ -91,7 +92,6 @@ def node_network_page() -> rx.Component:
                 spacing="3",
             ),
             rx.text(body, size="3", color=TEXT_MUTED, line_height="1.7"),
-            command_block(command),
             icon=icon,
             padding="2rem",
             content_spacing="4",
@@ -115,8 +115,7 @@ def node_network_page() -> rx.Component:
                     line_height="1.2",
                 ),
                 rx.text(
-                    "Operational guidance for running Xian nodes: build the stack, configure the network, and keep "
-                    "the chain healthy with repeatable Docker + Makefile flows.",
+                    "Run a native Malachite localnet, prepare a validator, or operate a replica for client traffic.",
                     size="4",
                     color=TEXT_MUTED,
                     line_height="1.7",
@@ -133,9 +132,8 @@ def node_network_page() -> rx.Component:
                         linked_heading("Node Setup", size="6", color=TEXT_PRIMARY, weight="bold"),
                         section_action_links(
                             [
-                                {"label": "Repo", "icon": "github", "href": "https://github.com/xian-technology/xian-node"},
-                                {"label": "DeepWiki", "icon": "brain", "href": "https://deepwiki.com/xian-technology/xian-node"},
-                                {"label": "Docs", "icon": "book_open", "href": "https://docs.xian.technology/"},
+                                {"label": "Stack repo", "icon": "github", "href": "https://github.com/xian-technology/xian-stack"},
+                                {"label": "Node guide", "icon": "book_open", "href": NODE_DOCS},
                             ]
                         ),
                         direction={"base": "column", "md": "row"},
@@ -145,9 +143,8 @@ def node_network_page() -> rx.Component:
                         width="100%",
                     ),
                     rx.text(
-                        "The xian-node repository ships a Docker Compose stack and Makefile shortcuts for running Xian core, "
-                        "optional BDS services, and a resettable dev network. Use the quickstart to bootstrap the stack, then "
-                        "choose the profile that matches how you want to run the chain.",
+                        "A Xian node pairs the Malachite consensus process with the Xian application. Development networks "
+                        "run native processes. The deployment playbooks manage prepared nodes on Linux.",
                         size="3",
                         color=TEXT_MUTED,
                         line_height="1.7",
@@ -158,22 +155,19 @@ def node_network_page() -> rx.Component:
                     width="100%",
                 ),
                 rx.grid(
-                    stack_card(
-                        "Core node",
-                        "Build and boot a production-style core node with the core compose profile.",
-                        "make core-build\nmake core-up\nmake init",
+                    role_card(
+                        "Validator",
+                        "Runs a consensus signer with its own durable signing state. Keep validator RPC private.",
                         "server",
                     ),
-                    stack_card(
-                        "Core + BDS",
-                        "Run core alongside the BDS services defined in docker-compose.core.bds.yaml.",
-                        "make core-bds-build\nmake core-bds-up\nmake init",
+                    role_card(
+                        "Replica",
+                        "Serves client RPC and can retain complete block history or run the optional BDS index.",
                         "database",
                     ),
-                    stack_card(
-                        "Core dev mode",
-                        "Run a resettable chain for fast local iteration, repeatable testing, and safe config experimentation.",
-                        "make core-dev-build\nmake core-dev-up\nmake init",
+                    role_card(
+                        "Localnet",
+                        "Creates fresh genesis and keys for a development network and runs its nodes on loopback.",
                         "flask_conical",
                     ),
                     columns={"base": "1", "lg": "3"},
@@ -184,20 +178,13 @@ def node_network_page() -> rx.Component:
                 subsection(
                     "Setup Flow",
                     rx.text(
-                        "Use this high-level flow to bootstrap the repository and start one profile. "
-                        "Pick the profile command from the cards above based on your target environment.",
+                        "Prepare the sibling checkouts from the ",
+                        rx.link("localnet guide", href=f"{NODE_DOCS}malachite-localnet", color=ACCENT, is_external=True),
+                        " and run these commands from the workspace root.",
                         size="3",
                         color=TEXT_MUTED,
                         line_height="1.7",
                     ),
-                    rx.vstack(
-                        bullet("Install Docker and Docker Compose."),
-                        bullet("Clone `xian-node`, then run `make setup` once."),
-                        bullet("Start one profile (`core`, `core-bds`, or `core-dev`) and initialize it."),
-                        spacing="2",
-                        align_items="start",
-                    ),
-                    rx.text("Command template:", size="3", color=TEXT_PRIMARY, weight="bold"),
                     command_block(SETUP_FLOW_COMMANDS),
                 ),
                 subsection(
@@ -210,17 +197,15 @@ def node_network_page() -> rx.Component:
                         line_height="1.7",
                     ),
                     rx.vstack(
-                        bullet("Confirm containers are healthy with `docker ps` and container logs."),
-                        bullet("Track chain process output using `pm2 logs --lines 1000`."),
-                        bullet("Keep required RPC and P2P ports open (`26656`, `26657`)."),
-                        bullet("If startup fails, restart the profile and clear stale Docker resources."),
+                        bullet("Read `/ready` and `/status` on the reported RPC URL."),
+                        bullet("Inspect process logs with `xian network localnet logs --home ./malachite-dev --node 0`."),
+                        bullet("Stop the local network with `xian network localnet stop --home ./malachite-dev`."),
                         spacing="2",
                         align_items="start",
                     ),
                 ),
             ),
-        )
-        ,
+        ),
         section(
             section_panel(
                 rx.vstack(
@@ -242,9 +227,8 @@ def node_network_page() -> rx.Component:
                         width="100%",
                     ),
                     rx.text(
-                        "Agents can now run and manage Xian nodes end-to-end. The Agent Node Skill packages the exact "
-                        "steps for provisioning, configuration, and operations so assistants can safely help bootstrap "
-                        "mainnet/testnet nodes and keep them healthy.",
+                        "Use the workspace node skill with the current deployment and localnet guides for provisioning, "
+                        "configuration, and operational checks.",
                         size="3",
                         color=TEXT_MUTED,
                         line_height="1.7",

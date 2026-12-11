@@ -604,7 +604,7 @@ def about_page() -> rx.Component:
     )
     technology = _term_card(
         "Xian Technology",
-        "The software stack combining CometBFT consensus, a custom Python ABCI, the Python contracting engine, and tooling.",
+        "The software stack combining Malachite consensus, the Xian application and contract VM, and developer tooling.",
     )
     network = _network_card(
         "Xian Network",

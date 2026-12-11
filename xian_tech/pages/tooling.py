@@ -1110,9 +1110,8 @@ def tooling_page() -> rx.Component:
                                 align_items="center",
                             ),
                             rx.text(
-                                "Covers node operations via xian-stack: joining mainnet/testnet, creating networks, "
-                                "validator and BDS node setup, monitoring, CometBFT configuration, and Docker "
-                                "deployment basics.",
+                                "Workspace guidance for node setup, validator and replica operations, BDS, and monitoring. "
+                                "Use the current Xian node documentation for Malachite deployment procedures.",
                                 size="3",
                                 color=TEXT_MUTED,
                                 line_height="1.7",

@@ -79,7 +79,7 @@ FAQ_ITEMS = [
             (
                 "Lamden was discontinued in 2023 due largely to financial constraints. Xian was created by Lamden community "
                 "developers (Duelingbenjos, Endogen, and Crosschainer) to continue advancing the contracting engine, but "
-                "they replaced Lamden's custom node with CometBFT, which now anchors the Xian Technology stack."
+                "they initially replaced Lamden's custom node with CometBFT. Current Xian nodes use Malachite consensus."
             ),
         ],
     },

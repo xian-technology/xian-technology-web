@@ -36,9 +36,9 @@ app.add_page(
     image=SOCIAL_PREVIEW_IMAGE_URL,
     meta=HOME_SOCIAL_META,
 )
-app.add_page(consensus_page, route="/consensus", title="CometBFT Consensus")
+app.add_page(consensus_page, route="/consensus", title="Malachite Consensus")
 app.add_page(contracting_page, route="/contracting", title="Contracting")
-app.add_page(abci_page, route="/abci", title="ABCI for CometBFT")
+app.add_page(abci_page, route="/abci", title="The Xian Application Boundary")
 app.add_page(tooling_page, route="/tooling", title="Tooling & Integrations")
 app.add_page(developers_page, route="/developers", title="Developer Hub")
 app.add_page(about_page, route="/about", title="About the Foundation")
