@@ -150,26 +150,31 @@ def _hashes_from_event(events: dict) -> list[str]:
     return [item.upper() for item in hashes if item]
 
 
-async def wait_for_tx_event(tx_hash: str, timeout_seconds: int = 45) -> tuple[bool, str]:
-    tx_hash = tx_hash.upper()
-
-    # Subscribe to chain tx events over websocket.
-    async with websockets.connect(NODE_WS, ping_interval=20, ping_timeout=30) as ws:
-        await ws.send(
-            json.dumps(
-                {
-                    "jsonrpc": "2.0",
-                    "method": "subscribe",
-                    "id": 1,
-                    "params": {"query": "tm.event='Tx'"},
-                }
-            )
-        )
-
+async def subscribe_to_tx_events(ws) -> None:
+    await ws.send(json.dumps({
+        "jsonrpc": "2.0",
+        "method": "subscribe",
+        "id": 1,
+        "params": {"query": "tm.event='Tx'"},
+    }))
+    async with asyncio.timeout(10):
         while True:
-            # Wait for the next event frame and decode payload.
-            raw = await asyncio.wait_for(ws.recv(), timeout=timeout_seconds)
-            message = json.loads(raw)
+            message = json.loads(await ws.recv())
+            if message.get("id") != 1:
+                continue
+            if "error" in message:
+                raise RuntimeError(f"Tx subscription failed: {message['error']}")
+            if message.get("result") == {}:
+                return
+
+
+async def wait_for_tx_event(ws, tx_hash: str, timeout_seconds: int = 45) -> tuple[bool, object]:
+    tx_hash = tx_hash.upper()
+    async with asyncio.timeout(timeout_seconds):
+        while True:
+            message = json.loads(await ws.recv())
+            if "error" in message:
+                raise RuntimeError(f"Tx subscription for {tx_hash} failed: {message['error']}")
             result = message.get("result", {})
             events = result.get("events", {})
 
@@ -178,12 +183,14 @@ async def wait_for_tx_event(tx_hash: str, timeout_seconds: int = 45) -> tuple[bo
                 continue
 
             # Parse tx execution result.
-            tx_result = result.get("data", {}).get("value", {}).get("TxResult", {}).get("result", {})
+            tx_result = result.get("data", {}).get("value", {}).get("TxResult", {}).get("result")
+            if not isinstance(tx_result, dict):
+                raise RuntimeError(f"Tx event for {tx_hash} did not include an execution result")
             encoded = tx_result.get("data")
 
-            # Some responses only expose code/log.
+            # CometBFT can omit the zero code on success.
             if not encoded:
-                success = tx_result.get("code", 1) == 0
+                success = tx_result.get("code", 0) == 0
                 return (success, tx_result.get("log", "no tx detail"))
 
             # Decode structured tx result payload.
@@ -193,18 +200,23 @@ async def wait_for_tx_event(tx_hash: str, timeout_seconds: int = 45) -> tuple[bo
             return (success, detail if detail != "None" else "")
 
 
-async def send_and_confirm_ws(recipient: str, amount: int | str) -> tuple[bool, str]:
+async def send_and_confirm_ws(recipient: str, amount: int | str) -> tuple[bool, object]:
     wallet = Wallet()
 
-    # Submit via HTTP RPC and confirm via websocket events.
-    async with XianAsync(NODE_HTTP, wallet=wallet, config=XianClientConfig(vm_profile="xian_vm_v2")) as client:
-        submit = await client.send(amount=amount, to_address=recipient)
-        if submit.admission == "rejected" or not submit.submitted:
-            raise RuntimeError(submit.message or "submit failed")
+    # Subscribe before submitting so an immediate commit is captured.
+    async with websockets.connect(NODE_WS, ping_interval=20, ping_timeout=30) as ws:
+        await subscribe_to_tx_events(ws)
+        async with XianAsync(NODE_HTTP, wallet=wallet, config=XianClientConfig(vm_profile="xian_vm_v2")) as client:
+            submit = await client.send(amount=amount, to_address=recipient)
+            if submit.admission == "rejected" or not submit.submitted:
+                raise RuntimeError(submit.message or "submit failed")
 
         if not submit.tx_hash:
             raise RuntimeError("No transaction hash was returned. Confirm on-chain before retrying.")
-        return await wait_for_tx_event(submit.tx_hash)
+        try:
+            return await wait_for_tx_event(ws, submit.tx_hash)
+        except TimeoutError as error:
+            raise TimeoutError(f"Timed out confirming {submit.tx_hash}. Look it up before retrying.") from error
 
 
 # Example usage.
@@ -665,9 +677,9 @@ def samples_page() -> rx.Component:
                         ),
                         rx.vstack(
                             _ordered_step_item(1, "Create wallet + client once per workflow."),
-                            _ordered_step_item(2, "Submit via `send` and require a successful response."),
-                            _ordered_step_item(3, "If a hash exists, poll `get_tx` until success/fail/timeout."),
-                            _ordered_step_item(4, "Retry only while status is unresolved, not on hard failures."),
+                            _ordered_step_item(2, "Submit via `send` and capture the transaction hash."),
+                            _ordered_step_item(3, "Poll `wait_for_tx` or watch for a committed transaction event."),
+                            _ordered_step_item(4, "If confirmation times out, look up the same hash before considering another transfer."),
                             _ordered_step_item(5, "Return one final object your app can log and persist."),
                             spacing="2",
                             align_items="start",
@@ -683,8 +695,7 @@ def samples_page() -> rx.Component:
                             align_items="center",
                         ),
                         rx.vstack(
-                            _bullet_item("Submission returned `success=True`."),
-                            _bullet_item("A tx hash is captured when available."),
+                            _bullet_item("Submission returned a hash and admission was not rejected."),
                             _bullet_item("Polling stops within a bounded timeout window."),
                             _bullet_item("Final receipt reports success before user feedback."),
                             _bullet_item("Failures include actionable message + tx hash context."),
