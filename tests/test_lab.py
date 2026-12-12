@@ -13,6 +13,4 @@ def test_browser_contracts_and_edits():
         (switch.source, switch.call, [True, False]),
         (counter.source.replace("+ 1", "+ 7"), counter.call, [7, 14]),
     ]
-    subprocess.run(
-        ["node", "tests/lab.mjs"], input=json.dumps(cases), check=True, text=True
-    )
+    subprocess.run(["node", "tests/lab.mjs"], input=json.dumps(cases), check=True, text=True)

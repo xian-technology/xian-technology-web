@@ -10,9 +10,22 @@ export async function prepareVM(bytes) {
 const environment = { now: { __time__: [2026, 1, 1, 0, 0, 0, 0] }, chain_id: "local" };
 const request = { sender: "alice", environment, chi_budget: 100_000 };
 
+function diagnostic(error) {
+  // Compiler failures include a newline followed by structured diagnostics.
+  if (!error?.startsWith("CompilerError:")) return error;
+  const [summary, json] = error.split("\n");
+  try {
+    const [first] = JSON.parse(json);
+    const { start_line, start_column } = first.range;
+    return "Line " + start_line + ", column " + start_column + ": " + first.message;
+  } catch {
+    return summary;
+  }
+}
+
 function receipt(text) {
   const outcome = JSON.parse(text);
-  if (outcome.status !== 0) throw new Error(outcome.error);
+  if (outcome.status !== 0) throw new Error(diagnostic(outcome.error));
   return outcome;
 }
 

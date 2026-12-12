@@ -17,3 +17,4 @@ for (const [source, method, results] of JSON.parse(readFileSync(0, "utf8"))) {
 
 assert.throws(() => deploy("not Python!", "missing"));
 assert.throws(() => deploy("@export\ndef go():\n    assert False, 'Stopped'", "go")(), /Stopped/);
+assert.throws(() => deploy("def oops:", "increment"), /^Error: Line 1, column 8: invalid syntax/);
