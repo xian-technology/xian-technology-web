@@ -15,3 +15,7 @@ graphify-out/
 # Quality-tool output (crapper, dryer, mutator)
 .metrics/
 target/
+
+# Local Reflex builds
+frontend.zip
+reflex.lock/

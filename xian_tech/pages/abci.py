@@ -11,9 +11,6 @@ from ..components.common import (
     subsection,
 )
 from ..theme import (
-    ACCENT,
-    ACCENT_GLOW,
-    ACCENT_SOFT,
     TEXT_MUTED,
     TEXT_PRIMARY,
 )
@@ -74,20 +71,7 @@ def abci_page() -> rx.Component:
     return page_layout(
         section(
             rx.vstack(
-                rx.box(
-                    rx.text("ABCI", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
-                ),
-                rx.heading(
-                    "The Xian Application Boundary",
-                    size="8",
-                    color=TEXT_PRIMARY,
-                    line_height="1.15",
-                    weight="bold",
-                ),
+                rx.el.h1("The Xian Application Boundary", class_name="page-title"),
                 rx.text(
                     "A Xian node runs Malachite consensus and the Xian application in separate processes. "
                     "A versioned private Unix socket carries transaction admission, proposal checks, block "
@@ -110,7 +94,7 @@ def abci_page() -> rx.Component:
                                 [
                                     {"label": "Repo", "icon": "github", "href": "https://github.com/xian-technology/xian-abci"},
                                     {"label": "DeepWiki", "icon": "brain", "href": "https://deepwiki.com/xian-technology/xian-abci"},
-                                    {"label": "Application guide", "icon": "book_open", "href": "https://docs.xian.technology/concepts/abci"},
+                                    {"label": "Application guide", "icon": "book_open", "href": "https://docs.xian.technology/concepts/abci.html"},
                                 ]
                             ),
                             direction={"base": "column", "md": "row"},

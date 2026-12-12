@@ -1,16 +1,9 @@
-from typing import Any
-
 import reflex as rx
 
 from ..components.common import page_layout, section
 from ..theme import (
     ACCENT,
-    ACCENT_GLOW,
-    ACCENT_SOFT,
-    BORDER_COLOR,
-    SURFACE,
     TEXT_MUTED,
-    TEXT_PRIMARY,
 )
 
 SEARCH_SECTIONS = [
@@ -27,45 +20,27 @@ SEARCH_SECTIONS = [
 FAQ_ITEMS = [
     {
         "id": "xian-network",
-        "question": "What is the Xian Network and what is its goal?",
+        "question": "Where can I run Xian?",
         "answer": [
-            (
-                "The Xian Network is the live public network built on the Xian Technology stack. "
-                "Its role is to prove the stack in a real-world environment while remaining usable and understandable."
-            ),
-            (
-                "It is not a demo network. It is a live cryptocurrency network integrated into the broader crypto ecosystem. "
-                "The larger goal is not just to run one chain, but to show that the Xian stack can support simple but powerful contracts, "
-                "programmable networks, and real application integration. Learn more at xian.org."
-            ),
+            "The current Xian stack runs locally. There’s no active public testnet or mainnet. "
+            "Use ContractingClient to test a contract without a node, or start a local network "
+            "to try transactions across multiple validators.",
         ],
     },
     {
         "id": "general-purpose-competition",
-        "question": "Is Xian trying to compete with the biggest general-purpose chains?",
+        "question": "Who is Xian for?",
         "answer": [
-            (
-                "Not as its primary goal. Xian is not trying to win by being the fastest or most broadly capitalized chain in the market."
-            ),
-            (
-                "The stronger strategic fit is as a Python-first decentralized application platform: easy smart contracts, flexible "
-                "network composition, and software-friendly integration. If Xian is judged only by generic chain competition metrics, "
-                "it is being judged by the wrong standard."
-            ),
+            "Xian is designed for teams that want to write contracts in Python, connect an "
+            "application using Python or TypeScript, or run their own blockchain.",
         ],
     },
     {
         "id": "xian-performance",
-        "question": "Is performance or TPS the main point of Xian?",
+        "question": "How does Xian measure the cost of a contract?",
         "answer": [
-            (
-                "No. Performance still matters, but it is not the main reason to use Xian."
-            ),
-            (
-                "Xian is aimed at teams that value ease of use, simple but powerful contracts, flexible network setup, and clean integration "
-                "with normal software systems. It should be improved where performance helps the product, but it is not intended to compete "
-                "primarily as a throughput-first chain."
-            ),
+            "Xian measures computation and storage in units called chi. A transaction carries "
+            "an execution budget, and each network sets its own fee policy.",
         ],
     },
     {
@@ -196,196 +171,22 @@ FAQ_ITEMS = [
 ]
 
 
-def _faq_item(item: dict[str, Any]) -> rx.Component:
-    """Single FAQ entry with expandable detail."""
-    overlay_background = rx.color_mode_cond(
-        light=(
-            "linear-gradient(135deg, rgba(80, 177, 101, 0.2), rgba(80, 177, 101, 0.08)), "
-            "linear-gradient(to right, rgba(128, 128, 128, 0.08) 1px, transparent 1px), "
-            "linear-gradient(to bottom, rgba(128, 128, 128, 0.08) 1px, transparent 1px)"
-        ),
-        dark=(
-            "linear-gradient(135deg, rgba(0, 255, 136, 0.14), rgba(0, 255, 136, 0.05)), "
-            "linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px), "
-            "linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px)"
-        ),
-    )
-    watermark_color = rx.color_mode_cond(
-        light="rgba(46, 140, 71, 0.15)",
-        dark="rgba(0, 255, 136, 0.08)",
-    )
-
-    answer_blocks = [
-        rx.text(
-            paragraph,
-            size="3",
-            color=TEXT_MUTED,
-            line_height="1.7",
-        )
-        if isinstance(paragraph, str)
-        else paragraph
-        for paragraph in item["answer"]
-    ]
-
-    return rx.accordion.item(
-        rx.accordion.header(
-            rx.accordion.trigger(
-                rx.hstack(
-                    rx.text(
-                        item["question"],
-                        size="4",
-                        weight="bold",
-                        color=TEXT_PRIMARY,
-                        text_align="left",
-                        flex="1",
-                        min_width="0",
-                    ),
-                    rx.accordion.icon(color=TEXT_MUTED, flex_shrink="0"),
-                    justify="between",
-                    align_items="start",
-                    width="100%",
-                ),
-                padding="1.5rem",
-                background="transparent",
-                box_shadow="none",
-                color=TEXT_PRIMARY,
-                text_align="left",
-                cursor="pointer",
-                width="100%",
-                _hover={"backgroundColor": "transparent"},
-            )
-        ),
-        rx.accordion.content(
-            rx.box(
-                rx.vstack(
-                    *answer_blocks,
-                    spacing="3",
-                    align_items="start",
-                ),
-                padding_left="1.5rem",
-                padding_right="1.5rem",
-                padding_bottom="1.5rem",
-            ),
-            color=TEXT_MUTED,
-        ),
-        value=f"faq-{item['id']}",
-        background=SURFACE,
-        border_radius="14px",
-        border=f"1px solid {BORDER_COLOR}",
-        transition="all 0.2s ease",
-        overflow="hidden",
-        position="relative",
-        _hover={
-            "borderColor": ACCENT,
-            "boxShadow": rx.color_mode_cond(
-                light="0 12px 28px rgba(80, 177, 101, 0.16)",
-                dark="0 12px 28px rgba(0, 255, 136, 0.18)",
-            ),
-        },
-        style={
-            "& > *": {
-                "position": "relative",
-                "zIndex": "1",
-            },
-            "&::before": {
-                "content": '""',
-                "position": "absolute",
-                "inset": "0",
-                "backgroundImage": overlay_background,
-                "backgroundSize": "auto, 20px 20px, 20px 20px",
-                "opacity": "0",
-                "transition": "opacity 0.55s ease",
-                "pointerEvents": "none",
-                "zIndex": "0",
-            },
-            "&::after": {
-                "content": '"?"',
-                "position": "absolute",
-                "right": "-0.35rem",
-                "bottom": "-0.75rem",
-                "fontSize": "7.5rem",
-                "lineHeight": "1",
-                "fontWeight": "700",
-                "color": watermark_color,
-                "opacity": "0",
-                "transform": "rotate(12deg) scale(1.85)",
-                "transition": "opacity 0.7s ease, transform 0.7s ease",
-                "pointerEvents": "none",
-                "zIndex": "0",
-            },
-            "&:hover::before": {
-                "opacity": "1",
-            },
-            "&:hover::after": {
-                "opacity": "1",
-                "transform": "rotate(0deg) scale(1.85)",
-            },
-            "&:first-child": {
-                "border_top_left_radius": "14px",
-                "border_top_right_radius": "14px",
-            },
-            "&:last-child": {
-                "border_bottom_left_radius": "14px",
-                "border_bottom_right_radius": "14px",
-            },
-        },
-        width="100%",
-    )
-
-
 def faq_page() -> rx.Component:
-    """FAQ page."""
     return page_layout(
         section(
-            rx.vstack(
-                rx.box(
-                    rx.text("FAQ", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
-                ),
-                rx.heading(
-                    "Frequently Asked Questions",
-                    size="8",
-                    color=TEXT_PRIMARY,
-                    weight="bold",
-                    line_height="1.2",
-                ),
-                rx.text(
-                    "Answers to common questions about the foundation, the Xian stack, and how to get involved.",
-                    size="4",
-                    color=TEXT_MUTED,
-                    line_height="1.7",
-                    max_width="900px",
-                ),
-                rx.accordion.root(
-                    *[_faq_item(item) for item in FAQ_ITEMS],
-                    type="single",
-                    collapsible=True,
-                    variant="outline",
-                    width="100%",
-                    show_dividers=False,
-                    style={
-                        "display": "flex",
-                        "flexDirection": "column",
-                        "gap": "1rem",
-                        "border": "none",
-                        "boxShadow": "none",
-                        "backgroundColor": "transparent",
-                        "&[data-variant='outline']": {
-                            "border": "none",
-                            "boxShadow": "none",
-                            "backgroundColor": "transparent",
-                        },
-                    },
-                ),
-                spacing="6",
-                align_items="start",
-                width="100%",
-            )
+            rx.el.h1("Frequently asked questions", class_name="page-title"),
+            *[
+                rx.el.details(
+                    rx.el.summary(item["question"], rx.icon("chevron-down", size=20)),
+                    *[
+                        rx.el.p(answer) if isinstance(answer, str) else answer
+                        for answer in item["answer"]
+                    ],
+                    id=item["id"],
+                    class_name="question",
+                )
+                for item in FAQ_ITEMS
+            ],
+            max_width="870px",
         )
     )
-
-
-__all__ = ["faq_page"]

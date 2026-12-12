@@ -1,6 +1,11 @@
 import reflex as rx
 
-from .data import HOME_SOCIAL_META, SOCIAL_PREVIEW_DESCRIPTION, SOCIAL_PREVIEW_IMAGE_URL
+from .data import (
+    HOME_SOCIAL_META,
+    SOCIAL_PREVIEW_DESCRIPTION,
+    SOCIAL_PREVIEW_IMAGE_URL,
+    SOCIAL_PREVIEW_TITLE,
+)
 from .pages.abci import abci_page
 from .pages.consensus import consensus_page
 from .pages.contracting import contracting_page
@@ -20,18 +25,24 @@ from .state import State
 
 
 app = rx.App(
-    theme=rx.theme(appearance="inherit"),
     stylesheets=["/css/site.css"],
     head_components=[
         rx.el.link(rel="icon", type="image/png", href="/favicon.png"),
-        rx.el.link(rel="shortcut icon", type="image/png", href="/favicon.png"),
+        rx.el.link(rel="alternate", type="text/plain", href="/llms.txt", title="Xian agent guide"),
+        rx.el.link(
+            rel="preload",
+            href="/fonts/Geist-Variable.woff2",
+            as_="font",
+            type="font/woff2",
+            cross_origin="anonymous",
+        ),
     ],
 )
 
 app.add_page(
     home_page,
     route="/",
-    title="Xian Technology",
+    title=SOCIAL_PREVIEW_TITLE,
     description=SOCIAL_PREVIEW_DESCRIPTION,
     image=SOCIAL_PREVIEW_IMAGE_URL,
     meta=HOME_SOCIAL_META,

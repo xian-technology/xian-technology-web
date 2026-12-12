@@ -159,12 +159,12 @@ SEARCH_SECTIONS = [
 def _history_item(event: dict[str, Any]) -> rx.Component:
     """Single timeline entry with expandable detail."""
     hover_shadow = rx.color_mode_cond(
-        light="0 12px 28px rgba(80, 177, 101, 0.16)",
-        dark="0 12px 28px rgba(0, 255, 136, 0.18)",
+        light="0 12px 28px rgba(35, 78, 245, 0.16)",
+        dark="0 12px 28px rgba(105, 142, 255, 0.18)",
     )
     marker_glow = rx.color_mode_cond(
-        light="0 0 0 6px rgba(80, 177, 101, 0.12)",
-        dark="0 0 0 6px rgba(0, 255, 136, 0.16)",
+        light="0 0 0 6px rgba(35, 78, 245, 0.12)",
+        dark="0 0 0 6px rgba(105, 142, 255, 0.16)",
     )
 
     sources = event.get("sources", [])
@@ -608,7 +608,7 @@ def about_page() -> rx.Component:
     )
     network = _network_card(
         "Xian Network",
-        "A decentralized blockchain, governed by a DAO, that demonstrates the Xian Technology stack in real-world use.",
+        "Run the current software on a local network to test contracts across validators. There is no public mainnet or testnet.",
     )
 
     connectors = _connectors_svg()
@@ -632,20 +632,7 @@ def about_page() -> rx.Component:
     return page_layout(
         section(
             rx.vstack(
-                rx.box(
-                    rx.text("ABOUT", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
-                ),
-                rx.heading(
-                    "About Xian",
-                    size="8",
-                    color=TEXT_PRIMARY,
-                    weight="bold",
-                    line_height="1.2",
-                ),
+                rx.el.h1("About Xian", class_name="page-title"),
             ),
         ),
         section(

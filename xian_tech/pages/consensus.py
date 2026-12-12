@@ -11,9 +11,6 @@ from ..components.common import (
     subsection,
 )
 from ..theme import (
-    ACCENT,
-    ACCENT_GLOW,
-    ACCENT_SOFT,
     TEXT_MUTED,
     TEXT_PRIMARY,
 )
@@ -82,20 +79,7 @@ def consensus_page() -> rx.Component:
     return page_layout(
         section(
             rx.vstack(
-                rx.box(
-                    rx.text("CONSENSUS", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
-                ),
-                rx.heading(
-                    "Network Consensus",
-                    size="8",
-                    color=TEXT_PRIMARY,
-                    line_height="1.15",
-                    weight="bold",
-                ),
+                rx.el.h1("Network Consensus", class_name="page-title"),
                 rx.text(
                     "Network consensus keeps all validators aligned on one ordered history so blocks are finalized "
                     "predictably and every node sees the same state. Malachite coordinates proposals and votes, relays "
@@ -117,7 +101,7 @@ def consensus_page() -> rx.Component:
                         section_action_links(
                             [
                                 {"label": "Node source", "icon": "github", "href": "https://github.com/xian-technology/xian-abci/tree/main/malachite-node"},
-                                {"label": "Consensus guide", "icon": "book_open", "href": "https://docs.xian.technology/concepts/consensus"},
+                                {"label": "Consensus guide", "icon": "book_open", "href": "https://docs.xian.technology/concepts/consensus.html"},
                             ]
                         ),
                         direction={"base": "column", "md": "row"},

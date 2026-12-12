@@ -13,8 +13,6 @@ from ..components.common import (
 )
 from ..theme import (
     ACCENT,
-    ACCENT_GLOW,
-    ACCENT_SOFT,
     TEXT_MUTED,
     TEXT_PRIMARY,
 )
@@ -353,7 +351,7 @@ WHY_IT_MATTERS = [
 
 SEARCH_SECTIONS = [
     {
-        "title": "Pure Python Smart Contracts",
+        "title": "Python smart contracts",
         "subtitle": "Deterministic, chi-metered execution with native Python contracts.",
         "category": "Technology",
         "badge": "Page",
@@ -432,22 +430,9 @@ def contracting_page() -> rx.Component:
     return page_layout(
         section(
             rx.vstack(
-                rx.box(
-                    rx.text("CONTRACTING", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
-                ),
-                rx.heading(
-                    "Pure Python Smart Contracts",
-                    size="8",
-                    color=TEXT_PRIMARY,
-                    line_height="1.15",
-                    weight="bold",
-                ),
+                rx.el.h1("Python smart contracts", class_name="page-title"),
                 rx.text(
-                    "The heart of Xian is a contracting engine for Python smart contracts—no new language and no build step on your machine. Deterministic, chi-metered execution keeps performance predictable while making audits and upgrades straightforward.",
+                    "Write a contract in a restricted subset of Python. The compiler checks the source, and the Xian VM executes each call with a budget measured in chi.",
                     size="4",
                     color=TEXT_MUTED,
                     width="100%",
@@ -531,7 +516,7 @@ def contracting_page() -> rx.Component:
                             rx.tabs.trigger(
                                 example["label"],
                                 value=example["value"],
-                                color_scheme="green",
+                                color_scheme="blue",
                             )
                             for example in CONTRACT_EXAMPLES
                         ],

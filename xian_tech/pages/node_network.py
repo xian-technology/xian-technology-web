@@ -100,20 +100,7 @@ def node_network_page() -> rx.Component:
     return page_layout(
         section(
             rx.vstack(
-                rx.box(
-                    rx.text("NODE & NETWORK", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
-                ),
-                rx.heading(
-                    "Node & Network",
-                    size="8",
-                    color=TEXT_PRIMARY,
-                    weight="bold",
-                    line_height="1.2",
-                ),
+                rx.el.h1("Node & Network", class_name="page-title"),
                 rx.text(
                     "Run a native Malachite localnet, prepare a validator, or operate a replica for client traffic.",
                     size="4",
@@ -179,7 +166,7 @@ def node_network_page() -> rx.Component:
                     "Setup Flow",
                     rx.text(
                         "Prepare the sibling checkouts from the ",
-                        rx.link("localnet guide", href=f"{NODE_DOCS}malachite-localnet", color=ACCENT, is_external=True),
+                        rx.link("localnet guide", href=f"{NODE_DOCS}malachite-localnet.html", color=ACCENT, is_external=True),
                         " and run these commands from the workspace root.",
                         size="3",
                         color=TEXT_MUTED,

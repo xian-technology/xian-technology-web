@@ -1,6 +1,8 @@
 import reflex as rx
 
 from ..components.common import (
+    check_item,
+    jump_card,
     copyable_code_block,
     hover_icon_chip,
     icon_watermark_hover_card,
@@ -10,7 +12,6 @@ from ..components.common import (
     section_action_links,
     section_panel,
     subsection,
-    text_with_inline_code,
 )
 from ..data import BDS_COMPONENTS
 from ..state import State, ToolingState
@@ -243,66 +244,12 @@ def _feature_item(text: str) -> rx.Component:
     )
 
 
-def _feature_item_with_code(text: str) -> rx.Component:
-    return rx.hstack(
-        rx.icon(tag="check", size=16, color=ACCENT),
-        text_with_inline_code(
-            text,
-            size="3",
-            color=TEXT_MUTED,
-            line_height="1.6",
-        ),
-        spacing="2",
-        align_items="center",
-    )
-
-
-def _tooling_jump_card(
-    *,
-    title: str,
-    description: str,
-    target: str,
-    icon: str,
-) -> rx.Component:
-    return rx.link(
-        icon_watermark_hover_card(
-            rx.hstack(
-                hover_icon_chip(icon, size=24),
-                rx.heading(title, size="5", weight="bold", color=TEXT_PRIMARY),
-                spacing="3",
-                align_items="center",
-            ),
-            rx.text(description, size="3", color=TEXT_MUTED, line_height="1.7"),
-            icon=icon,
-            padding="1.75rem",
-            height="100%",
-        ),
-        href=f"#{target}",
-        width="100%",
-        display="block",
-        _hover={"textDecoration": "none"},
-    )
-
-
 def tooling_page() -> rx.Component:
     """Tooling and interfaces overview."""
     return page_layout(
         section(
             rx.vstack(
-                rx.box(
-                    rx.text("TOOLING", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
-                ),
-                rx.heading(
-                    "Tooling to Build and Query",
-                    size="8",
-                    color=TEXT_PRIMARY,
-                    line_height="1.15",
-                    weight="bold",
-                ),
+                rx.el.h1("Tooling to Build and Query", class_name="page-title"),
                 rx.text(
                     "SDKs and data services keep builders productive: xian-py for contract lifecycles and BDS for GraphQL access to chain data.",
                     size="4",
@@ -330,37 +277,37 @@ def tooling_page() -> rx.Component:
                     width="100%",
                 ),
                 rx.grid(
-                    _tooling_jump_card(
+                    jump_card(
                         title="BDS",
                         description="Query chain history and contract state over GraphQL.",
                         target="blockchain-data-service-bds",
                         icon="database",
                     ),
-                    _tooling_jump_card(
+                    jump_card(
                         title="Python SDK",
                         description="Build wallet, transaction, and contract workflows with xian-py.",
                         target="python-sdk",
                         icon="code",
                     ),
-                    _tooling_jump_card(
+                    jump_card(
                         title="Xian Linter",
                         description="Catch contract and Python issues before deployment.",
                         target="xian-linter",
                         icon="shield",
                     ),
-                    _tooling_jump_card(
+                    jump_card(
                         title="MCP Server",
                         description="Expose wallet, contract, and DEX tools to AI assistants.",
                         target="mcp-server",
                         icon="server",
                     ),
-                    _tooling_jump_card(
+                    jump_card(
                         title="AI Guides",
                         description="Use machine-readable guidance for safer contract generation and review.",
                         target="ai-guides",
                         icon="book_open",
                     ),
-                    _tooling_jump_card(
+                    jump_card(
                         title="Agent Skills",
                         description="Plug skill packs into assistants for SDK and node operations.",
                         target="agent-skills",
@@ -504,8 +451,8 @@ def tooling_page() -> rx.Component:
                         "Examples",
                         rx.tabs.root(
                             rx.tabs.list(
-                                rx.tabs.trigger("Querying state", value="state", color_scheme="green"),
-                                rx.tabs.trigger("Querying events", value="events", color_scheme="green"),
+                                rx.tabs.trigger("Querying state", value="state", color_scheme="blue"),
+                                rx.tabs.trigger("Querying events", value="events", color_scheme="blue"),
                                 gap="0.75rem",
                                 wrap="wrap",
                             ),
@@ -731,10 +678,10 @@ def tooling_page() -> rx.Component:
                     "Examples",
                     rx.tabs.root(
                         rx.tabs.list(
-                            rx.tabs.trigger("Create wallet", value="wallet", color_scheme="green"),
-                            rx.tabs.trigger("Get balance", value="balance", color_scheme="green"),
-                            rx.tabs.trigger("Send tokens", value="send", color_scheme="green"),
-                            rx.tabs.trigger("Call contract", value="contract", color_scheme="green"),
+                            rx.tabs.trigger("Create wallet", value="wallet", color_scheme="blue"),
+                            rx.tabs.trigger("Get balance", value="balance", color_scheme="blue"),
+                            rx.tabs.trigger("Send tokens", value="send", color_scheme="blue"),
+                            rx.tabs.trigger("Call contract", value="contract", color_scheme="blue"),
                             gap="0.75rem",
                             wrap="wrap",
                         ),
@@ -837,10 +784,10 @@ def tooling_page() -> rx.Component:
                             align_items="center",
                         ),
                         rx.vstack(
-                            _feature_item_with_code("Install with `uv add xian-tech-linter`."),
-                            _feature_item_with_code("Run linting directly via `lint_code_inline(contract_code)`."),
-                            _feature_item_with_code("Ideal for pre-commit checks, CI gates, and deploy scripts."),
-                            _feature_item_with_code("Pass custom `whitelist_patterns` for expected symbols."),
+                            check_item("Install with `uv add xian-tech-linter`."),
+                            check_item("Run linting directly via `lint_code_inline(contract_code)`."),
+                            check_item("Ideal for pre-commit checks, CI gates, and deploy scripts."),
+                            check_item("Pass custom `whitelist_patterns` for expected symbols."),
                             spacing="2",
                             align_items="start",
                         ),
@@ -856,11 +803,11 @@ def tooling_page() -> rx.Component:
                             align_items="center",
                         ),
                         rx.vstack(
-                            _feature_item_with_code("Install API extras via `uv add \"xian-tech-linter[server]\"`."),
-                            _feature_item_with_code("Run with `xian-linter` or `python -m xian_linter`."),
-                            _feature_item_with_code("Expose `POST /lint_base64` and `POST /lint_gzip`."),
-                            _feature_item_with_code("Use `whitelist_patterns` query param for ignored patterns."),
-                            _feature_item_with_code("Returns unified JSON errors with line and column metadata."),
+                            check_item("Install API extras via `uv add \"xian-tech-linter[server]\"`."),
+                            check_item("Run with `xian-linter` or `python -m xian_linter`."),
+                            check_item("Expose `POST /lint_base64` and `POST /lint_gzip`."),
+                            check_item("Use `whitelist_patterns` query param for ignored patterns."),
+                            check_item("Returns unified JSON errors with line and column metadata."),
                             spacing="2",
                             align_items="start",
                         ),

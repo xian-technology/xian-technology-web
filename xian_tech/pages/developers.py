@@ -1,26 +1,19 @@
 import reflex as rx
 
 from ..components.common import hover_icon_chip, icon_watermark_hover_card, page_layout, section
-from ..theme import ACCENT, ACCENT_GLOW, ACCENT_SOFT, BORDER_COLOR, BORDER_BRIGHT, TEXT_MUTED, TEXT_PRIMARY
-from ..data import _slugify
+from ..theme import ACCENT_GLOW, ACCENT_SOFT, BORDER_COLOR, BORDER_BRIGHT, TEXT_MUTED, TEXT_PRIMARY
+from ..data import PROJECTS, _slugify
 
 
 DEV_LINKS = [
-    {
-        "title": "Contracting Playground",
-        "description": "Interactive IDE in the browser to build, test, and deploy contracts.",
-        "href": "https://playground.xian.technology",
-        "icon": "flask_conical",
-        "highlight": True,
-    },
-    {
-        "title": "Contracting Hub",
-        "description": "Curated, deploy-ready contracts with metadata and one-click launch into the playground.",
-        "href": "https://hub.xian.technology",
-        "icon": "folder_open",
-    },
+    *[
+        {"title": name, "description": text, "href": url, "icon": icon}
+        for name, url, icon, text in PROJECTS
+        if name in {"Playground", "IDE", "Contracting Hub"}
+    ],
     {
         "title": "Documentation",
+        "highlight": True,
         "description": "Deep dives on contracting, node setup, BDS queries, and APIs.",
         "href": "https://docs.xian.technology",
         "icon": "book_open",
@@ -71,20 +64,23 @@ SEARCH_SECTIONS = [
             "keywords": [link["title"]],
         }
         for link in DEV_LINKS
+        if link["href"] not in {url for _, url, _, _ in PROJECTS}
     ],
 ]
 
 
 def _dev_card(link: dict) -> rx.Component:
     icon = link.get("icon", "sparkles")
-    accent_border = f"1px solid {ACCENT_GLOW}" if link.get("highlight") else f"1px solid {BORDER_COLOR}"
+    accent_border = (
+        f"1px solid {ACCENT_GLOW}" if link.get("highlight") else f"1px solid {BORDER_COLOR}"
+    )
     return rx.link(
         icon_watermark_hover_card(
             rx.flex(
                 hover_icon_chip(icon),
                 rx.hstack(
                     rx.heading(link["title"], size="5", color=TEXT_PRIMARY, weight="bold"),
-                    rx.badge("Featured", color_scheme="green", variant="soft")
+                    rx.badge("Featured", color_scheme="blue", variant="soft")
                     if link.get("highlight")
                     else rx.box(),
                     align_items="center",
@@ -118,22 +114,9 @@ def developers_page() -> rx.Component:
     return page_layout(
         section(
             rx.vstack(
-                rx.box(
-                    rx.text("DEVELOPERS", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
-                ),
-                rx.heading(
-                    "Build with Xian",
-                    size="9",
-                    color=TEXT_PRIMARY,
-                    line_height="1.2",
-                    weight="bold",
-                ),
+                rx.el.h1("Build with Xian", class_name="page-title"),
                 rx.text(
-                    "Everything you need to ship on the Xian stack: playground, curated contracts, docs, SDKs, and roadmap.",
+                    "Start with a local contract, explore the SDKs and check the roadmap. The Playground, IDE and Contracting Hub sites are in development.",
                     size="4",
                     color=TEXT_MUTED,
                     max_width="800px",
@@ -146,7 +129,10 @@ def developers_page() -> rx.Component:
         section(
             rx.grid(
                 *[_dev_card(link) for link in DEV_LINKS],
-                template_columns={"base": "repeat(1,  minmax(0, 1fr))", "md": "repeat(2, minmax(0, 1fr))"},
+                template_columns={
+                    "base": "repeat(1,  minmax(0, 1fr))",
+                    "md": "repeat(2, minmax(0, 1fr))",
+                },
                 gap="1.5rem",
             ),
         ),

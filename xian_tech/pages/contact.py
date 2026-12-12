@@ -14,7 +14,6 @@ from ..theme import (
     ACCENT,
     ACCENT_GLOW,
     ACCENT_HOVER,
-    ACCENT_SOFT,
     BORDER_COLOR,
     PRIMARY_BG,
     SURFACE_BRIGHT,
@@ -66,6 +65,7 @@ def contact_page() -> rx.Component:
         input_props = {
             "name": name,
             "id": name,
+            "aria_label": label,
             "max_length": _FIELD_MAX_LENGTHS.get(name, 254),
             "placeholder": placeholder,
             "type": field_type,
@@ -127,6 +127,7 @@ def contact_page() -> rx.Component:
         text_area_props = {
             "name": "message",
             "id": "message",
+            "aria_label": "Message",
             "max_length": MAX_MESSAGE_LENGTH,
             "placeholder": "Tell us what you are working on, and how we can help.",
             "required": True,
@@ -174,20 +175,7 @@ def contact_page() -> rx.Component:
     return page_layout(
         section(
             rx.vstack(
-                rx.box(
-                    rx.text("CONTACT", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
-                ),
-                rx.heading(
-                    "Contact the Foundation",
-                    size="8",
-                    color=TEXT_PRIMARY,
-                    weight="bold",
-                    line_height="1.2",
-                ),
+                rx.el.h1("Contact the Foundation", class_name="page-title"),
                 rx.text(
                     "Send us a note about partnerships, support, or questions about the Xian stack.",
                     size="4",
@@ -210,7 +198,7 @@ def contact_page() -> rx.Component:
                         rx.callout.root(
                             rx.callout.icon(rx.icon(tag="check")),
                             rx.callout.text(State.contact_status),
-                            color_scheme="green",
+                            color_scheme="blue",
                             role="status",
                             size="2",
                             width="100%",
@@ -295,6 +283,7 @@ def contact_page() -> rx.Component:
                 align_items="start",
                 width="100%",
             ),
+            max_width="820px",
             on_mount=State.reset_contact_view,
         )
     )

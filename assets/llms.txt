@@ -1,0 +1,24 @@
+# Xian
+
+> Xian is an open-source blockchain for smart contracts written in a restricted subset of Python. There is no public testnet or mainnet. Use a local test client or an explicitly configured local network.
+
+The compiler checks the source and produces canonical intermediate code. Validators order transactions with Malachite and execute the compiled code in the deterministic Xian VM. Contracts cannot access files, the network or arbitrary Python imports. An included transaction that fails rolls back contract writes and events, but consumes its nonce and can incur a fee.
+
+## Write and test a contract
+
+- [Contract rules](https://docs.xian.technology/smart-contracts/valid-code.html)
+- [Local environment](https://docs.xian.technology/getting-started/dev-environment.html)
+- [Test a counter without a node](https://docs.xian.technology/getting-started/first-contract.html)
+- [Start a local network](https://docs.xian.technology/node/malachite-localnet.html)
+- [Python SDK](https://docs.xian.technology/tools/xian-py.html)
+- [TypeScript SDK](https://docs.xian.technology/tools/xian-js.html)
+- [Node and data APIs](https://docs.xian.technology/api/)
+
+## Agent tools
+
+- [Contract guide](https://github.com/xian-technology/xian-ai-guides/blob/main/contracting-guide.md)
+- [Task-specific skills](https://github.com/xian-technology/xian-ai-skills)
+- [Local MCP server](https://docs.xian.technology/tools/mcp-server.html)
+- [Source repositories](https://github.com/xian-technology)
+
+Run MCP locally. Keep wallet tools disabled for inspection. Never request private keys in chat. Get explicit permission before signing or submitting a transaction. The links in the [ecosystem directory](https://xian.technology/#ecosystem) are planned websites, not node endpoints.

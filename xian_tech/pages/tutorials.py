@@ -595,20 +595,7 @@ def tutorials_page() -> rx.Component:
     return page_layout(
         section(
             rx.vstack(
-                rx.box(
-                    rx.text("TUTORIALS", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
-                ),
-                rx.heading(
-                    "Contract Tutorials",
-                    size="8",
-                    color=TEXT_PRIMARY,
-                    weight="bold",
-                    line_height="1.2",
-                ),
+                rx.el.h1("Contract Tutorials", class_name="page-title"),
                 rx.text(
                     "Learn by building four practical patterns: data storage, token design from standard requirements, "
                     "multisig treasury controls, and an upgradable router flow for contract-to-contract calls.",
@@ -780,7 +767,7 @@ def tutorials_page() -> rx.Component:
                                 {
                                     "label": "XSC0001",
                                     "icon": "book_open",
-                                    "href": "https://docs.xian.org/contracts/standards/xsc0001",
+                                    "href": "https://docs.xian.technology/smart-contracts/standards/xsc-0001.html",
                                 }
                             ],
                         ),

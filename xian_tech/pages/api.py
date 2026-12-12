@@ -11,8 +11,6 @@ from ..components.common import (
 )
 from ..theme import (
     ACCENT,
-    ACCENT_GLOW,
-    ACCENT_SOFT,
     TEXT_MUTED,
     TEXT_PRIMARY,
 )
@@ -93,20 +91,7 @@ def api_page() -> rx.Component:
     return page_layout(
         section(
             rx.vstack(
-                rx.box(
-                    rx.text("API REFERENCES", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
-                ),
-                rx.heading(
-                    "API References",
-                    size="8",
-                    color=TEXT_PRIMARY,
-                    weight="bold",
-                    line_height="1.2",
-                ),
+                rx.el.h1("API References", class_name="page-title"),
                 rx.text(
                     "Use the native Xian node RPC for status, blocks, validator sets, transactions, and application "
                     "queries. Supported methods preserve familiar CometBFT request and response shapes. "

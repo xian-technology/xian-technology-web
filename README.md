@@ -8,6 +8,24 @@ Fizzy-backed roadmap view.
 This repo is the *brand site*, not the documentation. Developer
 documentation lives in [`xian-docs-web`](../xian-docs-web).
 
+## Public entry points
+
+The homepage introduces Xian through local contract development. Its counter
+and switch are interactive walkthroughs. The browser illustrates the state
+changes without executing Python or submitting transactions. The first-contract
+guide links to the full local test workflow.
+
+- Edit the project directory and developer links in `xian_tech/data.py`.
+  The project hosts are planned destinations. Keep availability language
+  aligned with the workspace launch status.
+- Keep `assets/llms.txt` accessible as plain text at the site root for agents.
+  The homepage links it as a document to bypass client-side route handling.
+- Site search filters the prebuilt page index in the browser. Use Cmd/Ctrl+K
+  to open it. Contact delivery and live roadmap data need the Reflex backend.
+- `assets/brand/` contains the rendered Xian mark, the three layers and a
+  network node. Motion can be paused and respects reduced-motion preferences.
+  The Geist fonts are self-hosted under the license in `assets/fonts/`.
+
 ## Site Flow
 
 ```mermaid
@@ -93,7 +111,7 @@ cooldown uses the default of 30 seconds.
 `rxconfig.py` exposes:
 
 - `app_name="xian_tech"`
-- `plugins=[SitemapPlugin, TailwindV4Plugin]`
+- `plugins=[RadixThemesPlugin, SitemapPlugin, TailwindV4Plugin]`
 
 ## Key Directories
 
@@ -115,7 +133,9 @@ cooldown uses the default of 30 seconds.
 
 ```bash
 uv sync
-uv run reflex run --env prod --frontend-only    # frontend-build smoke
+uv run python -m compileall xian_tech
+uv run pytest
+uv run reflex export --frontend-only
 ```
 
 ## Reverse Proxy Notes

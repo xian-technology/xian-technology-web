@@ -1,21 +1,14 @@
 def _slugify(value: str) -> str:
-    return (
-        value.lower()
-        .replace(" ", "-")
-        .replace("/", "-")
-        .replace("_", "-")
-        .replace("—", "-")
-    )
+    return value.lower().replace(" ", "-").replace("/", "-").replace("_", "-").replace("—", "-")
 
 
 SITE_URL = "https://xian.technology"
-SOCIAL_PREVIEW_TITLE = (
-    "Python-First Decentralized Infrastructure for Programmable Networks"
-)
+DOCS = "https://docs.xian.technology"
+GITHUB = "https://github.com/xian-technology"
+SOCIAL_PREVIEW_TITLE = "Xian — Smart contracts in Python"
 SOCIAL_PREVIEW_DESCRIPTION = (
-    "Xian is a Python-first decentralized application platform for building "
-    "programmable networks, easy smart contracts, and software-friendly "
-    "integration."
+    "Write and test smart contracts locally in a restricted subset of Python. "
+    "Explore the Xian blockchain, developer tools and resources for AI agents."
 )
 SOCIAL_PREVIEW_IMAGE_PATH = "/social-preview.png"
 SOCIAL_PREVIEW_IMAGE_URL = f"{SITE_URL}{SOCIAL_PREVIEW_IMAGE_PATH}"
@@ -39,42 +32,59 @@ HOME_SOCIAL_META = [
 ]
 
 
-NAV_LINKS = [
-    {"label": "Home", "href": "/"},
-    {
-        "label": "Technology",
-        "href": "/consensus",
-        "children": [
-            {"label": "Consensus", "href": "/consensus", "description": "Malachite consensus and certified block history."},
-            {"label": "Contracting", "href": "/contracting", "description": "Python-native smart contracts and patterns."},
-            {"label": "Node & Network", "href": "/node-network", "description": "Running nodes and bootstrapping networks."},
-            {"label": "Application", "href": "/abci", "description": "The boundary between consensus and execution."},
-            {"label": "Data Service & Tooling", "href": "/tooling", "description": "SDKs, integrations, and developer utilities."},
-            {"label": "Roadmap", "href": "/roadmap", "description": "Milestones and upcoming work across the stack."},
-        ],
-    },
-    {
-        "label": "Developers",
-        "href": "/developers",
-        "children": [
-            {"label": "Contracting Playground", "href": "https://playground.xian.technology", "description": "Interactive browser IDE for contracts.", "highlighted": True},
-            {"label": "Documentation", "href": "https://docs.xian.technology", "description": "Specs, contracts, and BDS queries."},
-            {"label": "Tutorials & First Steps", "href": "/tutorials", "description": "Guides to go from zero to deployed."},
-            {"label": "Contracting Hub", "href": "https://hub.xian.technology", "description": "Curated, deploy-ready contracts with metadata.", "highlighted": True},
-            {"label": "Samples/SDKs", "href": "/samples", "description": "Code samples and SDK usage for Xian tooling."},
-            {"label": "API References", "href": "/api", "description": "Endpoints for BDS, transactions, and contracts."},
-        ],
-    },
-    {
-        "label": "About",
-        "href": "/about",
-        "children": [
-            {"label": "About", "href": "/about", "description": "Mission, approach, and what we are building."},
-            {"label": "FAQ", "href": "/faq", "description": "Common questions about Xian."},
-            {"label": "Contact", "href": "/contact", "description": "Reach out for support, partnerships, or questions."},
-        ],
-    },
-]
+PROJECTS = (
+    ("Playground", "https://playground.xian.technology", "play", "Try contracts in your browser"),
+    ("IDE", "https://ide.xian.technology", "square-code", "Write and debug contracts"),
+    ("Contracting Hub", "https://hub.xian.technology", "library", "Browse versioned contracts"),
+    (
+        "Explorer",
+        "https://explorer.xian.technology",
+        "scan-search",
+        "Inspect blocks and transactions",
+    ),
+    (
+        "XIDEX",
+        "https://xidex.xian.technology",
+        "arrow-left-right",
+        "Swap tokens and provide liquidity",
+    ),
+    ("Governance", "https://governance.xian.technology", "vote", "Follow proposals and votes"),
+    ("Map", "https://map.xian.technology", "globe", "See where nodes are running"),
+    ("NFT", "https://nft.xian.technology", "images", "Explore digital collections"),
+)
+
+AGENT_RESOURCES = (
+    ("Agent guide · llms.txt", "/llms.txt", "file-text"),
+    ("MCP server", f"{DOCS}/tools/mcp-server.html", "unplug"),
+    ("Contract guide", f"{GITHUB}/xian-ai-guides/blob/main/contracting-guide.md", "book-open"),
+    ("Agent skills", f"{GITHUB}/xian-ai-skills", "blocks"),
+)
+
+NAV_GROUPS = {
+    "Developers": (
+        ("Start building", f"{DOCS}/getting-started/"),
+        ("Contract examples", "/#examples"),
+        ("Developer hub", "/developers"),
+        ("Tutorials", "/tutorials"),
+        ("Samples & SDKs", "/samples"),
+        ("API reference", "/api"),
+    ),
+    "Technology": (
+        ("Python contracts", "/contracting"),
+        ("Xian VM", f"{DOCS}/concepts/xian-vm.html"),
+        ("Consensus", "/consensus"),
+        ("Application", "/abci"),
+        ("Node & network", "/node-network"),
+        ("Tooling", "/tooling"),
+    ),
+    "About": (
+        ("Foundation", "/about"),
+        ("Roadmap", "/roadmap"),
+        ("FAQ", "/faq"),
+        ("Contact", "/contact"),
+    ),
+}
+
 
 CORE_COMPONENTS = [
     {
@@ -100,35 +110,6 @@ CORE_COMPONENTS = [
         "description": "SDKs, indexed reads, monitoring, and deployment tooling for integrating Xian into real software systems.",
         "href": "/tooling",
         "icon": "wrench",
-    },
-]
-
-NOTEWORTHY_QUOTES = [
-    {
-        "quote": (
-            "Mastery of technology must infuse everything we do. Not just in our labs, but in the field, in our tradecraft, "
-            "and even more importantly, in the mindset of every officer. We must be as comfortable with lines of code as we are "
-            "with human sources, as fluent in Python as we are in multiple languages."
-        ),
-        "author": "Blaise Metreweli — Head of MI6",
-        "source": "https://www.theguardian.com/uk-news/2025/dec/15/new-mi6-head-blaise-metreweli-speech-russia-threat",
-    },
-    {
-        "quote": (
-            "Python is now the most used language on GitHub as global open source activity continues to extend beyond traditional "
-            "software development. We saw Python emerge for the first time as the most used language on GitHub. "
-            "Python is used heavily across machine learning, data science, scientific computing, hobbyist, and home automation."
-        ),
-        "author": "GitHub Staff — Octoverse 2024",
-        "source": "https://github.blog/news-insights/octoverse/octoverse-2024/",
-    },
-    {
-        "quote": (
-            "Python is approachable because it's designed for developers who are learning, tinkering, and exploring. Python's future remains bright "
-            "because its values align with how developers actually learn and build: readability, approachability, stability, and a touch of irreverence."
-        ),
-        "author": "Guido van Rossum — Python Creator",
-        "source": "https://github.blog/developer-skills/programming-languages-and-frameworks/why-developers-still-flock-to-python-guido-van-rossum-on-readability-ai-and-the-future-of-programming",
     },
 ]
 
@@ -206,43 +187,4 @@ TECHNOLOGY_TRACKS = [
             ")"
         ),
     },
-]
-
-COMMUNITY_STREAMS = [
-    {
-        "title": "Contract Uplift Missions",
-        "description": (
-            "Audit, refactor, and extend flagship contracts already live on Xian Network "
-            "to keep pace with new standards and evolving market requirements."
-        ),
-    },
-    {
-        "title": "Open Grants",
-        "description": (
-            "Targeted funding rounds for ecosystem teams building ADA-compliant wallets, "
-            "analytics dashboards, or protocol integrations."
-        ),
-    },
-    {
-        "title": "Validator Collective",
-        "description": (
-            "Operator consortium focused on resilience, upgrade rehearsal, and coordinated "
-            "responses across mainnet and testnet environments."
-        ),
-    },
-]
-
-__all__ = [
-    "HOME_SOCIAL_META",
-    "CORE_COMPONENTS",
-    "BDS_COMPONENTS",
-    "COMMUNITY_STREAMS",
-    "NAV_LINKS",
-    "NOTEWORTHY_QUOTES",
-    "SITE_URL",
-    "SOCIAL_PREVIEW_DESCRIPTION",
-    "SOCIAL_PREVIEW_IMAGE_PATH",
-    "SOCIAL_PREVIEW_IMAGE_URL",
-    "SOCIAL_PREVIEW_TITLE",
-    "TECHNOLOGY_TRACKS",
 ]

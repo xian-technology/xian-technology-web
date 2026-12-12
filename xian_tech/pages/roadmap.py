@@ -28,8 +28,8 @@ SEARCH_SECTIONS = [
 def roadmap_page() -> rx.Component:
     """Roadmap page."""
     column_header_background = rx.color_mode_cond(
-        light="linear-gradient(180deg, rgba(80, 177, 101, 0.18) 0%, rgba(248, 249, 250, 0) 100%)",
-        dark="linear-gradient(180deg, rgba(80, 177, 101, 0.22) 0%, rgba(15, 20, 28, 0) 100%)",
+        light="linear-gradient(180deg, rgba(35, 78, 245, 0.18) 0%, rgba(248, 249, 250, 0) 100%)",
+        dark="linear-gradient(180deg, rgba(35, 78, 245, 0.22) 0%, rgba(15, 20, 28, 0) 100%)",
     )
 
     def roadmap_card_skeleton() -> rx.Component:
@@ -92,7 +92,7 @@ def roadmap_page() -> rx.Component:
                         lambda tag: rx.badge(
                             tag,
                             variant="soft",
-                            color_scheme="green",
+                            color_scheme="blue",
                             radius="small",
                             size="1",
                         ),
@@ -200,29 +200,11 @@ def roadmap_page() -> rx.Component:
     return page_layout(
         section(
             rx.vstack(
-                rx.box(
-                    rx.text("ROADMAP", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
+                rx.el.h1("Roadmap", class_name="page-title"),
+                rx.text(
+                    "Follow the work planned, in progress and completed across Xian.",
+                    size="4", color=TEXT_MUTED,
                 ),
-                    rx.heading(
-                        "Roadmap",
-                        size="8",
-                        color=TEXT_PRIMARY,
-                        weight="bold",
-                        line_height="1.2",
-                    ),
-                    rx.text(
-                        "Development roadmap for the Foundation’s work to advance the Xian technology stack—"
-                        "showing what’s in progress, what’s next, and what’s ready to ship. "
-                        "This board shows live task data.",
-                        size="4",
-                        color=TEXT_MUTED,
-                        line_height="1.7",
-                        width="100%",
-                    ),
                 spacing="6",
                 align_items="start",
             ),
@@ -231,17 +213,13 @@ def roadmap_page() -> rx.Component:
             rx.box(
                 rx.cond(
                     State.roadmap_error != "",
-                    rx.callout.root(
-                        rx.callout.icon(rx.icon(tag="triangle_alert")),
-                        rx.callout.text(
-                            "Roadmap data is not available right now. Error: ",
-                            State.roadmap_error,
-                            ". Set FIZZY_TOKEN, FIZZY_ACCOUNT_SLUG, and FIZZY_BOARD_ID to enable it.",
+                    rx.el.div(
+                        rx.el.h2("The roadmap is currently unavailable."),
+                        rx.el.a(
+                            "Browse development on GitHub", rx.icon("arrow-up-right", size=17),
+                            href="https://github.com/xian-technology", class_name="more",
                         ),
-                        color_scheme="red",
-                        role="alert",
-                        size="2",
-                        width="100%",
+                        class_name="board-fallback",
                     ),
                     rx.cond(
                         State.roadmap_show_loading,

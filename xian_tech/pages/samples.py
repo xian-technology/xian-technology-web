@@ -1,6 +1,8 @@
 import reflex as rx
 
 from ..components.common import (
+    check_item,
+    jump_card,
     copyable_code_block,
     hover_icon_chip,
     icon_watermark_hover_card,
@@ -409,20 +411,6 @@ latest_balance = fetch_balance(address)
 print({"transfer_count": len(transfer_history), "balance": latest_balance})'''
 
 
-def _bullet_item(text: str) -> rx.Component:
-    return rx.hstack(
-        rx.icon(tag="check", size=16, color=ACCENT),
-        text_with_inline_code(
-            text,
-            size="3",
-            color=TEXT_MUTED,
-            line_height="1.6",
-        ),
-        spacing="2",
-        align_items="center",
-    )
-
-
 def _ordered_step_item(step: int, text: str) -> rx.Component:
     return rx.hstack(
         rx.box(
@@ -447,33 +435,6 @@ def _ordered_step_item(step: int, text: str) -> rx.Component:
     )
 
 
-def _scenario_jump_card(
-    *,
-    title: str,
-    description: str,
-    target: str,
-    icon: str,
-) -> rx.Component:
-    return rx.link(
-        icon_watermark_hover_card(
-            rx.hstack(
-                hover_icon_chip(icon, size=24),
-                rx.heading(title, size="5", weight="bold", color=TEXT_PRIMARY),
-                spacing="3",
-                align_items="center",
-            ),
-            rx.text(description, size="3", color=TEXT_MUTED, line_height="1.7"),
-            icon=icon,
-            padding="1.75rem",
-            height="100%",
-        ),
-        href=f"#{target}",
-        width="100%",
-        display="block",
-        _hover={"textDecoration": "none"},
-    )
-
-
 def _code_example(code: str, *, copy_id: str, language: str = "python", tabbed: bool = False) -> rx.Component:
     return copyable_code_block(
         code,
@@ -491,20 +452,7 @@ def samples_page() -> rx.Component:
     return page_layout(
         section(
             rx.vstack(
-                rx.box(
-                    rx.text("SAMPLES", size="2", letter_spacing="0.15em", color=ACCENT, weight="medium"),
-                    padding="0.625rem 1.25rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="8px",
-                ),
-                rx.heading(
-                    "Developer Scenarios",
-                    size="8",
-                    color=TEXT_PRIMARY,
-                    weight="bold",
-                    line_height="1.2",
-                ),
+                rx.el.h1("Developer Scenarios", class_name="page-title"),
                 rx.text(
                     "Ready-made, end-to-end patterns for common blockchain tasks: submit transactions safely, verify final state, "
                     "and pull structured data from BDS with predictable query workflows.",
@@ -533,19 +481,19 @@ def samples_page() -> rx.Component:
                     width="100%",
                 ),
                 rx.grid(
-                    _scenario_jump_card(
+                    jump_card(
                         title="Simulate, Estimate, Submit",
                         description="Preview simulated state deltas and only submit when expected output passes checks.",
                         target="scenario-contract-call-guardrails",
                         icon="code",
                     ),
-                    _scenario_jump_card(
+                    jump_card(
                         title="Reliable Transfer Confirmation",
                         description="Send token transfers with bounded polling and explicit success checks.",
                         target="scenario-transfer-confirmation",
                         icon="send",
                     ),
-                    _scenario_jump_card(
+                    jump_card(
                         title="BDS Retrieval and Pagination",
                         description="Use GraphQL to query events and state snapshots with production-safe pagination.",
                         target="scenario-bds-retrieval",
@@ -608,11 +556,11 @@ def samples_page() -> rx.Component:
                             align_items="center",
                         ),
                         rx.vstack(
-                            _bullet_item("Treat non-zero simulation status as a hard stop."),
-                            _bullet_item("Fail when expected state keys are missing in simulation output."),
-                            _bullet_item("Enforce minimum output thresholds before broadcasting."),
-                            _bullet_item("Use simulated chi to avoid underfunded tx attempts."),
-                            _bullet_item("Handle unsuccessful submit responses as terminal failures."),
+                            check_item("Treat non-zero simulation status as a hard stop."),
+                            check_item("Fail when expected state keys are missing in simulation output."),
+                            check_item("Enforce minimum output thresholds before broadcasting."),
+                            check_item("Use simulated chi to avoid underfunded tx attempts."),
+                            check_item("Handle unsuccessful submit responses as terminal failures."),
                             spacing="2",
                             align_items="start",
                         ),
@@ -702,10 +650,10 @@ def samples_page() -> rx.Component:
                             align_items="center",
                         ),
                         rx.vstack(
-                            _bullet_item("Submission returned a hash and admission was not rejected."),
-                            _bullet_item("Polling stops within a bounded timeout window."),
-                            _bullet_item("Final receipt reports success before user feedback."),
-                            _bullet_item("Failures include actionable message + tx hash context."),
+                            check_item("Submission returned a hash and admission was not rejected."),
+                            check_item("Polling stops within a bounded timeout window."),
+                            check_item("Final receipt reports success before user feedback."),
+                            check_item("Failures include actionable message + tx hash context."),
                             spacing="2",
                             align_items="start",
                         ),
@@ -721,9 +669,9 @@ def samples_page() -> rx.Component:
                     "Code",
                     rx.tabs.root(
                         rx.tabs.list(
-                            rx.tabs.trigger("Sync", value="sync", color_scheme="green"),
-                            rx.tabs.trigger("Async", value="async", color_scheme="green"),
-                            rx.tabs.trigger("Advanced WS", value="ws", color_scheme="green"),
+                            rx.tabs.trigger("Sync", value="sync", color_scheme="blue"),
+                            rx.tabs.trigger("Async", value="async", color_scheme="blue"),
+                            rx.tabs.trigger("Advanced WS", value="ws", color_scheme="blue"),
                             gap="0.75rem",
                             wrap="wrap",
                         ),
@@ -814,11 +762,11 @@ def samples_page() -> rx.Component:
                             align_items="center",
                         ),
                         rx.vstack(
-                            _bullet_item("Check `errors` in every GraphQL response payload."),
-                            _bullet_item("Capture count + cursor for resumable polling jobs."),
-                            _bullet_item("Preserve tx hash and block number for audit trails."),
-                            _bullet_item("Treat empty `edges` as valid empty-result state."),
-                            _bullet_item("Use schema-aligned fields to reduce parser breakage."),
+                            check_item("Check `errors` in every GraphQL response payload."),
+                            check_item("Capture count + cursor for resumable polling jobs."),
+                            check_item("Preserve tx hash and block number for audit trails."),
+                            check_item("Treat empty `edges` as valid empty-result state."),
+                            check_item("Use schema-aligned fields to reduce parser breakage."),
                             spacing="2",
                             align_items="start",
                         ),
