@@ -65,3 +65,21 @@ def test_secondary_pages_keep_a_shared_header_and_main_landmark():
         tags = [element.tag for element in shell.children]
         assert tags.count("main") == 1, route
         assert tags.index("header") < tags.index("main") < tags.index("footer"), route
+
+
+def test_visitors_can_edit_contracts_and_copy_a_task_for_an_agent():
+    from xian_tech.pages.home import home_page
+
+    page = str(home_page())
+    assert page.count("spellCheck:false") == 2
+    for label in ("Edit counter.py", "Edit switch.py", "Copy prompt", "Malachite", "Xian VM"):
+        assert label in page
+
+
+def test_explanation_groups_the_three_layers_as_one_native_accordion():
+    from xian_tech.pages.home import why_xian
+
+    page = str(why_xian())
+    assert page.count('name:"layers"') == 3
+    assert page.count("open:true") == 1
+    assert '"data-layer":"contract",name:"layers",open:true' in page

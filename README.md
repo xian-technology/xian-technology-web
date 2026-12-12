@@ -11,9 +11,15 @@ documentation lives in [`xian-docs-web`](../xian-docs-web).
 ## Public entry points
 
 The homepage introduces Xian through local contract development. Its counter
-and switch are interactive walkthroughs. The browser illustrates the state
-changes without executing Python or submitting transactions. The first-contract
-guide links to the full local test workflow.
+and switch run in the browser on an in-memory Xian VM. The first run downloads
+the bundled WebAssembly module. Editing, resetting or switching examples discards
+the worker and its state. Source code stays in the browser. The demo sends no
+transactions to a network.
+
+- See `assets/vm/README.txt` for the runtime version and refresh process.
+  Use Node.js to run the VM tests with `uv run pytest tests/test_lab.py`.
+- Allow same-origin workers and serve `.mjs` as JavaScript and `.wasm` as
+  WebAssembly.
 
 - Edit the project directory and developer links in `xian_tech/data.py`.
   The project hosts are planned destinations. Keep availability language
@@ -24,7 +30,7 @@ guide links to the full local test workflow.
   to open it. Contact delivery and live roadmap data need the Reflex backend.
 - `assets/brand/` contains the rendered Xian mark, the three layers and a
   network node. Motion can be paused and respects reduced-motion preferences.
-  The Geist fonts are self-hosted under the license in `assets/fonts/`.
+  Geist and Instrument Serif are self-hosted with licenses in `assets/fonts/`.
 
 ## Site Flow
 
@@ -32,6 +38,7 @@ guide links to the full local test workflow.
 flowchart LR
   Visitor["Site visitor"] --> Reflex["Reflex app"]
   Reflex --> StaticContent["Static brand content"]
+  StaticContent --> VM["In-browser Xian VM on demand"]
   Reflex --> Roadmap["Fizzy roadmap client"]
   Reflex --> Contact["SMTP contact form"]
   Roadmap --> Fizzy["Fizzy API"]
