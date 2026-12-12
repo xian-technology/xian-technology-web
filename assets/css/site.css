@@ -18,7 +18,6 @@ html { scroll-padding-top: 78px; scroll-behavior: smooth }
   --tint: #f6f8fc;
   --brand: #234ef5;
   --wash: #edf3ff;
-  --beam: #1443ff;
   --mono: "Geist Mono", ui-monospace, monospace;
   --default-font-family: Geist, system-ui, sans-serif;
   --heading-font-family: var(--default-font-family);
@@ -37,7 +36,6 @@ html { scroll-padding-top: 78px; scroll-behavior: smooth }
   --tint: #111429;
   --brand: #b0baff;
   --wash: #152341;
-  --beam: #8cafff;
 }
 .site :where(h1,h2,h3,p,pre) { margin: 0 }
 .site :where(a, button, summary) {
@@ -139,6 +137,7 @@ html { scroll-padding-top: 78px; scroll-behavior: smooth }
     top: 100%;
     left: 0;
     right: 0;
+    margin-left: 0;
     padding: 18px 5% 26px;
     background: var(--paper);
     border-block: 1px solid var(--line);
@@ -272,7 +271,7 @@ a:hover .panel .watermark { opacity: .06; transform: none }
   width: 100%;
   height: auto;
   filter: drop-shadow(0 10px 12px #100f6052);
-  transition: filter .55s, transform .55s, opacity .55s;
+  transition: filter .55s, transform .55s, translate .65s cubic-bezier(.16,.76,.22,1);
 }
 .consensus { top: calc(36% + 15% * var(--progress)) }
 .runtime { top: 18% }
@@ -282,6 +281,12 @@ a:hover .panel .watermark { opacity: .06; transform: none }
 .journey:has([data-layer=consensus][open]) .consensus {
   filter: drop-shadow(0 10px 17px #3437fa6b);
   transform: scale(calc(1 + var(--progress) * .10));
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .journey:not(.paused) .stack { pointer-events: auto; user-select: none }
+  .stack .slab { pointer-events: none }
+  .stack:hover .contract { translate: 0 -8% }
+  .stack:hover .consensus { translate: 0 10% }
 }
 .hero { height: var(--scene); text-align: center; position: relative; pointer-events: none }
 .hero-copy {
@@ -358,6 +363,7 @@ a:hover .panel .watermark { opacity: .06; transform: none }
   pointer-events: auto;
   text-shadow: 0 1px 5px #0c193488;
 }
+.scene-controls [hidden] { display: none }
 .scene-controls a svg, .scene-controls button {
   border: 1px solid #ffffff73;
   border-radius: 32px;
@@ -501,6 +507,7 @@ a:hover .panel .watermark { opacity: .06; transform: none }
   .split { gap: 5%; grid-template-columns: .76fr 1.24fr }
   .projects a { gap: 13px }
   .lab small { display: none }
+  .editor :is(pre,textarea) { padding-inline: 16px; font-size: 13px }
 }
 @media (max-width: 760px) {
   .split, .projects { grid-template-columns: 1fr; gap: 0 }
@@ -531,7 +538,6 @@ a:hover .panel .watermark { opacity: .06; transform: none }
   .hero h1 { font-size: min(15.6vw,9.6svh) }
   .hero-copy > p { font-size: clamp(15px,4.2vw,18px) }
   .band .rt-BaseTabList { padding-inline: 5px }
-  .editor :is(pre,textarea) { padding-inline: 16px; font-size: 13px }
   .editor { height: 182px }
   .hint, .lab output, .demo-controls { padding-inline: 16px }
   .demo-controls { gap: 6px }
