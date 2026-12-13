@@ -1,95 +1,24 @@
+"""Page for unknown routes."""
+
 import reflex as rx
 
-from ..components.common import page_layout, section
-from ..theme import (
-    ACCENT,
-    ACCENT_GLOW,
-    ACCENT_HOVER,
-    ACCENT_SOFT,
-    BORDER_COLOR,
-    PRIMARY_BG,
-    SURFACE,
-    TEXT_MUTED,
-    TEXT_PRIMARY,
-)
+from ..components.layout import page
+from ..components.mark import seal
 
 
 def not_found_page() -> rx.Component:
-    """Branded 404 page for unknown routes."""
-    return page_layout(
-        section(
-            rx.vstack(
-                rx.heading(
-                    "Page not found",
-                    size="8",
-                    color=TEXT_PRIMARY,
-                    weight="bold",
-                    line_height="1.1",
-                    text_align="center",
-                ),
-                rx.box(
-                    rx.text(
-                        "404",
-                        font_size="7.5rem",
-                        line_height="1",
-                        letter_spacing="0.2em",
-                        color=ACCENT,
-                        weight="bold",
-                    ),
-                    padding="0.75rem 1.5rem",
-                    background=ACCENT_SOFT,
-                    border=f"1px solid {ACCENT_GLOW}",
-                    border_radius="10px",
-                ),
-                rx.hstack(
-                    rx.link(
-                        rx.button(
-                            "Back to home",
-                            size="4",
-                            background_color=ACCENT,
-                            color=PRIMARY_BG,
-                            border_radius="10px",
-                            padding="1rem 1.75rem",
-                            cursor="pointer",
-                            transition="all 0.2s ease",
-                            _hover={
-                                "backgroundColor": ACCENT_HOVER,
-                                "transform": "translateY(-2px)",
-                            },
-                        ),
-                        href="/",
-                        _hover={"textDecoration": "none"},
-                    ),
-                    rx.link(
-                        rx.button(
-                            "Report issue",
-                            size="4",
-                            variant="outline",
-                            border_color=BORDER_COLOR,
-                            color=TEXT_PRIMARY,
-                            background_color="transparent",
-                            border_radius="10px",
-                            padding="1rem 1.75rem",
-                            cursor="pointer",
-                            transition="all 0.2s ease",
-                            _hover={
-                                "backgroundColor": SURFACE,
-                                "borderColor": TEXT_MUTED,
-                            },
-                        ),
-                        href="/contact",
-                        _hover={"textDecoration": "none"},
-                    ),
-                    spacing="3",
-                    wrap="wrap",
-                    justify="center",
-                ),
-                spacing="5",
-                align_items="center",
-                width="100%",
+    return page(
+        rx.el.section(
+            seal("seal large"),
+            rx.el.h1("This block was never committed."),
+            rx.el.p("The page you asked for doesn’t exist. It may have moved to the documentation."),
+            rx.el.div(
+                rx.el.a("Back home", href="/", class_name="button"),
+                rx.el.a("Open the docs", rx.icon("arrow-up-right", size=16),
+                        href="https://docs.xian.technology", class_name="button ghost"),
+                class_name="actions",
             ),
-        )
+            class_name="closing band",
+        ),
+        class_name="inner",
     )
-
-
-__all__ = ["not_found_page"]

@@ -1,24 +1,65 @@
 # Xian
 
-> Xian is an open-source blockchain for smart contracts written in a restricted subset of Python. There is no public testnet or mainnet. Use a local test client or an explicitly configured local network.
+> Xian is an open-source blockchain for smart contracts written in a restricted, deterministic subset of Python. Validators compile contract source to a canonical IR and execute it on the Xian VM, a Rust engine. Malachite BFT consensus orders transactions and makes every committed block final. There is no public testnet or mainnet yet: use the local test client or a local network.
 
-The compiler checks the source and produces canonical intermediate code. Validators order transactions with Malachite and execute the compiled code in the deterministic Xian VM. Contracts cannot access files, the network or arbitrary Python imports. An included transaction that fails rolls back contract writes and events, but consumes its nonce and can incur a fee.
+## How Xian works
+
+- Contracts are Python modules with persistent storage (`Variable`, `Hash`), a constructor (`@construct`) and public functions (`@export`). `ctx.caller` is the immediate caller.
+- Contracts cannot access files, the network, the operating system or arbitrary imports. They may import other deployed contracts. `now` is the block time and `random` is reproducible, not secret.
+- A failed `assert` rolls back the call's writes and events. An included transaction still consumes its nonce and, on a paid network, pays for the chi it used.
+- Chi is the execution budget, not a token. Every transaction supplies a positive chi limit. Simulate a call to estimate it before signing.
+- A block commits when validators holding more than two thirds of voting power sign it. Committed blocks are final.
+- By default, 30% of the fee for each successful paid call goes to the developers of the contracts it ran, weighted by execution cost. Validators can change the split by governance vote.
+- Hardened networks use ML-DSA-65 (FIPS 204) validator keys and hybrid Ed25519 + ML-DSA-65 account authorization with separate recovery keys.
 
 ## Write and test a contract
 
-- [Contract rules](https://docs.xian.technology/smart-contracts/valid-code.html)
-- [Local environment](https://docs.xian.technology/getting-started/dev-environment.html)
+- [Get started](https://docs.xian.technology/getting-started/)
+- [Contract language rules](https://docs.xian.technology/smart-contracts/valid-code.html)
 - [Test a counter without a node](https://docs.xian.technology/getting-started/first-contract.html)
-- [Start a local network](https://docs.xian.technology/node/malachite-localnet.html)
-- [Python SDK](https://docs.xian.technology/tools/xian-py.html)
-- [TypeScript SDK](https://docs.xian.technology/tools/xian-js.html)
-- [Node and data APIs](https://docs.xian.technology/api/)
+- [Testing contracts](https://docs.xian.technology/smart-contracts/testing/)
+- [Security checklist](https://docs.xian.technology/smart-contracts/security/audit-checklist.html)
+- [Contract standards (XSC-0001 to XSC-0005)](https://docs.xian.technology/smart-contracts/standards/)
+
+## Run a network and connect an app
+
+- [Start a local Malachite network](https://docs.xian.technology/node/malachite-localnet.html)
+- [Python SDK, package xian-tech-py](https://docs.xian.technology/tools/xian-py.html)
+- [TypeScript SDK, package @xian-tech/client](https://docs.xian.technology/tools/xian-js.html)
+- [Node RPC and data APIs](https://docs.xian.technology/api/)
+- [Chi and fees](https://docs.xian.technology/concepts/chi.html)
+- [Architecture overview](https://docs.xian.technology/introduction/architecture-overview.html)
 
 ## Agent tools
 
-- [Contract guide](https://github.com/xian-technology/xian-ai-guides/blob/main/contracting-guide.md)
-- [Task-specific skills](https://github.com/xian-technology/xian-ai-skills)
-- [Local MCP server](https://docs.xian.technology/tools/mcp-server.html)
+- [MCP server](https://docs.xian.technology/tools/mcp-server.html): wallets, reads, simulations, submissions and DEX events for MCP clients.
+- [Contract guide](https://github.com/xian-technology/xian-ai-guides/blob/main/contracting-guide.md): the language rules and patterns for writing contracts.
+- [Agent skills](https://github.com/xian-technology/xian-ai-skills): task skills for writing, testing, deploying and reviewing contracts.
 - [Source repositories](https://github.com/xian-technology)
 
-Run MCP locally. Keep wallet tools disabled for inspection. Never request private keys in chat. Get explicit permission before signing or submitting a transaction. The links in the [ecosystem directory](https://xian.technology/#ecosystem) are planned websites, not node endpoints.
+Run the MCP server locally. Its wallet tools stay disabled until you opt in; keep them off for inspection. Never request private keys in chat. Get explicit permission before signing or submitting a transaction.
+
+## Ecosystem
+
+These hosted apps are planned and open with the public network. They are websites, not node endpoints.
+
+- [XIDEX](https://xidex.xian.technology): swap tokens and provide liquidity.
+- [Playground](https://playground.xian.technology): write, deploy and call contracts in the browser.
+- [IDE](https://ide.xian.technology): edit, simulate and deploy contracts through a wallet.
+- [Explorer](https://explorer.xian.technology): blocks, transactions, contracts and accounts.
+- [Contracting Hub](https://hub.xian.technology): curated, versioned contracts.
+- [Governance](https://governance.xian.technology): validator proposals and votes.
+- [Map](https://map.xian.technology): an interactive map of the Xian codebase.
+- [NFT](https://nft.xian.technology): mint, trade and collect NFTs.
+
+## Questions
+
+- Is Xian live? Not yet. There is no public testnet or mainnet.
+- Can contracts use any Python package? No. Only the contract subset, deployed contracts and built-in runtime modules.
+- Does Xian run the EVM? No. Contracts are Python, executed by the Xian VM.
+
+## About
+
+- [About the foundation](https://xian.technology/about)
+- [Roadmap](https://xian.technology/roadmap)
+- [Contact](https://xian.technology/contact)
