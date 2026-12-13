@@ -578,9 +578,10 @@ html.dark { background: #0b0b0d }
 .motion .reasons > :nth-child(3n+2), .motion .projects > :nth-child(4n+2), .motion .facts dl > :nth-child(2) { --stagger: 1 }
 .motion .reasons > :nth-child(3n), .motion .projects > :nth-child(4n+3), .motion .facts dl > :nth-child(3) { --stagger: 2 }
 .motion .projects > :nth-child(4n), .motion .facts dl > :nth-child(4) { --stagger: 3 }
-/* The hero enters from the first paint, so it must not wait for JavaScript. */
+/* The hero enters from the first paint and stays readable while the app hydrates. */
+@keyframes enter { from { opacity: .4; transform: translateY(16px) } }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-copy > * { animation: rise 1s var(--ease) both }
+  .hero-copy > * { animation: enter 1s var(--ease) both }
   .hero-copy > :nth-child(2) { animation-delay: .08s }
   .hero-copy > :nth-child(3) { animation-delay: .16s }
   .hero-copy > :nth-child(4) { animation-delay: .24s }
