@@ -3,10 +3,10 @@
 ## Project Structure & Module Organization
 - `xian_tech/xian_tech.py` is the app entrypoint and route registry.
 - `xian_tech/pages/` contains route modules; each page should expose a `*_page` factory.
-- `xian_tech/components/` holds reusable UI building blocks (shared layout, sections, helpers).
-- `xian_tech/state/` contains state logic split by feature (`app.py`, `samples.py`, `tooling.py`).
-- `xian_tech/data.py` stores static content, nav metadata, and search data.
-- `assets/` serves static files (`assets/css/site.css`, `assets/js/command-palette.js`, images, flow diagrams).
+- `xian_tech/sections/` holds the homepage sections; `xian_tech/components/` holds shared UI (layout, code blocks, the Xian mark, links).
+- `xian_tech/state/app.py` contains the roadmap and contact-form state.
+- `xian_tech/data.py` stores all site content and navigation metadata.
+- `assets/` serves static files (`css/site.css`, `js/site.js`, `js/hero.mjs`, `js/lab/`, the WebAssembly VM in `vm/`, fonts, team photos, `llms.txt`).
 - Root config lives in `pyproject.toml`, `rxconfig.py`, and `README.md`.
 
 ## Build, Test, and Development Commands
@@ -35,6 +35,7 @@ uv run pytest
 ## Testing Guidelines
 - Place tests under `tests/` using `test_*.py` naming.
 - Add focused tests for state logic and API helpers (`fizzy_api.py`, `contact_email.py`).
+- `tests/test_lab.py` runs every contract the homepage displays through the browser VM with Node.js; keep it passing when editing those snippets.
 - Before opening a PR, run syntax and tests, then smoke-test key pages (`/`, `/roadmap`, `/contact`).
 
 ## Commit & Pull Request Guidelines
