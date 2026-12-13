@@ -81,10 +81,11 @@ def reasons() -> rx.Component:
                 "part of the protocol."),
         rx.el.div(
             *[
-                rx.el.article(reason_visual(reason.key), rx.el.h3(reason.title),
+                rx.el.article(rx.el.span(f"{number:02d}", class_name="index", aria_hidden="true"),
+                              reason_visual(reason.key), rx.el.h3(reason.title),
                               rx.el.p(reason.text), class_name=f"reason r-{reason.key}",
                               data_reveal="")
-                for reason in REASONS
+                for number, reason in enumerate(REASONS, start=1)
             ],
             class_name="reasons",
         ),
