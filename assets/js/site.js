@@ -123,15 +123,6 @@ function annotate(event) {
 }
 for (const type of ["mouseover", "mouseout", "focusin", "focusout"]) document.addEventListener(type, annotate);
 
-// The ecosystem cards catch a soft light where the pointer is.
-document.addEventListener("pointermove", event => {
-  const card = event.target.closest?.(".project");
-  if (!card) return;
-  const box = card.getBoundingClientRect();
-  card.style.setProperty("--mx", `${event.clientX - box.left}px`);
-  card.style.setProperty("--my", `${event.clientY - box.top}px`);
-}, { passive: true });
-
 // Agent view: the same site as an agent reads it, from /llms.txt.
 let guide;
 function setView(view) {

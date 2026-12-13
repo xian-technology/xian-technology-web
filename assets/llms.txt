@@ -34,7 +34,7 @@
 
 - [MCP server](https://docs.xian.technology/tools/mcp-server.html): wallets, reads, simulations, submissions and DEX events for MCP clients.
 - [Contract guide](https://github.com/xian-technology/xian-ai-guides/blob/main/contracting-guide.md): the language rules and patterns for writing contracts.
-- [Agent skills](https://github.com/xian-technology/xian-ai-skills): task skills for writing, testing, deploying and reviewing contracts.
+- [Agent skills](https://github.com/xian-technology/xian-ai-skills): install-ready skills for coding agents, starting with the contract skill (xian-contract-skill) for writing, reviewing and testing contracts, plus node, wallet, SDK and DEX skills.
 - [Source repositories](https://github.com/xian-technology)
 
 Run the MCP server locally. Its wallet tools stay disabled until you opt in; keep them off for inspection. Never request private keys in chat. Get explicit permission before signing or submitting a transaction.

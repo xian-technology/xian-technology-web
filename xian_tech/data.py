@@ -272,7 +272,8 @@ AGENT_RESOURCES = (
     AgentResource("Contract guide", f"{GITHUB}/xian-ai-guides/blob/main/contracting-guide.md",
                   "book-open-text", "The language rules and patterns an agent needs to write contracts."),
     AgentResource("Agent skills", f"{GITHUB}/xian-ai-skills", "sparkles",
-                  "Task skills for writing, testing, deploying and reviewing contracts."),
+                  "Install-ready skills, starting with the contract skill, plus node, wallet, "
+                  "SDK and DEX skills."),
 )
 
 AGENT_PROMPT = (

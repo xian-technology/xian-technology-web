@@ -17,11 +17,11 @@ def ecosystem() -> rx.Component:
         rx.el.div(
             *[
                 rx.el.a(
-                    rx.el.span(rx.icon(project.icon, size=22), class_name="tile"),
+                    rx.el.span(rx.icon(project.icon, size=22), rx.icon("arrow-up-right", size=18),
+                               class_name="project-top", aria_hidden="true"),
                     rx.el.h3(project.name),
                     rx.el.p(project.summary),
-                    rx.el.span(f"{project.host}.xian.technology",
-                               rx.icon("arrow-up-right", size=14), class_name="host"),
+                    rx.el.span(f"{project.host}.xian.technology", class_name="host"),
                     href=project.url,
                     class_name="project",
                     data_reveal="",
@@ -80,8 +80,9 @@ def faq() -> rx.Component:
         heading("Questions, answered.", "The short version. The documentation has the long one."),
         rx.el.div(
             *[
+                # A shared name makes the browser keep one answer open at a time.
                 rx.el.details(rx.el.summary(item.question, rx.icon("plus", size=18)),
-                              rx.el.p(item.answer), data_reveal="")
+                              rx.el.p(item.answer), data_reveal="", custom_attrs={"name": "faq"})
                 for item in FAQ
             ],
             class_name="faq",
