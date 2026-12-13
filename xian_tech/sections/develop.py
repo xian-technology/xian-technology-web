@@ -3,6 +3,7 @@
 import reflex as rx
 
 from ..components.code import code_block, highlighted
+from ..components.link import more
 from ..components.mark import seal
 from ..data import (
     LAB_SOURCE,
@@ -71,7 +72,7 @@ def python() -> rx.Component:
             rx.el.p(
                 "Validators compile your source to a canonical IR and run it on the Xian VM, so "
                 "Python is the language you write while Xian defines exactly what it does. ",
-                rx.el.a("See the language rules", href=docs("smart-contracts/valid-code.html")),
+                more("See the language rules", docs("smart-contracts/valid-code.html"), size=15),
                 class_name="aside",
                 data_reveal="",
             ),
@@ -98,7 +99,7 @@ def lab_call(method: str, signature: str, *fields: rx.Component) -> rx.Component
     return rx.el.form(
         rx.el.code(signature),
         rx.el.div(*fields, class_name="fields"),
-        rx.el.button(rx.icon("play", size=14), "Run", type="submit", class_name="button small"),
+        rx.el.button(rx.icon("play", size=13), "Run", type="submit", class_name="run"),
         class_name="call",
         data_method=method,
     )
@@ -164,9 +165,10 @@ def lab() -> rx.Component:
             class_name="lab",
             data_reveal="",
         ),
-        rx.el.p("Local execution only: no signatures, consensus or fees. ",
-                rx.el.a("Open the full Playground", href="https://playground.xian.technology"),
-                " to deploy several contracts and edit state.", class_name="caption"),
+        rx.el.p("Local execution only: no signatures, consensus or fees. To deploy several "
+                "contracts and edit state, ",
+                more("open the full Playground", "https://playground.xian.technology", size=14),
+                class_name="caption"),
         id="live",
         class_name="band",
     )
@@ -186,8 +188,7 @@ def architecture() -> rx.Component:
             class_name="path",
             data_reveal="",
         ),
-        rx.el.a("Read the architecture overview", rx.icon("arrow-up-right", size=16),
-                href=docs("introduction/architecture-overview.html"), class_name="more"),
+        more("Read the architecture overview", docs("introduction/architecture-overview.html")),
         id="how",
         class_name="architecture band",
     )
@@ -202,8 +203,7 @@ def build() -> rx.Component:
             [(step.title, "") for step in STEPS],
             [
                 rx.el.div(rx.el.p(rx.el.span(step.text),
-                                  rx.el.a("Guide", rx.icon("arrow-up-right", size=14),
-                                          href=step.href),
+                                  more("Guide", step.href, size=14),
                                   class_name="step-lead"),
                           code_block(step.code, step.language))
                 for step in STEPS

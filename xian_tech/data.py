@@ -52,7 +52,7 @@ class Project(NamedTuple):
 
 
 PROJECTS = (
-    Project("XIDEX", "xidex", "arrow-left-right",
+    Project("DEX", "dex", "arrow-left-right",
             "Swap tokens, provide liquidity and follow every pool on live candlestick charts."),
     Project("Playground", "playground", "play",
             "Write, deploy and call contracts in the browser. Your code never leaves your machine."),

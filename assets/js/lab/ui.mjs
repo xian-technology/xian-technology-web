@@ -131,7 +131,7 @@ class Lab {
   }
 
   busy(disabled) {
-    this.lab.querySelectorAll(".call .button").forEach(button => (button.disabled = disabled));
+    this.lab.querySelectorAll(".call .run").forEach(button => (button.disabled = disabled));
   }
 
   stop() {

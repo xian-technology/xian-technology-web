@@ -16,3 +16,8 @@ def link(*children: rx.Component | str, href: str, **props) -> rx.Component:
     if is_file(href):
         props["reload_document"] = True
     return rx.el.a(*children, href=href, **props)
+
+
+def more(label: str, href: str, size: int = 16) -> rx.Component:
+    """The site's one text-link style: bold, underlined, with an arrow that steps out on hover."""
+    return link(label, rx.icon("arrow-up-right", size=size), href=href, class_name="more")

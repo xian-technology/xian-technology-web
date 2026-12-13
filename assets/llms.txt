@@ -43,7 +43,7 @@ Run the MCP server locally. Its wallet tools stay disabled until you opt in; kee
 
 These hosted apps are planned and open with the public network. They are websites, not node endpoints.
 
-- [XIDEX](https://xidex.xian.technology): swap tokens and provide liquidity.
+- [DEX](https://dex.xian.technology): swap tokens and provide liquidity.
 - [Playground](https://playground.xian.technology): write, deploy and call contracts in the browser.
 - [IDE](https://ide.xian.technology): edit, simulate and deploy contracts through a wallet.
 - [Explorer](https://explorer.xian.technology): blocks, transactions, contracts and accounts.

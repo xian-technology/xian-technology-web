@@ -108,8 +108,6 @@ def footer() -> rx.Component:
         ),
         rx.el.div(
             rx.el.small("© 2026 Xian Technology"),
-            rx.el.small("No public testnet or mainnet yet. ",
-                        rx.el.a("Run Xian locally", href=docs("getting-started/")), "."),
             class_name="footer-base",
         ),
         class_name="site-footer",

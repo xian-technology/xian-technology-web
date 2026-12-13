@@ -124,8 +124,10 @@ html.dark { background: #0b0b0d }
 .button.small { min-height: 40px; padding: 0 16px; font-size: 14px; gap: 7px }
 .button:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none }
 .actions { display: flex; flex-wrap: wrap; gap: 12px }
-.more { display: inline-flex; align-items: center; gap: 8px; margin-top: 40px; font-weight: 600; border-bottom: 1.5px solid var(--line-2); padding-bottom: 3px; transition: border-color .25s, gap .3s var(--ease) }
+/* The one text-link style, used wherever a link leads on to more reading. */
+.more { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--ink); border-bottom: 1.5px solid var(--line-2); padding-bottom: 3px; transition: border-color .25s, gap .3s var(--ease), color .25s }
 .more:hover { border-color: var(--seal); gap: 12px }
+.architecture .more { margin-top: 40px }
 .icon-button { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: var(--ink-2); transition: background-color .2s, color .2s }
 .icon-button:hover { background: var(--bg-2); color: var(--ink) }
 
@@ -312,7 +314,6 @@ html.dark { background: #0b0b0d }
 .keep-remove div:last-child li { color: var(--muted) }
 .keep-remove div:last-child li svg { color: var(--seal) }
 .aside { margin-top: 32px; font-size: 15px; color: var(--muted) }
-.aside a { color: var(--ink); font-weight: 600; border-bottom: 1.5px solid var(--seal) }
 .python-code { position: sticky; top: 100px }
 
 /* Tabs */
@@ -337,7 +338,7 @@ html.dark { background: #0b0b0d }
 .copy { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px; border-radius: 8px; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, .7); background: rgba(255, 255, 255, .06); transition: background-color .2s, color .2s }
 .copy:hover { background: rgba(255, 255, 255, .12); color: #fff }
 .copy span { display: none }
-.copy:hover span, .copy.done span { display: inline }
+.copy:hover span, .copy.copied span { display: inline }
 .t-keyword { color: #ff8f72 }
 .t-builtin { color: #7cc4ff }
 .t-string { color: #b9de8e }
@@ -381,15 +382,25 @@ html.dark { background: #0b0b0d }
 .segmented { display: flex; padding: 3px; border-radius: 10px; background: rgba(255, 255, 255, .06) }
 .segmented button { height: 32px; padding: 0 14px; border-radius: 8px; font: 500 13px var(--mono); color: rgba(255, 255, 255, .6); transition: background-color .2s, color .2s }
 .segmented button[aria-pressed=true] { background: rgba(255, 255, 255, .14); color: #fff }
-.call { display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; align-items: end; padding: 14px; border-radius: 14px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px var(--code-line) }
+/* Inputs and Run buttons share one height; the inputs' edge is strong enough to show it. */
+.call { --control: 38px; display: grid; grid-template-columns: 1fr auto; gap: 10px 12px; align-items: end; padding: 14px; border-radius: 14px; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px var(--code-line) }
 .call > code { grid-column: 1 / -1; font-size: 13px; color: #fff }
 .fields { display: flex; gap: 8px }
 .fields label { flex: 1; display: grid; gap: 4px }
 .fields span { font: 11px var(--mono); color: rgba(255, 255, 255, .45) }
-.fields input { width: 100%; height: 38px; padding: 0 10px; border-radius: 8px; border: 0; background: rgba(0, 0, 0, .35); box-shadow: inset 0 0 0 1px var(--code-line); font: 14px var(--mono); color: #fff; outline: none }
+.fields input { width: 100%; height: var(--control); padding: 0 10px; border-radius: 8px; border: 0; background: rgba(0, 0, 0, .35); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); font: 14px var(--mono); color: #fff; outline: none }
 .fields input:focus { box-shadow: inset 0 0 0 1.5px var(--seal-hot) }
-.call .button { background: var(--seal); color: #fff }
-.call .button:hover { background: var(--seal-hot); box-shadow: 0 10px 24px -10px var(--seal) }
+/* Same shape and type as the sender switch, in the seal colour; icon and label move as one. */
+.run {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: var(--control); padding: 0 14px; border-radius: 8px;
+  background: var(--seal); color: #fff; font: 500 13px var(--mono);
+  transition: background-color .2s;
+}
+.run svg { fill: currentColor }
+.run:hover { background: var(--seal-hot) }
+.run:active { background: var(--seal) }
+.run:disabled { opacity: .55; cursor: not-allowed }
 .presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
 .presets button { height: 30px; padding: 0 11px; border-radius: 999px; font-size: 12.5px; color: rgba(255, 255, 255, .75); box-shadow: inset 0 0 0 1px var(--code-line); transition: box-shadow .2s, color .2s }
 .presets button:hover { color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35) }
@@ -407,7 +418,6 @@ html.dark { background: #0b0b0d }
 .stamp .seal { width: 32px; height: 32px }
 .stamp.show { animation: stamped 1.6s var(--ease) both }
 .caption { margin-top: 18px; font-size: 14px; color: var(--muted) }
-.caption a { color: var(--ink); border-bottom: 1px solid var(--line-2) }
 @keyframes flash { 0% { color: var(--seal-hot); background: rgba(255, 82, 51, .15) } 100% { color: #fff; background: transparent } }
 @keyframes stamped { 0% { opacity: 0; transform: scale(1.5) rotate(-10deg) } 18% { opacity: 1; transform: scale(.94) rotate(-3deg) } 26%, 78% { opacity: 1; transform: scale(1) rotate(-4deg) } 100% { opacity: 0; transform: scale(1) rotate(-4deg) translateY(-6px) } }
 
@@ -435,8 +445,7 @@ html.dark { background: #0b0b0d }
 .steps .tablist button:hover { color: var(--ink) }
 .steps [role=tabpanel] { grid-column: 2 }
 .step-lead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-bottom: 16px; font-size: 18px; color: var(--ink-2) }
-.step-lead a { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 600; color: var(--muted) }
-.step-lead a:hover { color: var(--seal) }
+.step-lead .more { flex: none; font-size: 15px }
 
 /* Ecosystem */
 
@@ -514,7 +523,6 @@ html.dark { background: #0b0b0d }
 .site-footer nav { display: flex; flex-direction: column; gap: 10px; font-size: 15px }
 .site-footer nav h2 { margin-bottom: 6px; font-size: 13px; font-weight: 600; font-stretch: 100%; letter-spacing: 0; color: var(--muted) }
 .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted) }
-.footer-base a { color: var(--ink); border-bottom: 1px solid var(--line-2) }
 
 /* Agent view */
 
@@ -557,8 +565,7 @@ html.dark { background: #0b0b0d }
 .timeline li:last-child time { color: var(--seal) }
 .timeline h3 { font-size: 22px; font-weight: 750; letter-spacing: -.025em }
 .timeline p { margin-top: 8px; max-width: 640px; color: var(--muted) }
-.timeline a { display: inline-flex; align-items: center; gap: 5px; margin-top: 12px; font-size: 14px; font-weight: 600 }
-.timeline a:hover { color: var(--seal) }
+.timeline .more { margin-top: 12px; font-size: 14px }
 
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: start }
 .channels { display: grid; gap: 14px; margin-top: 36px }
@@ -589,8 +596,8 @@ html.dark { background: #0b0b0d }
 .card-link:hover .card { box-shadow: inset 0 0 0 1px var(--seal); transform: translateY(-2px) }
 .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px }
 .tags span { padding: 2px 8px; border-radius: 999px; background: var(--bg-2); font-size: 12px; color: var(--muted) }
-.done { margin-top: 14px }
-.done .cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) }
+.column.done { margin-top: 14px }
+.column.done .cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) }
 .shimmer { display: block; height: 12px; width: 70%; border-radius: 6px; background: linear-gradient(90deg, var(--line), var(--line-2), var(--line)); background-size: 200% 100%; animation: shimmer 1.4s linear infinite }
 .board-fallback { display: grid; justify-items: start; gap: 14px; margin-top: 48px; padding: 32px; border-radius: var(--radius); background: var(--bg-2) }
 .board-fallback h2 { margin: 0; font-size: 24px }
@@ -693,7 +700,7 @@ html.dark { background: #0b0b0d }
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: 6px }
   .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .call { grid-template-columns: minmax(0, 1fr) }
-  .call .button { width: 100% }
+  .call .run { width: 100% }
   .fields { flex-direction: column }
   .stamp { right: 14px; top: 60px }
 }

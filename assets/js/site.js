@@ -103,10 +103,10 @@ async function copy(button) {
     getSelection().selectAllChildren(code);
     label.textContent = "Press ⌘C";
   }
-  button.classList.add("done");
+  button.classList.add("copied");
   setTimeout(() => {
     label.textContent = "Copy";
-    button.classList.remove("done");
+    button.classList.remove("copied");
   }, 1600);
 }
 

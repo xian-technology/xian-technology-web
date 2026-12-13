@@ -13,7 +13,7 @@ GUIDE = Path("assets/llms.txt").read_text()
 
 def test_every_project_is_linked_on_its_subdomain():
     hosts = {
-        "XIDEX": "xidex",
+        "DEX": "dex",
         "Playground": "playground",
         "IDE": "ide",
         "Explorer": "explorer",

@@ -3,6 +3,7 @@
 import reflex as rx
 
 from ..components.layout import page
+from ..components.link import more
 from ..data import HISTORY, TEAM
 
 
@@ -50,8 +51,7 @@ def about_page() -> rx.Component:
                         rx.el.div(
                             rx.el.h3(item.title),
                             rx.el.p(item.text),
-                            rx.el.a(item.source.label, rx.icon("arrow-up-right", size=14),
-                                    href=item.source.href),
+                            more(item.source.label, item.source.href, size=14),
                         ),
                         data_reveal="",
                     )
