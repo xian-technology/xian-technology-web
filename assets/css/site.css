@@ -479,6 +479,7 @@ html.dark { background: #0b0b0d }
 }
 .dark .agents { background: #121215 }
 .agents .heading { margin-bottom: 32px }
+.agent-open { margin-bottom: 32px }
 .resources { display: grid; gap: 2px }
 .resources a { display: grid; grid-template-columns: 28px 130px 1fr; align-items: baseline; gap: 12px; padding: 16px 4px; border-top: 1px solid var(--line); transition: padding .35s var(--ease), color .2s }
 .resources li:last-child a { border-bottom: 1px solid var(--line) }
