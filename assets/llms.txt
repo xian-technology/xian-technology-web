@@ -10,7 +10,7 @@
 - Chi is the execution budget, not a token. Every transaction supplies a positive chi limit. Simulate a call to estimate it before signing.
 - A block commits when validators holding more than two thirds of voting power sign it. Committed blocks are final.
 - By default, 30% of the fee for each successful paid call goes to the developers of the contracts it ran, weighted by execution cost. Validators can change the split by governance vote.
-- Hardened networks use ML-DSA-65 (FIPS 204) validator keys and hybrid Ed25519 + ML-DSA-65 account authorization with separate recovery keys.
+- Validators use ML-DSA-65 (FIPS 204) keys. Accounts use hybrid Ed25519 + ML-DSA-65 authorization with separate recovery keys.
 
 ## Write and test a contract
 

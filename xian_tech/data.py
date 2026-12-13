@@ -91,7 +91,7 @@ FACTS = (
     Fact("Python", "Contracts are a readable, deterministic subset of Python."),
     Fact("1 block", "Committed blocks are final. Malachite BFT never reorganizes history."),
     Fact("30%", "of each successful paid call’s fee goes to its contract developers by default."),
-    Fact("ML-DSA-65", "Hardened networks sign consensus with post-quantum keys (FIPS 204)."),
+    Fact("ML-DSA-65", "Every block and transaction is signed with post-quantum keys (FIPS 204)."),
 )
 
 
@@ -115,8 +115,8 @@ REASONS = (
            "Chi meters every operation. Simulate a call to see its cost before you sign. "
            "A transaction that runs out rolls back cleanly."),
     Reason("quantum", "Ready for post-quantum",
-           "Hardened networks use ML-DSA-65 validator keys and hybrid Ed25519 + ML-DSA-65 accounts "
-           "with a separate recovery key."),
+           "Validators sign with ML-DSA-65 keys. Accounts use hybrid Ed25519 + ML-DSA-65 "
+           "authorization with a separate recovery key."),
     Reason("govern", "Upgrades decided on-chain",
            "Validators propose and vote on contract calls and scheduled state patches. Every "
            "node applies an approved change at the same height."),
