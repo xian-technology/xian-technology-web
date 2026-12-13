@@ -547,7 +547,8 @@ a:hover .panel .watermark { opacity: .06; transform: none }
 }
 @media (max-width: 370px) {
   .action { font-size: 13px; padding-inline: 12px; gap: 6px }
-  .scene-controls .sound { padding-inline: 9px }
+  .scene-controls, .scene-controls :is(a,div,button) { gap: 6px; white-space: nowrap }
+  .scene-controls .sound { padding-inline: 9px; font-size: 12px }
 }
 @media (max-width: 760px) and (max-height: 760px) {
   .hero-copy { padding-top: 88px }
@@ -557,7 +558,7 @@ a:hover .panel .watermark { opacity: .06; transform: none }
   .landscape .artifact { top: 71%; width: min(48vw, 180px) }
 }
 @media (max-width: 540px) and (max-height: 670px) {
-  .journey { --scene: max(600px,100svh) }
+  .journey { --scene: max(568px,100svh) }
   .landscape .artifact { top: 73%; width: min(43vw, 153px) }
   .hero h1 { font-size: min(14.5vw,50px) }
   .scene-controls { bottom: 3% }
