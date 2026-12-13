@@ -59,10 +59,6 @@ class RoadmapColumn(TypedDict):
 class State(rx.State):
     """Global application state."""
 
-    image_lightbox_open: bool = False
-    image_lightbox_src: str = ""
-    image_lightbox_alt: str = ""
-    copied_code_key: str = ""
     roadmap_loading: bool = False
     roadmap_error: str = ""
     roadmap_columns: list[RoadmapColumn] = []
@@ -84,27 +80,6 @@ class State(rx.State):
         """Show skeletons while the roadmap data is still empty."""
         return self.roadmap_loading or (not self.roadmap_columns and not self.roadmap_error)
 
-    def open_image_lightbox(self, src: str, alt: str = ""):
-        """Show the image lightbox."""
-        self.image_lightbox_open = True
-        self.image_lightbox_src = src
-        self.image_lightbox_alt = alt
-
-    def close_image_lightbox(self):
-        """Hide the image lightbox."""
-        self.image_lightbox_open = False
-        self.image_lightbox_src = ""
-        self.image_lightbox_alt = ""
-
-    async def copy_code_with_feedback(self, code: str, key: str):
-        """Copy code and briefly show copied feedback for the selected key."""
-        self.copied_code_key = ""
-        yield
-        self.copied_code_key = key
-        yield rx.set_clipboard(code)
-        await asyncio.sleep(1.2)
-        if self.copied_code_key == key:
-            self.copied_code_key = ""
 
     async def load_roadmap(self):
         """Load the Fizzy roadmap board into state."""

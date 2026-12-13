@@ -10,21 +10,28 @@ documentation lives in [`xian-docs-web`](../xian-docs-web).
 
 ## Public entry points
 
-The homepage introduces Xian through local contract development. Its counter
-and switch are interactive walkthroughs. The browser illustrates the state
-changes without executing Python or submitting transactions. The first-contract
-guide links to the full local test workflow.
+The site is one homepage plus About, Roadmap, Contact and a 404 page.
 
-- Edit the project directory and developer links in `xian_tech/data.py`.
-  The project hosts are planned destinations. Keep availability language
-  aligned with the workspace launch status.
-- Keep `assets/llms.txt` accessible as plain text at the site root for agents.
-  The homepage links it as a document to bypass client-side route handling.
-- Site search filters the prebuilt page index in the browser. Use Cmd/Ctrl+K
-  to open it. Contact delivery and live roadmap data need the Reflex backend.
-- `assets/brand/` contains the rendered Xian mark, the three layers and a
-  network node. Motion can be paused and respects reduced-motion preferences.
-  The Geist fonts are self-hosted under the license in `assets/fonts/`.
+- **Homepage** — the hero with the Xian mark drawn from committed blocks, why
+  Xian, why Python contracts (an annotated token next to its Solidity
+  equivalent), a live contract lab, the execution path, the build workflow,
+  the ecosystem, agent resources and FAQ.
+- **Live lab** — runs the token contract in the browser through the
+  WebAssembly build of the Xian VM (`assets/vm/`, driven by
+  `assets/js/lab/`). Execution is local: no signatures, consensus or fees.
+- **Agents** — `assets/llms.txt` is served as plain text at the site root.
+  The header's Human/Agent switch renders it in a dialog. Links to static
+  files go through `components/link.py`, which makes them load as documents
+  so the client router does not answer them with the 404 page.
+- **Content** — all copy, links and project hosts live in `xian_tech/data.py`.
+  The project hosts (`https://<host>.xian.technology`) are planned
+  destinations. Keep availability language aligned with the workspace launch
+  status.
+- **Design** — plain CSS in `assets/css/site.css` (dark and light themes,
+  reduced-motion support) on top of Tailwind's preflight. Archivo and
+  JetBrains Mono are self-hosted under the OFL licenses in `assets/fonts/`.
+  Behavior is progressive: `assets/js/site.js` mounts the hero canvas, the lab
+  and the small interactions; every section is readable without JavaScript.
 
 ## Site Flow
 
@@ -75,8 +82,8 @@ an HTTPS reverse proxy.
   still renders, just without live items.
 - **No analytics-only build paths.** All public surfaces are usable
   without third-party tracking enabled.
-- **Tailwind v4 + Reflex.** Styling uses the Reflex Tailwind v4 plugin
-  configured in `rxconfig.py`.
+- **Static first.** Pages are pre-rendered HTML that agents and crawlers can
+  read; JavaScript only adds motion and the live lab.
 
 ## Configuration
 
@@ -117,14 +124,17 @@ cooldown uses the default of 30 seconds.
 
 - `xian_tech/` — Reflex app:
   - `xian_tech.py` — app entry and route registration.
-  - `pages/`, `components/` — page components and reusable UI.
-  - `state/` — UI / page state machines.
-  - `data.py` — static page content.
+  - `pages/` — one module per route.
+  - `sections/` — the homepage sections.
+  - `components/` — page shell, code blocks, the Xian mark and links.
+  - `state/` — roadmap and contact-form state.
+  - `data.py` — all site content.
   - `fizzy_api.py` — Fizzy API client for the roadmap.
   - `contact_email.py` — SMTP-backed contact-form delivery.
-  - `search.py` — site search.
-  - `theme.py` — design tokens.
-- `assets/` — static assets served by Reflex.
+- `assets/` — static assets served by Reflex: `css/`, `js/`, `vm/` (the
+  pinned WebAssembly VM and its notices), `fonts/`, `team/`, `llms.txt`.
+- `tests/` — pytest suite; `tests/lab.mjs` runs the displayed contracts in the
+  browser VM through Node.js.
 - `rxconfig.py` — Reflex runtime configuration.
 - `pyproject.toml`, `uv.lock` — uv dependency configuration.
 - `reflex-guide.md` — Reflex-specific notes for contributors.
@@ -154,7 +164,8 @@ uv run reflex export --frontend-only
 
 - Python 3.14
 - uv
-- Node.js ≥ 18 or Bun ≥ 1.1 (Reflex builds the frontend)
+- Node.js ≥ 18 or Bun ≥ 1.1 (Reflex builds the frontend; the lab test runs
+  on Node.js)
 - A compiler toolchain for transitive native dependencies
 
 ## Related Docs
