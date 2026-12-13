@@ -17,7 +17,7 @@ def hero() -> rx.Component:
             rx.el.a(rx.el.span(class_name="dot"), "Pre-launch: run Xian locally today",
                     rx.icon("arrow-right", size=15), href=docs("getting-started/"),
                     class_name="pill"),
-            rx.el.h1("Smart contracts in plain Python."),
+            rx.el.h1("Smart contracts in plain ", rx.el.span("Python", class_name="inked"), "."),
             rx.el.p(
                 "Xian is an open-source blockchain for applications you can read. Write "
                 "contracts in Python, test them with pytest and run them on a deterministic "

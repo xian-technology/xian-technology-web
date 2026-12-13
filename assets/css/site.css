@@ -201,6 +201,16 @@ html.dark { background: #0b0b0d }
   letter-spacing: -.048em;
   max-width: 11ch;
 }
+/* "Python" is stamped like the seal: white on red, square corners. The block hangs
+   past the text edge and its padding is cancelled by margins, so lines don't move. */
+.inked {
+  display: inline-block;
+  padding: .05em .09em .15em;
+  margin: -.05em 0 -.15em -.09em;
+  background: var(--seal);
+  color: var(--on-seal);
+}
+.inked::selection { background: var(--ink); color: var(--bg) }
 .lead { margin-top: 28px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.55; color: var(--ink-2); max-width: 560px }
 .hero .actions { margin-top: 36px }
 .hint { margin-top: 26px; font-size: 14px; color: var(--muted) }
@@ -586,7 +596,10 @@ html.dark { background: #0b0b0d }
   .hero-copy > :nth-child(3) { animation-delay: .16s }
   .hero-copy > :nth-child(4) { animation-delay: .24s }
   .hero-copy > :nth-child(5) { animation-delay: .32s }
+  .inked { animation: press .6s var(--ease) .5s both }
 }
+/* A short press, the way a seal meets paper; the word stays readable throughout. */
+@keyframes press { from { transform: scale(1.07) rotate(-2deg) } }
 
 @media (prefers-reduced-motion: reduce) {
   .site *, .site *::before, .site *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
