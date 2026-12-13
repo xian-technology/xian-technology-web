@@ -13,9 +13,9 @@ documentation lives in [`xian-docs-web`](../xian-docs-web).
 The site is one homepage plus About, Roadmap, Contact and a 404 page.
 
 - **Homepage** — the hero with the Xian mark drawn from committed blocks, why
-  Xian, why Python contracts (an annotated token next to its Solidity
-  equivalent), a live contract lab, the execution path, the build workflow,
-  the ecosystem, agent resources and FAQ.
+  Xian, why Python contracts (an annotated token contract), a live contract
+  lab, the execution path, the build workflow, the ecosystem, agent resources
+  and FAQ.
 - **Live lab** — runs the token contract in the browser through the
   WebAssembly build of the Xian VM (`assets/vm/`, driven by
   `assets/js/lab/`). Execution is local: no signatures, consensus or fees.

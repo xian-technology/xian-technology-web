@@ -8,7 +8,6 @@ from ..data import (
     LAB_SOURCE,
     PYTHON_KEEPS,
     PYTHON_REMOVES,
-    SOLIDITY_SOURCE,
     STAGES,
     STEPS,
     TOKEN_NOTES,
@@ -46,10 +45,6 @@ def tabs(name: str, labels: list[tuple[str, str]], panels: list[rx.Component],
     )
 
 
-def lines(source: str) -> str:
-    return f"{source.count(chr(10)) + 1} lines"
-
-
 def python() -> rx.Component:
     notes = rx.el.ol(
         *[rx.el.li(rx.el.b(note.title), note.text, data_line=str(note.line), tab_index=0)
@@ -83,11 +78,8 @@ def python() -> rx.Component:
             class_name="python-copy",
         ),
         rx.el.div(
-            tabs("compare",
-                 [("Xian", lines(TOKEN_SOURCE)), ("Solidity", lines(SOLIDITY_SOURCE))],
-                 [rx.el.div(code_block(TOKEN_SOURCE, data_annotated=""), notes),
-                  code_block(SOLIDITY_SOURCE, "solidity")],
-                 class_name="tabs compare"),
+            code_block(TOKEN_SOURCE, data_annotated=""),
+            notes,
             class_name="python-code",
             data_reveal="",
         ),

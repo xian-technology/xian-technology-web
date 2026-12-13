@@ -6,15 +6,13 @@ import reflex as rx
 
 KEYWORDS = {
     "python": r"def|return|assert|if|elif|else|for|in|not|and|or|import|from|with|as|True|False|None",
-    "solidity": r"pragma|solidity|contract|mapping|address|uint256|public|constructor|function"
-    r"|external|require|returns",
     "shell": r"uv|run|xian",
 }
-BUILTINS = r"Hash|Variable|LogEvent|indexed|ctx|int|str|bool|decimal|print|os|msg"
+BUILTINS = r"Hash|Variable|LogEvent|indexed|ctx|int|str|bool|decimal|print|os"
 
 TOKEN = {
     language: re.compile(
-        rf"(?P<comment>(?:#|//)[^\n]*)"
+        rf"(?P<comment>#[^\n]*)"
         rf"|(?P<string>\"[^\"\n]*\"|'[^'\n]*')"
         rf"|(?P<decorator>@\w+)"
         rf"|(?P<flag>(?<![\w-])--[\w-]+)"

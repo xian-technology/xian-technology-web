@@ -163,24 +163,6 @@ TOKEN_NOTES = (
     Annotation(10, "Signer", "ctx.caller is the account or contract calling this function."),
 )
 
-SOLIDITY_SOURCE = """// SPDX-License-Identifier: MIT
-pragma solidity ^0.8.24;
-
-contract Token {
-    mapping(address => uint256) public balances;
-
-    constructor() {
-        balances[msg.sender] = 1_000_000;
-    }
-
-    function transfer(uint256 amount, address to) external {
-        require(amount > 0, "Amount must be positive");
-        require(balances[msg.sender] >= amount, "Not enough balance");
-        balances[msg.sender] -= amount;
-        balances[to] += amount;
-    }
-}"""
-
 LAB_SOURCE = """balances = Hash(default_value=0)
 
 Transfer = LogEvent("Transfer", {

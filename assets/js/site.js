@@ -114,13 +114,12 @@ async function copy(button) {
 function annotate(event) {
   const list = event.target.closest?.(".notes");
   if (!list) return;
-  const panel = list.closest("[role=tabpanel]");
-  const code = panel.querySelector(".code");
+  const code = list.parentElement.querySelector(".code");
   const note = event.target.closest(".notes li");
   const lit = note !== null && (event.type === "mouseover" || event.type === "focusin");
   if (lit) code.style.setProperty("--hl", note.dataset.line);
   code.classList.toggle("lit", lit);
-  panel.querySelectorAll(".notes li").forEach(li => li.classList.toggle("on", lit && li === note));
+  list.querySelectorAll("li").forEach(li => li.classList.toggle("on", lit && li === note));
 }
 for (const type of ["mouseover", "mouseout", "focusin", "focusout"]) document.addEventListener(type, annotate);
 
