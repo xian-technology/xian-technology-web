@@ -348,15 +348,19 @@ html.dark { background: #0b0b0d }
   box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, .06);
 }
 .editor-pane { display: flex; flex-direction: column; border-right: 1px solid var(--code-line) }
-.editor-bar { display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--code-line); font: 500 13px var(--mono); color: rgba(255, 255, 255, .65) }
+.editor-bar { display: flex; align-items: center; justify-content: space-between; height: 52px; padding: 0 12px 0 20px; border-bottom: 1px solid var(--code-line); font: 500 13px var(--mono); color: rgba(255, 255, 255, .65); transition: color .2s, box-shadow .2s }
 .reset { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 8px; font-size: 12px; color: rgba(255, 255, 255, .7) }
 .reset:hover { background: rgba(255, 255, 255, .08); color: #fff }
-.editor { position: relative; flex: 1; min-height: 540px }
+/* Tall enough for every line of the starting contract (--rows comes from the page), so it
+   only scrolls once someone adds code. */
+.editor { position: relative; flex: 1; min-height: calc(var(--rows, 24) * 23px + 40px) }
 .editor pre, .editor textarea { position: absolute; inset: 0; margin: 0; padding: 20px 22px; overflow: auto; font: 13.5px/23px var(--mono); white-space: pre; tab-size: 4; border: 0 }
 .editor pre code { font: inherit; background: none; color: var(--code-ink) }
 .editor textarea { resize: none; background: transparent; color: transparent; caret-color: var(--seal-hot); outline: none }
 .editor textarea::selection { background: rgba(255, 82, 51, .35); color: transparent }
-.editor textarea:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 82, 51, .5) }
+/* One focus cue that can't collide with the lab's rounded corners: the filename bar lights up. */
+.site .editor textarea:focus-visible { outline: none }
+.editor-pane:has(textarea:focus-visible) .editor-bar { color: #fff; box-shadow: inset 0 -2px 0 var(--seal-hot) }
 
 .console { display: flex; flex-direction: column; gap: 14px; padding: 18px; font-size: 14px }
 .sender { display: flex; align-items: center; justify-content: space-between; gap: 12px }
@@ -615,7 +619,6 @@ html.dark { background: #0b0b0d }
   .python-code { position: static }
   .lab { grid-template-columns: minmax(0, 1fr) }
   .editor-pane { border-right: 0; border-bottom: 1px solid var(--code-line) }
-  .editor { min-height: 420px }
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   .footer-brand { grid-column: 1 / -1 }

@@ -148,6 +148,7 @@ def lab() -> rx.Component:
             rx.el.textarea(default_value=LAB_SOURCE, spell_check=False, auto_capitalize="off",
                            auto_complete="off", aria_label="Contract source", wrap="off"),
             class_name="editor",
+            style={"--rows": str(LAB_SOURCE.count("\n") + 1)},
         ),
         class_name="editor-pane",
     )
