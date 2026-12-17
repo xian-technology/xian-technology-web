@@ -22,6 +22,8 @@ uv run python -m compileall xian_tech
 uv run pytest
 ```
 
+- To refresh the self-hosted VM, pin the npm package as described in the README
+  and run `npm run sync:vm`. Keep the VM files and npm lockfile together.
 - `reflex run` starts local development.
 - `--env dev` uses Vite-style frontend development flow.
 - `export --frontend-only` builds static assets and helps debug frontend build issues.

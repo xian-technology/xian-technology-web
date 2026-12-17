@@ -1,0 +1,10 @@
+{
+  "name": "xian-technology-web",
+  "private": true,
+  "scripts": {
+    "sync:vm": "node scripts/sync-vm.mjs"
+  },
+  "devDependencies": {
+    "@xian-tech/vm": "0.3.2"
+  }
+}

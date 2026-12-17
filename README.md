@@ -17,7 +17,7 @@ The site is one homepage plus About, Roadmap, Contact and a 404 page.
   lab, the execution path, the build workflow, the ecosystem, agent resources
   and FAQ.
 - **Live lab** — runs the token contract in the browser through the
-  WebAssembly build of the Xian VM (`assets/vm/`, driven by
+  published `@xian-tech/vm` npm package (served from `assets/vm/`, driven by
   `assets/js/lab/`). Execution is local: no signatures, consensus or fees.
 - **Agents** — `assets/llms.txt` is served as plain text at the site root.
   The header's Human/Agent switch renders it in a dialog. Links to static
@@ -138,6 +138,22 @@ cooldown uses the default of 30 seconds.
 - `rxconfig.py` — Reflex runtime configuration.
 - `pyproject.toml`, `uv.lock` — uv dependency configuration.
 - `reflex-guide.md` — Reflex-specific notes for contributors.
+
+## Updating the homepage VM
+
+The site serves a checked-in copy of the published VM so a regular Reflex
+build needs no separate VM installation. To update the lab, choose the
+release that matches the target node. This example uses 0.3.2.
+
+```bash
+npm install --save-dev --save-exact @xian-tech/vm@0.3.2
+npm run sync:vm
+uv run --locked pytest -q tests/test_lab.py
+```
+
+Commit the npm manifest, lockfile and refreshed files under `assets/vm/`
+together. CI checks the JavaScript bindings, WebAssembly binary, license
+and notices against the locked npm archive.
 
 ## Validation
 

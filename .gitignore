@@ -19,3 +19,6 @@ target/
 # Local Reflex builds
 frontend.zip
 reflex.lock/
+
+# Published browser VM used to refresh the live lab
+/node_modules/
