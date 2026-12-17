@@ -1,5 +1,5 @@
-Xian VM browser runtime, @xian-tech/vm 0.3.1
-Source: https://github.com/xian-technology/xian-contracting/tree/3d79db92fc9b0b318b332664e94e84700df02088/packages/xian-vm-core/npm
+Xian VM browser runtime, @xian-tech/vm 0.3.2
+Source: https://github.com/xian-technology/xian-contracting/tree/2de5ad8e76eeba06526b7cdc9c60eb30d76ac3ad/packages/xian-vm-core/npm
 
 To refresh, run npm ci and npm run build in that package at the intended
 revision. Copy dist/xian_vm_core_bg.js and dist/xian_vm_core_bg.wasm here
