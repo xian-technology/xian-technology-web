@@ -1,0 +1,12 @@
+---
+// The monogram cut into a red seal, the way a signature is stamped.
+import Mark from "./Mark.astro";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "seal" } = Astro.props;
+---
+
+<span class={className} aria-hidden="true"><Mark /></span>

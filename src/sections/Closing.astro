@@ -1,0 +1,15 @@
+---
+import Icon from "../components/Icon.astro";
+import Seal from "../components/Seal.astro";
+import { GITHUB, docs } from "../data";
+---
+
+<section class="closing band" data-reveal>
+  <Seal class="seal large" />
+  <h2>Write your first contract today.</h2>
+  <p>It takes one clone and one test run. No node, wallet or tokens required.</p>
+  <div class="actions">
+    <a href={docs("getting-started/first-contract.html")} class="button">Start building<Icon name="arrow-up-right" size={18} /></a>
+    <a href={GITHUB} class="button ghost">Browse the code<Icon name="git-fork" size={17} /></a>
+  </div>
+</section>

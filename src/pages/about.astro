@@ -1,0 +1,40 @@
+---
+// The foundation, its people and where Xian comes from.
+import More from "../components/More.astro";
+import { HISTORY, TEAM } from "../data";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="About · Xian" description="The Xian Technology Foundation, its team and the history of Xian." main="inner">
+  <section class="band">
+    <div class="page-intro">
+      <h1>Python on-chain, carried forward since 2017.</h1>
+      <p>The Xian Technology Foundation is a small team of engineers and researchers. We maintain the Xian stack in the open: the contract language, the VM, the node and the tools around them.</p>
+    </div>
+  </section>
+  <section class="band">
+    <h2>The team</h2>
+    <div class="team">
+      {TEAM.map(person => (
+        <article class="person" data-reveal>
+          <img src={person.image} alt={`Portrait of ${person.name}`} width="400" height="400" loading="lazy" />
+          <h3>{person.name}</h3>
+          <span class="role">{person.role}</span>
+          <p>{person.bio}</p>
+          <div class="links">{person.links.map(link => <a href={link.href}>{link.label}</a>)}</div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="band">
+    <h2>History</h2>
+    <ol class="timeline">
+      {HISTORY.map(item => (
+        <li data-reveal>
+          <time>{item.date}</time>
+          <div><h3>{item.title}</h3><p>{item.text}</p><More label={item.source.label} href={item.source.href} size={14} /></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Layout>

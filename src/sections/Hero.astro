@@ -1,0 +1,24 @@
+---
+// Opening of the homepage: the promise and the Xian mark built from committed blocks.
+import Icon from "../components/Icon.astro";
+import Mark from "../components/Mark.astro";
+import { docs } from "../data";
+---
+
+<section class="hero band">
+  <div class="hero-copy">
+    <a href={docs("getting-started/")} class="pill"><span class="dot"></span>Pre-launch: run Xian locally today<Icon name="arrow-right" size={15} /></a>
+    <h1>Smart contracts in plain <span class="inked">Python</span>.</h1>
+    <p class="lead">Xian is an open-source blockchain for applications you can read. Write contracts in Python, test them with pytest and run them on a deterministic Rust VM. Malachite consensus makes every committed block final.</p>
+    <div class="actions">
+      <a href={docs("getting-started/")} class="button">Start building<Icon name="arrow-up-right" size={18} /></a>
+      <a href="#live" class="button ghost"><Icon name="play" size={16} />Run a contract</a>
+    </div>
+    <p class="hint">Are you an agent? Start with <a href="/llms.txt">/llms.txt</a>.</p>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <Mark class="hero-mark" />
+    <canvas class="blocks"></canvas>
+    <span class="glow"></span>
+  </div>
+</section>

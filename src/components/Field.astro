@@ -1,0 +1,20 @@
+---
+// A labelled input with room for the error the server or the live check reports.
+interface Props {
+  label: string;
+  name: string;
+  placeholder: string;
+  maxlength: number;
+  value?: string;
+  error?: string;
+  [attribute: string]: unknown;
+}
+
+const { label, name, error = "", ...input } = Astro.props;
+---
+
+<label class="field">
+  <span>{label}</span>
+  <input name={name} id={name} {...input} aria-describedby={`${name}-error`} aria-invalid={error ? "true" : undefined} />
+  <small class="field-error" id={`${name}-error`} hidden={!error}>{error}</small>
+</label>

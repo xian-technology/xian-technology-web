@@ -1,10 +1,30 @@
 {
   "name": "xian-technology-web",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node dist/server/entry.mjs",
+    "check": "astro check",
+    "test": "vitest run",
     "sync:vm": "node scripts/sync-vm.mjs"
   },
+  "dependencies": {
+    "@astrojs/node": "11.2.1",
+    "@lucide/astro": "1.94.0",
+    "astro": "7.5.2",
+    "nodemailer": "10.6.8"
+  },
   "devDependencies": {
-    "@xian-tech/vm": "0.3.2"
+    "@astrojs/check": "0.9.12",
+    "@types/node": "24.19.5",
+    "@types/nodemailer": "8.0.2",
+    "@xian-tech/vm": "0.3.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   }
 }

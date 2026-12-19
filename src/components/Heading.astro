@@ -1,0 +1,11 @@
+---
+// A section heading: title, one line of context and optional extras.
+interface Props {
+  title: string;
+  text: string;
+}
+
+const { title, text } = Astro.props;
+---
+
+<div class="heading" data-reveal><h2>{title}</h2><p>{text}</p><slot /></div>

@@ -1,0 +1,331 @@
+// Site content: links, products, facts and copy shared by pages and agent text.
+
+import type { IconName } from "./icons";
+
+export const SITE_URL = "https://xian.technology";
+export const DOCS = "https://docs.xian.technology";
+export const GITHUB = "https://github.com/xian-technology";
+export const EMAIL = "info@xian.technology";
+
+export const TITLE = "Xian — Smart contracts in Python";
+export const DESCRIPTION =
+  "Xian is an open-source blockchain for smart contracts written in Python. " +
+  "Contracts run on a deterministic Rust VM and are finalized by Malachite BFT consensus.";
+export const SOCIAL_IMAGE_URL = `${SITE_URL}/social-preview.png`;
+
+export const docs = (path: string): string => `${DOCS}/${path}`;
+
+export interface Link {
+  label: string;
+  href: string;
+}
+
+export interface Project {
+  name: string;
+  host: string;
+  icon: IconName;
+  summary: string;
+}
+
+export const projectUrl = (project: Project): string => `https://${project.host}.xian.technology`;
+
+export const PROJECTS: readonly Project[] = [
+  { name: "DEX", host: "dex", icon: "arrow-left-right",
+    summary: "Swap tokens, provide liquidity and follow every pool on live candlestick charts." },
+  { name: "Playground", host: "playground", icon: "play",
+    summary: "Write, deploy and call contracts in the browser. Your code never leaves your machine." },
+  { name: "IDE", host: "ide", icon: "square-code",
+    summary: "A full contract editor with compiler diagnostics, simulation and wallet deploys." },
+  { name: "Explorer", host: "explorer", icon: "scan-search",
+    summary: "Look up blocks, transactions, contracts and accounts." },
+  { name: "Contracting Hub", host: "hub", icon: "library-big",
+    summary: "Curated, versioned contracts with source diffs, lint reports and ratings." },
+  { name: "Governance", host: "governance", icon: "landmark",
+    summary: "Follow validator proposals, votes and protocol changes as they happen." },
+  { name: "Map", host: "map", icon: "waypoints",
+    summary: "Explore the whole Xian codebase as one interactive map of parts and connections." },
+  { name: "NFT", host: "nft", icon: "grid-2x2",
+    summary: "Mint, trade and collect, including pixel art that lives entirely on-chain." },
+];
+
+export const TOOLS: readonly Link[] = [
+  { label: "Python SDK", href: docs("tools/xian-py.html") },
+  { label: "TypeScript SDK", href: docs("tools/xian-js.html") },
+  { label: "Browser wallet", href: docs("tools/xian-wallet-browser.html") },
+  { label: "Mobile wallet", href: docs("tools/xian-wallet-mobile.html") },
+  { label: "Terminal wallet", href: docs("tools/xian-wallet-cli.html") },
+  { label: "xian-cli", href: docs("tools/xian-cli.html") },
+  { label: "Linter", href: docs("tools/linter.html") },
+  { label: "WebAssembly VM", href: docs("tools/vm.html") },
+];
+
+export const FACTS: readonly { figure: string; label: string }[] = [
+  { figure: "Python", label: "Contracts are a readable, deterministic subset of Python." },
+  { figure: "1 block", label: "Committed blocks are final. Malachite BFT never reorganizes history." },
+  { figure: "30%", label: "of each successful paid call’s fee goes to its contract developers by default." },
+  { figure: "ML-DSA-65", label: "Every block and transaction is signed with post-quantum keys (FIPS 204)." },
+];
+
+export type ReasonKey = "read" | "earn" | "final" | "chi" | "quantum" | "govern";
+
+export const REASONS: readonly { key: ReasonKey; title: string; text: string }[] = [
+  { key: "read", title: "Code your whole team can review",
+    text: "Contracts are ordinary-looking Python functions. Engineers, auditors and product " +
+      "people read the same rules the chain enforces." },
+  { key: "earn", title: "Developers earn from usage",
+    text: "By default, 30% of the fee for every successful paid call goes to the developers " +
+      "of the contracts it ran, weighted by execution cost. Validators can change the split by vote." },
+  { key: "final", title: "Final means final",
+    text: "A block commits when validators holding more than two thirds of voting power sign it. " +
+      "From then on it can’t be reverted, so apps can act on it immediately." },
+  { key: "chi", title: "Costs you can predict",
+    text: "Chi meters every operation. Simulate a call to see its cost before you sign. " +
+      "A transaction that runs out rolls back cleanly." },
+  { key: "quantum", title: "Ready for post-quantum",
+    text: "Validators sign with ML-DSA-65 keys. Accounts use hybrid Ed25519 + ML-DSA-65 " +
+      "authorization with a separate recovery key." },
+  { key: "govern", title: "Upgrades decided on-chain",
+    text: "Validators propose and vote on contract calls and scheduled state patches. Every " +
+      "node applies an approved change at the same height." },
+];
+
+export const PYTHON_KEEPS = [
+  "Functions, loops and conditionals",
+  "Lists, dicts, tuples and comprehensions",
+  "f-strings, assert and type hints",
+  "Exact decimals with 30 fractional digits",
+];
+export const PYTHON_REMOVES = [
+  "File, network and OS access",
+  "Arbitrary imports and dynamic code",
+  "Classes, async and generators",
+  "Wall-clock time and secret randomness",
+];
+
+export const TOKEN_SOURCE = `balances = Hash(default_value=0)
+
+@construct
+def seed():
+    balances[ctx.caller] = 1_000_000
+
+@export
+def transfer(amount: int, to: str):
+    assert amount > 0, "Amount must be positive"
+    assert balances[ctx.caller] >= amount, "Not enough balance"
+    balances[ctx.caller] -= amount
+    balances[to] += amount`;
+
+export const TOKEN_NOTES: readonly { line: number; title: string; text: string }[] = [
+  { line: 1, title: "Storage", text: "Hash is persistent key-value state. Every validator stores the same values." },
+  { line: 3, title: "Constructor", text: "@construct runs once, when the contract is deployed." },
+  { line: 7, title: "Public function", text: "@export makes a function callable in a transaction." },
+  { line: 9, title: "Guard", text: "A failed assert rolls back every write and event of the call." },
+  { line: 10, title: "Signer", text: "ctx.caller is the account or contract calling this function." },
+];
+
+export const LAB_SOURCE = `balances = Hash(default_value=0)
+
+Transfer = LogEvent("Transfer", {
+    "sender": indexed(str),
+    "to": indexed(str),
+    "amount": int,
+})
+
+@construct
+def seed():
+    balances[ctx.caller] = 1000
+
+@export
+def transfer(amount: int, to: str):
+    assert amount > 0, "Amount must be positive"
+    assert balances[ctx.caller] >= amount, "Not enough balance"
+    balances[ctx.caller] -= amount
+    balances[to] += amount
+    Transfer({"sender": ctx.caller, "to": to, "amount": amount})
+
+@export
+def balance_of(account: str) -> int:
+    return balances[account]`;
+
+export const STAGES: readonly { name: string; role: string; text: string }[] = [
+  { name: "Wallet & SDK", role: "Sign",
+    text: "A wallet signs the call with the chain ID, a nonce and a chi limit, then sends it " +
+      "through the Python or TypeScript SDK." },
+  { name: "Malachite", role: "Order",
+    text: "Validators agree on the block. More than two thirds of voting power must sign " +
+      "before it commits." },
+  { name: "Xian node", role: "Execute",
+    text: "The application validates each transaction and runs the block, one transaction " +
+      "at a time, in a fixed order." },
+  { name: "Xian VM", role: "Compute",
+    text: "The Rust VM runs the canonical IR compiled from your Python and meters every step." },
+  { name: "State", role: "Commit",
+    text: "Writes, events and receipts are committed. Every validator arrives at the same state root." },
+];
+
+export type Language = "python" | "shell";
+
+export interface Step {
+  title: string;
+  text: string;
+  language: Language;
+  code: string;
+  href: string;
+}
+
+export const STEPS: readonly Step[] = [
+  { title: "Write", text: "A contract is a Python file with storage and exported functions.",
+    language: "python", code: `counter = Variable(default_value=0)
+
+@export
+def increment(by: int = 1) -> int:
+    assert by > 0, "Count up only"
+    counter.set(counter.get() + by)
+    return counter.get()`, href: docs("smart-contracts/contract-structure.html") },
+  { title: "Test", text: "Run it in the Xian VM with pytest. No node, no wallet, no tokens.",
+    language: "python", code: `from pathlib import Path
+from contracting.local import ContractingClient
+
+def test_increment(tmp_path):
+    with ContractingClient(storage_home=tmp_path) as client:
+        client.submit(Path("counter.py").read_text(), name="con_counter")
+        counter = client.get_contract_proxy("con_counter")
+        assert counter.increment() == 1
+        assert counter.increment(by=4) == 5`, href: docs("getting-started/first-contract.html") },
+  { title: "Run", text: "Start a local Malachite network and check that validators agree.",
+    language: "shell", code: `uv run --project xian-cli xian network localnet init --home ./malachite-dev
+uv run --project xian-cli xian network localnet start --home ./malachite-dev
+uv run --project xian-cli xian network localnet status --home ./malachite-dev`,
+    href: docs("node/malachite-localnet.html") },
+  { title: "Connect", text: "Read state and send transactions from Python or TypeScript.",
+    language: "python", code: `import os
+from xian_py import Wallet, Xian
+
+wallet = Wallet(private_key=os.environ["XIAN_PRIVATE_KEY"])
+
+with Xian("http://127.0.0.1:37000", wallet=wallet) as client:
+    counter = client.contract("con_counter")
+    tx = counter.send("increment", by=2, wait_for_tx=True)
+    print(tx.finalized, counter.get_state("counter"))`, href: docs("tools/xian-py.html") },
+];
+
+export const AGENT_RESOURCES: readonly { title: string; href: string; icon: IconName; text: string }[] = [
+  { title: "llms.txt", href: "/llms.txt", icon: "file-text",
+    text: "A plain-text map of Xian and every resource below." },
+  { title: "MCP server", href: docs("tools/mcp-server.html"), icon: "plug-zap",
+    text: "Query chains, inspect contracts and draft transactions from any MCP client." },
+  { title: "Contract guide", href: `${GITHUB}/xian-ai-guides/blob/main/contracting-guide.md`,
+    icon: "book-open-text", text: "The language rules and patterns an agent needs to write contracts." },
+  { title: "Agent skills", href: `${GITHUB}/xian-ai-skills`, icon: "sparkles",
+    text: "Install-ready skills, starting with the contract skill, plus node, wallet, SDK and DEX skills." },
+];
+
+export const AGENT_PROMPT =
+  "Read https://xian.technology/llms.txt and the Xian contract guide. Write a token contract " +
+  "with transfer, approve and transfer_from, then test it with ContractingClient and pytest. " +
+  "Ask before you install anything or touch a wallet.";
+
+export const FAQ: readonly { question: string; answer: string }[] = [
+  { question: "Is Xian live?",
+    answer: "Not yet. There is no public testnet or mainnet. You can test contracts on your " +
+      "computer today and run a multi-validator network locally." },
+  { question: "Can I use any Python package?",
+    answer: "No. Contracts use a restricted subset of Python and can import only other deployed " +
+      "contracts. Runtime modules such as hashlib, datetime and random are built in. Work " +
+      "that needs the network or files belongs in an off-chain service." },
+  { question: "What is chi?",
+    answer: "Chi is Xian’s execution budget, not a separate token. You set a chi limit per " +
+      "transaction and pay for the chi you use in XIAN. Simulate a call first to estimate it." },
+  { question: "How do developers earn?",
+    answer: "When a paid transaction succeeds, the developer share of its fee (30% by default) " +
+      "is split between the contracts it ran, weighted by execution cost. Validators can " +
+      "change the split by governance vote." },
+  { question: "How is Xian different from EVM chains?",
+    answer: "Xian doesn’t run the EVM. You write contracts in Python, validators compile them to " +
+      "a canonical IR and execute it on a deterministic Rust VM, and Malachite gives every " +
+      "committed block immediate finality." },
+  { question: "Where does Xian come from?",
+    answer: "Xian continues the Python contracting work begun at Lamden in 2017. Community " +
+      "developers started Xian in December 2023 and the Xian Technology Foundation now " +
+      "stewards it." },
+];
+
+export const SOCIAL: readonly Link[] = [
+  { label: "GitHub", href: GITHUB },
+  { label: "X", href: "https://x.com/xian_technology" },
+  { label: "Telegram", href: "https://t.me/xian_technology" },
+  { label: "YouTube", href: "https://www.youtube.com/xian-technology" },
+];
+
+export const NAV: readonly Link[] = [
+  { label: "Why Xian", href: "/#why" },
+  { label: "Python", href: "/#python" },
+  { label: "Try it", href: "/#live" },
+  { label: "Ecosystem", href: "/#ecosystem" },
+  { label: "Agents", href: "/#agents" },
+];
+
+export const FOOTER: readonly { title: string; links: readonly Link[] }[] = [
+  { title: "Build", links: [
+    { label: "Get started", href: docs("getting-started/") },
+    { label: "Documentation", href: DOCS },
+    { label: "Tutorials", href: docs("tutorials/") },
+    { label: "Run a node", href: docs("node/") },
+    { label: "GitHub", href: GITHUB },
+  ] },
+  { title: "Ecosystem", links: PROJECTS.map(project => ({ label: project.name, href: projectUrl(project) })) },
+  { title: "Xian", links: [
+    { label: "About", href: "/about" },
+    { label: "Roadmap", href: "/roadmap" },
+    { label: "Contact", href: "/contact" },
+    { label: "llms.txt", href: "/llms.txt" },
+  ] },
+];
+
+export const TEAM: readonly { name: string; role: string; bio: string; image: string; links: readonly Link[] }[] = [
+  { name: "David Strohmayer", role: "Core engineering",
+    bio: "Leads engineering across the node, the contracting runtime and infrastructure.",
+    image: "/team/david.webp",
+    links: [
+      { label: "GitHub", href: "https://github.com/Endogen" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/david-s-7501b6221" },
+      { label: "X", href: "https://x.com/Endogen_XIAN" },
+    ] },
+  { name: "Benjamin Gogan", role: "Protocol research",
+    bio: "Focuses on correctness, deterministic execution and the long-term integrity of the stack.",
+    image: "/team/benji.webp",
+    links: [
+      { label: "GitHub", href: "https://github.com/duelingbenjos" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/benjamingogan" },
+    ] },
+  { name: "Crosschainer", role: "Ecosystem and partnerships",
+    bio: "Supports the builders, partners and operators shipping applications on Xian.",
+    image: "/team/crosschainer.webp",
+    links: [
+      { label: "GitHub", href: "https://github.com/crosschainer" },
+      { label: "Telegram", href: "https://t.me/crosschainer" },
+    ] },
+];
+
+export const HISTORY: readonly { date: string; title: string; text: string; source: Link }[] = [
+  { date: "2017", title: "Lamden starts",
+    text: "Lamden launches as a Python-first blockchain and writes the Python contracting " +
+      "library that Xian still builds on.",
+    source: { label: "lamden/contracting", href: "https://github.com/lamden/contracting" } },
+  { date: "September 2023", title: "Lamden winds down",
+    text: "Lamden hands stewardship to its community and opens the contracting license " +
+      "for reuse. Its original node goes offline.",
+    source: { label: "Lamden’s farewell", href: "https://medium.com/lamden/farewell-ad8bb90caad" } },
+  { date: "December 2023", title: "Xian begins",
+    text: "Community developers keep the contracting library and pair it with a modern " +
+      "BFT consensus engine to build a dependable network.",
+    source: { label: "xian-network on GitHub", href: "https://github.com/xian-network" } },
+  { date: "November 2025", title: "The foundation forms",
+    text: "The Xian Technology Foundation forms to ship Xian as a complete, polished stack " +
+      "for Python on-chain development.",
+    source: { label: "xian-technology on GitHub", href: GITHUB } },
+  { date: "2026", title: "Native from end to end",
+    text: "A native Malachite consensus node and the Rust Xian VM take over block ordering " +
+      "and execution, ahead of the public launch.",
+    source: { label: "Architecture overview", href: docs("introduction/architecture-overview.html") } },
+];

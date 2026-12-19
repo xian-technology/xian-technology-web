@@ -1,44 +1,42 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-- `xian_tech/xian_tech.py` is the app entrypoint and route registry.
-- `xian_tech/pages/` contains route modules; each page should expose a `*_page` factory.
-- `xian_tech/sections/` holds the homepage sections; `xian_tech/components/` holds shared UI (layout, code blocks, the Xian mark, links).
-- `xian_tech/state/app.py` contains the roadmap and contact-form state.
-- `xian_tech/data.py` stores all site content and navigation metadata.
-- `assets/` serves static files (`css/site.css`, `js/site.js`, `js/hero.mjs`, `js/lab/`, the WebAssembly VM in `vm/`, fonts, team photos, `llms.txt`).
-- Root config lives in `pyproject.toml`, `rxconfig.py`, and `README.md`.
+- `src/pages/` holds one Astro file per route. Pages are prerendered; only `roadmap.astro` and `contact.astro` set `prerender = false` and render on request.
+- `src/sections/` holds the homepage sections; `src/components/` holds shared markup (header, footer, agent view, code blocks, the Xian mark, icons); `src/layouts/Layout.astro` is the page shell.
+- `src/data.ts` stores all site content and navigation metadata; `src/icons.ts` lists the Lucide icons in use.
+- `src/server/` holds the server-only modules: Fizzy client, roadmap board, contact handling, rate limiter, SMTP delivery and environment settings. `src/server/runtime.ts` is the only module that reads the environment.
+- `src/lib/` holds code shared by build, browser and server (syntax highlighting, contact rules).
+- `src/scripts/site.js` and `src/styles/` are bundled by Astro. `public/` is served as-is: the WebAssembly VM in `vm/`, the unbundled lab in `js/lab/`, fonts, team photos, favicons and `llms.txt`.
+- Root config lives in `astro.config.mjs`, `tsconfig.json`, `vitest.config.ts`, `package.json` and `README.md`.
 
 ## Build, Test, and Development Commands
-Use uv for all Python commands:
+Use npm with the lockfile:
 
 ```bash
-uv sync
-uv run reflex run
-uv run reflex run --env dev
-uv run reflex run --env prod --single-port --frontend-port 8001 --backend-port 8001
-uv run reflex export --frontend-only
-uv run python -m compileall xian_tech
-uv run pytest
+npm ci
+npm run dev        # development server with .env
+npm run check      # astro check (TypeScript)
+npm test           # vitest
+npm run build      # prerendered pages plus the Node server in dist/
+npm start          # node dist/server/entry.mjs
 ```
 
+- Set `ASTRO_TELEMETRY_DISABLED=1` in automation; CI does.
 - To refresh the self-hosted VM, pin the npm package as described in the README
   and run `npm run sync:vm`. Keep the VM files and npm lockfile together.
-- `reflex run` starts local development.
-- `--env dev` uses Vite-style frontend development flow.
-- `export --frontend-only` builds static assets and helps debug frontend build issues.
 
 ## Coding Style & Naming Conventions
-- Target Python 3.14 with 4-space indentation and PEP 8 style.
-- Use `snake_case` for modules/functions, `PascalCase` for classes, and descriptive route/page names.
-- Keep shared UI in `xian_tech/components/` instead of duplicating page markup.
-- Keep content/config data centralized in `xian_tech/data.py` when practical.
+- TypeScript in strict mode for `src/` and the tests; plain JavaScript modules for the browser scripts in `src/scripts/` and `public/js/lab/`.
+- Two-space indentation, `camelCase` functions and variables, `PascalCase` components and types, `UPPER_SNAKE_CASE` content constants.
+- Keep shared markup in `src/components/` instead of duplicating it across pages and sections.
+- Keep content in `src/data.ts`, and keep `public/llms.txt` in step with it; the tests compare them.
+- Icons come from `@lucide/astro` through `src/icons.ts`; add new ones there so names stay type-checked.
 
 ## Testing Guidelines
-- Place tests under `tests/` using `test_*.py` naming.
-- Add focused tests for state logic and API helpers (`fizzy_api.py`, `contact_email.py`).
-- `tests/test_lab.py` runs every contract the homepage displays through the browser VM with Node.js; keep it passing when editing those snippets.
-- Before opening a PR, run syntax and tests, then smoke-test key pages (`/`, `/roadmap`, `/contact`).
+- Place tests under `tests/` as `*.test.ts`; tests of the plain JavaScript modules are `*.test.mjs`.
+- `tests/pages.test.ts` renders every page through Astro's container API. `tests/lab.test.mjs` runs every contract the homepage displays through the browser VM; keep it passing when editing those snippets.
+- Server modules take their dependencies (settings, fetch, mail sender, clock) as arguments; test them with fakes rather than live services.
+- Before opening a PR, run the check, tests and build, then smoke-test key pages (`/`, `/roadmap`, `/contact`) in the browser, including a contact post.
 
 ## Commit & Pull Request Guidelines
 - Recent history favors short, imperative subjects; optional conventional prefixes are used (example: `fix: add Message-ID header to contact form emails`).

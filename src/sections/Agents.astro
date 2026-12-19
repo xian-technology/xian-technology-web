@@ -1,0 +1,21 @@
+---
+import Heading from "../components/Heading.astro";
+import Icon from "../components/Icon.astro";
+import TextBlock from "../components/TextBlock.astro";
+import { AGENT_PROMPT, AGENT_RESOURCES } from "../data";
+---
+
+<section id="agents" class="agents band">
+  <div class="agents-copy">
+    <Heading title="Made for humans and agents." text="Every page here is plain, structured HTML. Agents also get a text guide, a tool server and task skills." />
+    <button type="button" data-view="agent" class="button ghost agent-open"><Icon name="scan-text" size={17} />Open the agent view</button>
+    <ul class="resources" data-reveal>
+      {AGENT_RESOURCES.map(item => <li><a href={item.href}><Icon name={item.icon} size={20} /><b>{item.title}</b><span>{item.text}</span></a></li>)}
+    </ul>
+  </div>
+  <div class="terminal" data-reveal>
+    <div class="window-bar"><span></span><span></span><span></span><b>Prompt</b></div>
+    <TextBlock text={AGENT_PROMPT} />
+    <p class="safety"><Icon name="shield-check" size={16} />The MCP server runs locally and keeps wallet tools off until you opt in. Never paste a private key into a chat.</p>
+  </div>
+</section>

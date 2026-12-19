@@ -1,0 +1,14 @@
+---
+// The site's one text-link style: bold, underlined, with an arrow that steps out on hover.
+import Icon from "./Icon.astro";
+
+interface Props {
+  label: string;
+  href: string;
+  size?: number;
+}
+
+const { label, href, size = 16 } = Astro.props;
+---
+
+<a href={href} class="more">{label}<Icon name="arrow-up-right" size={size} /></a>

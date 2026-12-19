@@ -1,0 +1,24 @@
+---
+import { EMAIL, FOOTER, SOCIAL } from "../data";
+import Brand from "./Brand.astro";
+---
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <Brand />
+      <p>The open-source blockchain for smart contracts in Python.</p>
+      <div class="social">
+        {SOCIAL.map(link => <a href={link.href}>{link.label}</a>)}
+        <a href={`mailto:${EMAIL}`}>Email</a>
+      </div>
+    </div>
+    {FOOTER.map(group => (
+      <nav aria-label={group.title}>
+        <h2>{group.title}</h2>
+        {group.links.map(link => <a href={link.href}>{link.label}</a>)}
+      </nav>
+    ))}
+  </div>
+  <div class="footer-base"><small>© 2026 Xian Technology</small></div>
+</footer>

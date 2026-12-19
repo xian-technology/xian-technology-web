@@ -1,0 +1,39 @@
+---
+// Live roadmap board, rendered on request from Fizzy. Without Fizzy access it points to GitHub.
+import Icon from "../components/Icon.astro";
+import { GITHUB } from "../data";
+import Layout from "../layouts/Layout.astro";
+import RoadmapColumn from "../components/RoadmapColumn.astro";
+import type { Board } from "../server/roadmap";
+import { roadmap } from "../server/runtime";
+
+export const prerender = false;
+
+let board: Board | undefined;
+try {
+  board = await roadmap();
+} catch (error) {
+  console.error("Roadmap unavailable:", error instanceof Error ? error.message : error);
+}
+---
+
+<Layout title="Roadmap · Xian" description="What the Xian team is planning, building and shipping." main="inner">
+  <section class="roadmap band">
+    <div class="page-intro">
+      <h1>What we’re building next.</h1>
+      <p>The live board the team works from: planned, in progress and shipped.</p>
+    </div>
+    {board ? (
+      <>
+        <div class="board">{board.columns.map(column => <RoadmapColumn name={column.name} cards={column.cards} />)}</div>
+        {board.done.length > 0 && <RoadmapColumn name="Done" cards={board.done} done />}
+      </>
+    ) : (
+      <div class="board-fallback">
+        <h2>The roadmap is unavailable right now.</h2>
+        <p>Development continues in the open on GitHub.</p>
+        <a href={GITHUB} class="button ghost">Browse the repositories<Icon name="arrow-up-right" size={16} /></a>
+      </div>
+    )}
+  </section>
+</Layout>

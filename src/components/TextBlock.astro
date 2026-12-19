@@ -1,0 +1,12 @@
+---
+// Wrapped plain text, such as a prompt, with a copy button.
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div class="code text"><pre><code>{text}</code></pre><CopyButton /></div>

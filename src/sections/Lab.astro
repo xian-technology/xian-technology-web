@@ -1,0 +1,56 @@
+---
+// The live lab: the token contract runs in the browser build of the Xian VM.
+import Heading from "../components/Heading.astro";
+import Highlighted from "../components/Highlighted.astro";
+import Icon from "../components/Icon.astro";
+import More from "../components/More.astro";
+import Seal from "../components/Seal.astro";
+import { LAB_SOURCE } from "../data";
+import LabCall from "./LabCall.astro";
+import LabField from "./LabField.astro";
+
+const rows = LAB_SOURCE.split("\n").length;
+const presets = [
+  { label: "Overspend as bob", preset: { sender: "bob", method: "transfer", amount: "5000", to: "alice" } },
+  { label: "A negative amount", preset: { sender: "alice", method: "transfer", amount: "-5", to: "bob" } },
+];
+---
+
+<section id="live" class="band">
+  <Heading title="Run a real contract, right here." text="This is the Xian VM, the same Rust engine validators run, compiled to WebAssembly. Edit the code, pick a sender and call a function. Nothing leaves your browser." />
+  <div class="lab" data-reveal>
+    <div class="editor-pane">
+      <div class="editor-bar"><span>con_token.py</span><button type="button" class="reset"><Icon name="rotate-ccw" size={14} />Reset</button></div>
+      <div class="editor" style={`--rows: ${rows}`}>
+        <pre aria-hidden="true"><code><Highlighted source={LAB_SOURCE} /></code></pre>
+        <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Contract source" wrap="off">{LAB_SOURCE}</textarea>
+      </div>
+    </div>
+    <div class="console">
+      <div class="sender">
+        <span>Sender</span>
+        <div class="segmented" role="group" aria-label="Sender">
+          {["alice", "bob"].map(name => <button type="button" value={name} aria-pressed={name === "alice" ? "true" : "false"}>{name}</button>)}
+        </div>
+      </div>
+      <LabCall method="transfer" signature="transfer(amount, to)">
+        <LabField label="amount" name="amount" value="100" type="number" />
+        <LabField label="to" name="to" value="bob" />
+      </LabCall>
+      <LabCall method="balance_of" signature="balance_of(account)">
+        <LabField label="account" name="account" value="bob" />
+      </LabCall>
+      <div class="presets">
+        <span>Try</span>
+        {presets.map(({ label, preset }) => <button type="button" data-preset={JSON.stringify(preset)}>{label}</button>)}
+      </div>
+      <div class="state">
+        <h3>State</h3>
+        <table><tbody><tr><td colspan="2">Run a call to deploy the contract.</td></tr></tbody></table>
+      </div>
+      <ol class="log" aria-live="polite"></ol>
+    </div>
+    <div class="stamp" aria-hidden="true"><Seal /><span>Executed</span></div>
+  </div>
+  <p class="caption">Local execution only: no signatures, consensus or fees. To deploy several contracts and edit state, <More label="open the full Playground" href="https://playground.xian.technology" size={14} /></p>
+</section>

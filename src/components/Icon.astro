@@ -1,0 +1,15 @@
+---
+// A Lucide icon by name. Decorative by default: icons sit beside a text label.
+import { ICONS, type IconName } from "../icons";
+
+interface Props {
+  name: IconName;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 24, class: className } = Astro.props;
+const Glyph = ICONS[name];
+---
+
+<Glyph size={size} class={className} aria-hidden="true" />

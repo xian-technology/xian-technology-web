@@ -1,0 +1,7 @@
+---
+import { FACTS } from "../data";
+---
+
+<section class="facts band" aria-label="Xian at a glance">
+  <dl>{FACTS.map(fact => <div data-reveal><dt>{fact.figure}</dt><dd>{fact.label}</dd></div>)}</dl>
+</section>

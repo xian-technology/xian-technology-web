@@ -1,24 +1,18 @@
-assets/external/
 .claude
-.states
-.web
 .tmp
 test-results/
 .idea
-*.db
-__pycache__/
-*.py[cod]
 .env
 .DS_Store
 graphify-out/
 
 # Quality-tool output (crapper, dryer, mutator)
 .metrics/
+coverage/
 target/
 
-# Local Reflex builds
-frontend.zip
-reflex.lock/
+# Astro build output and generated types
+dist/
+.astro/
 
-# Published browser VM used to refresh the live lab
 /node_modules/

@@ -8,5 +8,5 @@ for (const file of [
   "LICENSE",
   "THIRD_PARTY_NOTICES.txt",
 ]) {
-  copyFileSync(join(vm, file), join("assets/vm", basename(file)));
+  copyFileSync(join(vm, file), join("public/vm", basename(file)));
 }

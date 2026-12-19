@@ -1,0 +1,117 @@
+// Behaviour of the homepage scripts that does not need a browser.
+import assert from "node:assert/strict";
+import { it } from "vitest";
+import { COLUMNS, placeBlocks, pose, progress, push } from "../src/scripts/hero.mjs";
+import { argument, compare, report, show, signature, tokens } from "../public/js/lab/ui.mjs";
+
+it("assembles, pushes and seals the hero blocks", () => {
+  // Hero: blocks fill exactly the cells inside the mark and fly in from the bottom left.
+  const size = 460;
+  const cell = size / COLUMNS;
+  const blocks = placeBlocks(size, (x, y) => x < size / 2 && y < size / 2, () => 0.5);
+  assert.equal(blocks.length, (COLUMNS / 2) ** 2);
+  assert.ok(blocks.every(b => b.tx < size / 2 && b.ty < size / 2));
+  const [topLeft] = blocks;
+  const bottomLeft = blocks.at(-COLUMNS / 2);
+  assert.ok(bottomLeft.delay < topLeft.delay, "the assembly starts at the bottom left");
+
+  assert.equal(progress(topLeft, 0, true), 1);
+  assert.equal(progress(topLeft, topLeft.delay, false), 0);
+  assert.equal(progress(topLeft, topLeft.delay + 5000, false), 1);
+
+  const settled = { ...topLeft };
+  const home = pose(settled, settled.delay + 5000, { size, cell, still: true });
+  assert.deepEqual([home.x, home.y, home.alpha], [settled.tx, settled.ty, 1]);
+  assert.equal(home.sealed, false);
+
+  // The pointer pushes a block away from itself, and the spring brings it back.
+  const pushed = { ...topLeft };
+  push(pushed, { x: pushed.tx - 4, y: pushed.ty }, cell * 3.2);
+  assert.ok(pushed.dx > 0);
+  for (let frame = 0; frame < 400; frame++) push(pushed, { x: -1e4, y: -1e4 }, cell * 3.2);
+  assert.ok(Math.abs(pushed.dx) < 1e-3);
+
+  // Every cell of a full mark gets a block, each starting on a ring around the centre.
+  const full = placeBlocks(size, () => true, () => 0);
+  assert.equal(full.length, COLUMNS ** 2);
+  assert.ok(full.every(b => b.tx > 0 && b.tx < size && b.ty > 0 && b.ty < size));
+  for (const r of [0, 1]) {
+    const [b] = placeBlocks(size, () => true, () => r);
+    const reach = Math.hypot(b.sx - size / 2, b.sy - size / 2);
+    assert.ok(Math.abs(reach - size * (0.45 + 0.5 * r)) < 1e-9, "blocks start 0.45–0.95 of the size from the centre");
+    assert.deepEqual([b.dx, b.dy, b.vx, b.vy, b.lit], [0, 0, 0, 0, 0]);
+  }
+  const latest = placeBlocks(size, () => true, () => 1).reduce((most, b) => Math.max(most, b.delay), 0);
+  assert.ok(latest <= 960, "the whole mark has started moving within a second");
+
+  // Halfway home a block sits between its start and its cell, and grows as it lands.
+  const flying = { ...topLeft };
+  const early = pose({ ...flying }, flying.delay + 100, { size, cell, still: false });
+  const mid = pose(flying, flying.delay + 160, { size, cell, still: false });
+  assert.ok(mid.alpha > early.alpha && mid.side > early.side);
+  assert.ok(Math.min(flying.sx, flying.tx) < mid.x && mid.x < Math.max(flying.sx, flying.tx));
+
+  // The commit wave seals every block once per cycle; a still hero never animates.
+  for (const b of [topLeft, bottomLeft, blocks.at(-1)]) {
+    const lit = [];
+    for (let t = 5000; t < 5000 + 4200; t += 16) lit.push(pose({ ...b }, t, { size, cell, still: false }).sealed);
+    assert.ok(lit.includes(true) && lit.includes(false));
+  }
+  const still = pose({ ...topLeft }, 7000, { size, cell, still: true });
+  assert.equal(still.sealed, false);
+  assert.equal(still.y, topLeft.ty);
+
+  // The push fades with distance and stops at the radius, on both axes.
+  const near = { ...topLeft };
+  const far = { ...topLeft };
+  const outside = { ...topLeft };
+  push(near, { x: near.tx, y: near.ty - 2 }, cell * 3);
+  push(far, { x: far.tx, y: far.ty - cell * 2 }, cell * 3);
+  push(outside, { x: outside.tx, y: outside.ty - cell * 3 }, cell * 3);
+  assert.ok(near.dy > far.dy && far.dy > 0);
+  assert.deepEqual([outside.dx, outside.dy], [0, 0]);
+  const centred = { ...topLeft };
+  push(centred, { x: centred.tx, y: centred.ty }, cell * 3);
+  assert.ok(Number.isFinite(centred.dx) && Number.isFinite(centred.dy), "a pointer dead centre cannot break a block");
+});
+
+it("formats what the lab shows", () => {
+  // The editor highlighter keeps every character and labels the Python it knows.
+  const source = '@export\ndef go(n: int = 1):  # hi\n    return "x"';
+  const pairs = tokens(source);
+  assert.equal(pairs.map(([, text]) => text).join(""), source + "\n");
+  assert.ok(pairs.every(([, text]) => text !== ""), "no empty fragments between adjacent tokens");
+  assert.deepEqual(tokens("  x = 1")[0], ["", "  x = "]);
+  assert.deepEqual(Object.fromEntries(pairs.filter(([kind]) => kind)), {
+    decorator: "@export", keyword: "return", function: "go", builtin: "int",
+    number: "1", comment: "# hi", string: '"x"',
+  });
+
+  assert.deepEqual([show(null), show(true), show(false), show(5), show("bob")], ["None", "True", "False", "5", '"bob"']);
+  assert.deepEqual([argument(" 100 "), argument("-5"), argument("bob"), argument("1.5")], [100, -5, "bob", "1.5"]);
+  assert.equal(signature("alice", "transfer", { amount: 100, to: "bob" }), 'alice → transfer(amount=100, to="bob")');
+
+  assert.deepEqual(report({ error: "boom" }), { failed: true, status: "not deployed", lines: [["error", "boom"]] });
+  assert.deepEqual(report({ outcome: { ok: false, chi: 85, error: "Not enough balance" } }), {
+    failed: true,
+    status: "failed · 85 chi",
+    lines: [["error", "Not enough balance"], ["state", "unchanged, every write rolled back"]],
+  });
+  assert.deepEqual(report({
+    outcome: {
+      ok: true, chi: 162, value: null,
+      writes: [["con_token.balances:bob", 100]],
+      events: [{ event: "Transfer", data: { amount: 100 } }],
+    },
+  }), {
+    failed: false,
+    status: "ok · 162 chi",
+    lines: [["returns", "None"], ["write", "balances:bob = 100"], ["event", 'Transfer {"amount":100}']],
+  });
+
+  const first = compare(new Map(), [["balances:alice", 1000]]);
+  assert.deepEqual(first.rows, [["balances:alice", 1000, true]]);
+  const second = compare(first.next, [["balances:alice", 900], ["balances:bob", 100]]);
+  assert.deepEqual(second.rows.map(([, , changed]) => changed), [true, true]);
+  assert.deepEqual(compare(second.next, [["balances:alice", 900]]).rows, [["balances:alice", 900, false]]);
+});

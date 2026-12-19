@@ -1,0 +1,49 @@
+---
+// Why Xian, as a ruled grid. Each reason has a small looping drawing; all purely decorative.
+import Heading from "../components/Heading.astro";
+import Seal from "../components/Seal.astro";
+import { REASONS } from "../data";
+
+const index = (n: number) => String(n).padStart(2, "0");
+---
+
+<section id="why" class="band">
+  <Heading title="Built for code you can trust." text="Xian keeps the language simple and makes the hard guarantees part of the protocol." />
+  <div class="reasons">
+    {REASONS.map((reason, i) => (
+      <article class={`reason r-${reason.key}`} data-reveal>
+        <span class="index" aria-hidden="true">{index(i + 1)}</span>
+        <div class={`visual v-${reason.key}`} aria-hidden="true">
+          {reason.key === "read" && [62, 84, 48, 76, 38].map(w => <i style={`--w: ${w}%`} />)}
+          {reason.key === "earn" && (
+            <>
+              <span class="share validators"><b>70%</b> validators</span>
+              <span class="share developers"><b>30%</b> developers</span>
+            </>
+          )}
+          {reason.key === "final" && (
+            <>
+              {[0, 1, 2, 3].map(() => <i />)}
+              <i class="sealed"><Seal /></i>
+            </>
+          )}
+          {reason.key === "chi" && (
+            <>
+              <span class="meter" />
+              <span class="unit">chi</span>
+            </>
+          )}
+          {reason.key === "quantum" && Array.from({ length: 40 }, (_, k) => <i style={`--d: ${((k % 10 + Math.floor(k / 10)) * 0.09).toFixed(2)}`} />)}
+          {reason.key === "govern" && (
+            <>
+              {[92, 74, 86, 64, 81].map(v => <i style={`--v: ${v}%`} />)}
+              <span class="threshold" />
+            </>
+          )}
+        </div>
+        <h3>{reason.title}</h3>
+        <p>{reason.text}</p>
+      </article>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,30 @@
+---
+// The homepage: Xian's story for people, in sections an agent can also read in order.
+import { DESCRIPTION, TITLE } from "../data";
+import Layout from "../layouts/Layout.astro";
+import Agents from "../sections/Agents.astro";
+import Architecture from "../sections/Architecture.astro";
+import Build from "../sections/Build.astro";
+import Closing from "../sections/Closing.astro";
+import Ecosystem from "../sections/Ecosystem.astro";
+import Facts from "../sections/Facts.astro";
+import Faq from "../sections/Faq.astro";
+import Hero from "../sections/Hero.astro";
+import Lab from "../sections/Lab.astro";
+import Python from "../sections/Python.astro";
+import Reasons from "../sections/Reasons.astro";
+---
+
+<Layout title={TITLE} description={DESCRIPTION} main="home" social>
+  <Hero />
+  <Facts />
+  <Reasons />
+  <Python />
+  <Lab />
+  <Architecture />
+  <Build />
+  <Ecosystem />
+  <Agents />
+  <Faq />
+  <Closing />
+</Layout>

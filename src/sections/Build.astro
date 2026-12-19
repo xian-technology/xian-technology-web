@@ -1,0 +1,24 @@
+---
+// The four-step workflow as accessible tabs; the first starts selected and the site script switches them.
+import CodeBlock from "../components/CodeBlock.astro";
+import Heading from "../components/Heading.astro";
+import More from "../components/More.astro";
+import { STEPS } from "../data";
+---
+
+<section id="build" class="band">
+  <Heading title="From idea to app in an afternoon." text="Four steps take a contract from your editor to a running application." />
+  <div class="tabs steps" data-tabs>
+    <div role="tablist" class="tablist">
+      {STEPS.map((step, i) => (
+        <button role="tab" type="button" id={`build-tab-${i}`} aria-selected={i === 0 ? "true" : "false"} aria-controls={`build-panel-${i}`} tabindex={i === 0 ? 0 : -1}>{step.title}</button>
+      ))}
+    </div>
+    {STEPS.map((step, i) => (
+      <div role="tabpanel" id={`build-panel-${i}`} aria-labelledby={`build-tab-${i}`} hidden={i !== 0}>
+        <p class="step-lead"><span>{step.text}</span><More label="Guide" href={step.href} size={14} /></p>
+        <CodeBlock source={step.code} language={step.language} />
+      </div>
+    ))}
+  </div>
+</section>

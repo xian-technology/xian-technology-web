@@ -1,0 +1,17 @@
+---
+// One exported function of the lab contract, with its arguments and a Run button.
+import Icon from "../components/Icon.astro";
+
+interface Props {
+  method: string;
+  signature: string;
+}
+
+const { method, signature } = Astro.props;
+---
+
+<form class="call" data-method={method}>
+  <code>{signature}</code>
+  <div class="fields"><slot /></div>
+  <button type="submit" class="run"><Icon name="play" size={13} />Run</button>
+</form>

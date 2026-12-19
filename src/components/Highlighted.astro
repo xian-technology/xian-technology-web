@@ -1,0 +1,14 @@
+---
+// Source text as highlighted spans; plain text stays a bare text node.
+import type { Language } from "../data";
+import { tokens } from "../lib/highlight";
+
+interface Props {
+  source: string;
+  language?: Language;
+}
+
+const { source, language = "python" } = Astro.props;
+---
+
+{tokens(source, language).map(([kind, text]) => (kind ? <span class={`t-${kind}`}>{text}</span> : text))}

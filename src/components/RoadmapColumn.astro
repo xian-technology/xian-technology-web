@@ -1,0 +1,26 @@
+---
+import type { Card } from "../server/roadmap";
+
+interface Props {
+  name: string;
+  cards: Card[];
+  done?: boolean;
+}
+
+const { name, cards, done = false } = Astro.props;
+---
+
+<section class:list={["column", { done }]}>
+  <header><h2>{name}</h2><span>{cards.length}</span></header>
+  <div class="cards">
+    {cards.map(card => {
+      const body = (
+        <div class="card">
+          <p>{card.title}</p>
+          {card.tags.length > 0 && <div class="tags">{card.tags.map(tag => <span>{tag}</span>)}</div>}
+        </div>
+      );
+      return card.url ? <a href={card.url} class="card-link">{body}</a> : body;
+    })}
+  </div>
+</section>

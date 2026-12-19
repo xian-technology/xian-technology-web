@@ -1,0 +1,23 @@
+---
+// Why Python contracts: what the language keeps and drops, and an annotated token contract.
+import CodeBlock from "../components/CodeBlock.astro";
+import Heading from "../components/Heading.astro";
+import Icon from "../components/Icon.astro";
+import More from "../components/More.astro";
+import { PYTHON_KEEPS, PYTHON_REMOVES, TOKEN_NOTES, TOKEN_SOURCE, docs } from "../data";
+---
+
+<section id="python" class="python band">
+  <div class="python-copy">
+    <Heading title="Why Python contracts?" text="Python is one of the most widely used languages in the world. Xian keeps its syntax and removes everything that could make two validators disagree." />
+    <div class="keep-remove" data-reveal>
+      <div><h3>You keep</h3><ul>{PYTHON_KEEPS.map(item => <li><Icon name="check" size={16} />{item}</li>)}</ul></div>
+      <div><h3>Xian removes</h3><ul>{PYTHON_REMOVES.map(item => <li><Icon name="minus" size={16} />{item}</li>)}</ul></div>
+    </div>
+    <p class="aside" data-reveal>Validators compile your source to a canonical IR and run it on the Xian VM, so Python is the language you write while Xian defines exactly what it does. <More label="See the language rules" href={docs("smart-contracts/valid-code.html")} size={15} /></p>
+  </div>
+  <div class="python-code" data-reveal>
+    <CodeBlock source={TOKEN_SOURCE} annotated />
+    <ol class="notes">{TOKEN_NOTES.map(note => <li data-line={note.line} tabindex="0"><b>{note.title}</b>{note.text}</li>)}</ol>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+import Heading from "../components/Heading.astro";
+import Icon from "../components/Icon.astro";
+import { FAQ } from "../data";
+---
+
+<section id="faq" class="band">
+  <Heading title="Questions, answered." text="The short version. The documentation has the long one." />
+  <div class="faq">
+    {/* A shared name makes the browser keep one answer open at a time. */}
+    {FAQ.map(item => <details name="faq" data-reveal><summary>{item.question}<Icon name="plus" size={18} /></summary><p>{item.answer}</p></details>)}
+  </div>
+</section>

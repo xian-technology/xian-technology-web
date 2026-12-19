@@ -1,0 +1,16 @@
+---
+// The page as an agent reads it: /llms.txt in a dialog, filled in by the site script.
+import { docs } from "../data";
+import Icon from "./Icon.astro";
+---
+
+<dialog id="agent-view" aria-label="Agent view">
+  <div class="agent-panel">
+    <div class="agent-bar">
+      <p><code>GET /llms.txt</code><span>text/plain</span></p>
+      <button type="button" class="icon-button" data-view="human" aria-label="Back to the human view"><Icon name="x" size={18} /></button>
+    </div>
+    <pre tabindex="0"><code>Loading /llms.txt …</code></pre>
+    <p class="agent-note">This is the page agents read. Fetch it directly at <a href="/llms.txt">/llms.txt</a>, or connect the <a href={docs("tools/mcp-server.html")}>MCP server</a>.</p>
+  </div>
+</dialog>

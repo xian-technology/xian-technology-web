@@ -1,0 +1,25 @@
+---
+// Site header: brand, section navigation, reading mode, theme and the main call to action.
+import { NAV, docs } from "../data";
+import Brand from "./Brand.astro";
+import Icon from "./Icon.astro";
+---
+
+<header class="site-header">
+  <div class="bar">
+    <Brand />
+    <nav id="site-nav" aria-label="Main">
+      {NAV.map(link => <a href={link.href}>{link.label}</a>)}
+      <button type="button" data-view="agent" aria-controls="agent-view" class="nav-agent"><Icon name="scan-text" size={20} />Agent view</button>
+    </nav>
+    <div class="tools">
+      <div class="audience" role="group" aria-label="Reading mode">
+        <button type="button" aria-pressed="true" data-view="human">Human</button>
+        <button type="button" aria-pressed="false" data-view="agent" aria-controls="agent-view">Agent</button>
+      </div>
+      <button type="button" class="icon-button theme-toggle" aria-label="Switch between light and dark theme"><Icon name="sun" size={18} class="sun" /><Icon name="moon" size={18} class="moon" /></button>
+      <a href={docs("getting-started/")} class="button small">Start building<Icon name="arrow-up-right" size={16} /></a>
+      <button type="button" class="menu-button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    </div>
+  </div>
+</header>

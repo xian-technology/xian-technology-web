@@ -1,0 +1,95 @@
+---
+// Contact form. It posts back to this page, which validates, rate-limits and sends the mail,
+// so it works without JavaScript; the script below only adds live hints.
+import Field from "../components/Field.astro";
+import Icon from "../components/Icon.astro";
+import { EMAIL, GITHUB } from "../data";
+import Layout from "../layouts/Layout.astro";
+import { EMAIL_PATTERN, MAX_LENGTH } from "../lib/contact-rules";
+import { handleSubmission, type Outcome } from "../server/contact";
+import { contactServices } from "../server/runtime";
+
+export const prerender = false;
+
+let outcome: Outcome | undefined;
+if (Astro.request.method === "POST") {
+  outcome = await handleSubmission(
+    { form: await Astro.request.formData(), peer: Astro.clientAddress, forwardedFor: Astro.request.headers.get("x-forwarded-for") },
+    contactServices(),
+  );
+  // After a send, a reload must not post the message twice.
+  if (outcome.sent) return Astro.redirect("/contact?sent=1", 303);
+  Astro.response.status = 422;
+}
+const sent = Astro.url.searchParams.has("sent");
+const values = outcome?.values;
+const cooldown = sent ? contactServices().settings.cooldownSeconds : 0;
+---
+
+<Layout title="Contact · Xian" description="Contact the Xian Technology Foundation." main="inner">
+  <section class="contact band">
+    <div class="page-intro">
+      <h1>Talk to the people building Xian.</h1>
+      <p>Partnerships, integrations, security reports or a question about the stack. We read every message.</p>
+      <ul class="channels">
+        <li><Icon name="mail" size={18} /><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+        <li><Icon name="send" size={18} /><a href="https://t.me/xian_technology">Telegram community</a></li>
+        <li><Icon name="git-fork" size={18} /><a href={GITHUB}>Issues on GitHub</a></li>
+      </ul>
+    </div>
+    <form method="post" action="/contact" class="contact-form" data-cooldown={cooldown || undefined}>
+      <div class="field-grid">
+        <Field label="Name" name="name" placeholder="Ada Lovelace" maxlength={MAX_LENGTH.name} autocomplete="name" value={values?.name} />
+        <Field label="Email *" name="email" placeholder="ada@example.com" maxlength={MAX_LENGTH.email} type="email" required
+               pattern={EMAIL_PATTERN.source} autocomplete="email" title="Enter a valid email address, like name@example.com."
+               value={values?.email} error={outcome?.emailError} />
+        <Field label="Organization" name="organization" placeholder="Company or DAO" maxlength={MAX_LENGTH.organization} autocomplete="organization" value={values?.organization} />
+        <Field label="Topic" name="topic" placeholder="Partnership, support or other" maxlength={MAX_LENGTH.topic} value={values?.topic} />
+      </div>
+      <label class="field">
+        <span>Message *</span>
+        <textarea name="message" id="message" rows="7" required maxlength={MAX_LENGTH.message}
+                  placeholder="Tell us what you’re building and how we can help."
+                  aria-describedby="message-error" aria-invalid={outcome?.messageError ? "true" : undefined}>{values?.message}</textarea>
+        <small class="field-error" id="message-error" hidden={!outcome?.messageError}>{outcome?.messageError}</small>
+      </label>
+      {outcome?.formError && <p class="notice error" role="alert"><Icon name="triangle-exclamation-point" size={17} />{outcome.formError}</p>}
+      {sent && <p class="notice" role="status"><Icon name="check" size={17} />Message sent. The foundation will follow up soon.</p>}
+      <button type="submit" class="button">Send message</button>
+    </form>
+  </section>
+</Layout>
+
+<script>
+  import { emailError, messageError } from "../lib/contact-rules";
+
+  // Live hints while typing, the same rules the server applies, and a pause after a send.
+  const form = document.querySelector<HTMLFormElement>(".contact-form");
+  if (form) {
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const checks: [string, (value: string) => string][] = [["email", emailError], ["message", messageError]];
+    for (const [name, check] of checks) {
+      const input = form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+      const hint = document.getElementById(`${name}-error`)!;
+      input.addEventListener("input", () => {
+        const error = check(input.value.trim());
+        hint.textContent = error;
+        hint.hidden = !error;
+        if (error) input.setAttribute("aria-invalid", "true");
+        else input.removeAttribute("aria-invalid");
+        form.querySelectorAll(".notice").forEach(notice => notice.remove());
+      });
+    }
+    form.addEventListener("submit", () => {
+      button.disabled = true;
+      button.textContent = "Sending…";
+    });
+    let remaining = Number(form.dataset.cooldown ?? 0);
+    const tick = () => {
+      button.disabled = remaining > 0;
+      button.textContent = remaining > 0 ? `Wait ${remaining} s` : "Send message";
+      if (remaining-- > 0) setTimeout(tick, 1000);
+    };
+    if (remaining > 0) tick();
+  }
+</script>

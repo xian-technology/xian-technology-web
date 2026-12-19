@@ -1,0 +1,14 @@
+---
+import Heading from "../components/Heading.astro";
+import More from "../components/More.astro";
+import { STAGES, docs } from "../data";
+---
+
+<section id="how" class="architecture band">
+  <Heading title="From signature to final state." text="Every transaction takes the same path through five parts, each with one job." />
+  <ol class="path" data-reveal>
+    {STAGES.map((stage, i) => <li style={`--i: ${i}`}><span class="station">{stage.role}</span><h3>{stage.name}</h3><p>{stage.text}</p></li>)}
+    <span class="packet" aria-hidden="true"></span>
+  </ol>
+  <More label="Read the architecture overview" href={docs("introduction/architecture-overview.html")} />
+</section>
