@@ -425,14 +425,17 @@ html.dark { background: #0b0b0d; color-scheme: dark }
 
 /* Architecture */
 
-.path { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; --cycle: 7s }
+/* One beat per stage: each station lights on its beat, and the packet hops to the next station
+   while the current one is lit, arriving as the next one lights up. */
+.path { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; --cycle: 7s; --beat: calc(var(--cycle) / 5.6) }
 .path::before { content: ""; position: absolute; top: 19px; left: 20px; right: 20px; height: 2px; background: var(--line-2) }
 .path li { position: relative }
-.station { position: relative; z-index: 1; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--panel); box-shadow: inset 0 0 0 1.5px var(--line-2); font-weight: 700; font-size: 14px; animation: pass var(--cycle) var(--ease) infinite; animation-delay: calc(var(--i) * var(--cycle) / 5.6) }
+.station { position: relative; z-index: 1; display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px; background: var(--panel); box-shadow: inset 0 0 0 1.5px var(--line-2); font-weight: 700; font-size: 14px; animation: pass var(--cycle) var(--ease) infinite; animation-delay: calc(var(--i) * var(--beat)) }
 .path h3 { margin-top: 22px; font-size: 19px; font-weight: 700; font-stretch: 106%; letter-spacing: -.02em }
 .path p { margin-top: 8px; font-size: 15px; color: var(--muted) }
-.packet { position: absolute; top: 14px; left: 0; width: 12px; height: 12px; border-radius: 4px; background: var(--seal); box-shadow: 0 0 0 6px var(--seal-soft); animation: travel var(--cycle) cubic-bezier(.45, 0, .55, 1) infinite }
-@keyframes travel { 0% { left: 0; opacity: 0 } 6% { opacity: 1 } 90% { opacity: 1 } 100% { left: calc(100% - 12px); opacity: 0 } }
+.path li:not(:last-child)::after { content: ""; position: absolute; top: 14px; left: 20px; width: 12px; height: 12px; border-radius: 4px; background: var(--seal); box-shadow: 0 0 0 6px var(--seal-soft); opacity: 0; animation: hop var(--cycle) cubic-bezier(.45, 0, .55, 1) infinite; animation-delay: calc(var(--i) * var(--beat) + var(--cycle) * .17) }
+/* The packet starts and ends behind a station pill, so it shows only between stations. */
+@keyframes hop { 0% { left: 20px; opacity: 1 } 9% { left: calc(100% + 40px); opacity: 1 } 9.5%, 100% { left: calc(100% + 40px); opacity: 0 } }
 @keyframes pass { 0%, 4% { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2) } 9%, 18% { background: var(--ink); color: var(--bg); box-shadow: inset 0 0 0 1.5px var(--ink) } 28%, 100% { background: var(--panel); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-2) } }
 
 /* Build steps */
@@ -669,7 +672,7 @@ html.dark { background: #0b0b0d; color-scheme: dark }
   .path::before { top: 20px; bottom: 20px; left: 5px; right: auto; width: 2px; height: auto }
   .path li { padding-left: 32px }
   .path li::before { content: ""; position: absolute; left: 1px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--line-2) }
-  .packet { left: 0; top: 0; animation-name: travel-down }
+  .path li:not(:last-child)::after { left: 0; animation-name: hop-down }
   .steps { grid-template-columns: minmax(0, 1fr) }
   .steps .tablist { flex-direction: row; grid-row: auto; overflow-x: auto; gap: 18px; border-bottom: 1px solid var(--line) }
   .steps .tablist button, .steps .tablist button:last-child { border: 0; padding: 0 0 12px; font-size: 22px; flex: none }
@@ -681,7 +684,7 @@ html.dark { background: #0b0b0d; color-scheme: dark }
   .contact { grid-template-columns: minmax(0, 1fr) }
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
-@keyframes travel-down { 0% { top: 0; opacity: 0 } 6% { opacity: 1 } 90% { opacity: 1 } 100% { top: calc(100% - 12px); opacity: 0 } }
+@keyframes hop-down { 0% { top: 14px; opacity: 0 } 1.5%, 7.5% { opacity: 1 } 9%, 100% { top: calc(100% + 42px); opacity: 0 } }
 
 @media (max-width: 600px) {
   .site { font-size: 16px }
