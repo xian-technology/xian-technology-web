@@ -23,7 +23,7 @@
     "@astrojs/check": "0.9.12",
     "@types/node": "24.19.5",
     "@types/nodemailer": "8.0.2",
-    "@xian-tech/vm": "0.3.2",
+    "@xian-tech/vm": "0.3.3",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   }

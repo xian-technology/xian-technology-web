@@ -158,10 +158,10 @@ failed loads are not cached.
 
 The site serves a checked-in copy of the published VM, so a build needs no
 separate VM installation. To update the lab, choose the release that matches
-the target node. This example uses 0.3.2.
+the target node. This example uses 0.3.3.
 
 ```bash
-npm install --save-dev --save-exact @xian-tech/vm@0.3.2
+npm install --save-dev --save-exact @xian-tech/vm@0.3.3
 npm run sync:vm
 npm test
 ```
