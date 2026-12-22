@@ -32,7 +32,6 @@ jobs:
           npm run sync:vm
           git diff --exit-code -- public/vm
 
-      # The remaining moderate advisories sit in build-time tooling (svgo's CSS parser).
       - name: Audit dependencies
         run: npm audit --audit-level=high
 
