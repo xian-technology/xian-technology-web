@@ -1,17 +1,20 @@
 import { readFileSync } from "node:fs";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
-import { AGENT_RESOURCES, PROJECTS, projectUrl } from "../src/data";
+import { AGENT_RESOURCES, BROWSER_WALLET_DOWNLOAD, DEVELOPER_TOOLS, PATHS, PROJECTS, projectUrl, TOOLS, WALLETS } from "../src/data";
 import { EMAIL_PATTERN } from "../src/lib/contact-rules";
 import { tokens } from "../src/lib/highlight";
 import NotFound from "../src/pages/404.astro";
 import About from "../src/pages/about.astro";
+import Build from "../src/pages/build.astro";
 import Contact from "../src/pages/contact.astro";
 import Home from "../src/pages/index.astro";
 import Roadmap from "../src/pages/roadmap.astro";
+import { GET as sitemap } from "../src/pages/sitemap.xml";
+import Use from "../src/pages/use.astro";
 
 const GUIDE = readFileSync("public/llms.txt", "utf8");
-const PAGES = { "/": Home, "/about": About, "/roadmap": Roadmap, "/contact": Contact, "/404": NotFound };
+const PAGES = { "/": Home, "/use": Use, "/build": Build, "/about": About, "/roadmap": Roadmap, "/contact": Contact, "/404": NotFound };
 
 let html: Record<string, string>;
 
@@ -43,6 +46,38 @@ describe("pages", () => {
   it("keeps the agent guide in step with the page", () => {
     for (const resource of AGENT_RESOURCES) if (resource.href.startsWith("http")) expect(GUIDE).toContain(resource.href);
     expect(GUIDE.toLowerCase()).toContain("no public testnet or mainnet");
+  });
+
+  it("sends people, builders and agents to their own page", () => {
+    expect(PATHS.map(path => path.href)).toEqual(["/use", "/build", "/llms.txt"]);
+    for (const path of PATHS) expect(html["/"]).toContain(`href="${path.href}"`);
+    for (const project of PROJECTS) {
+      expect(html[project.audience === "user" ? "/use" : "/build"]).toContain(`href="${projectUrl(project)}"`);
+    }
+    for (const tool of DEVELOPER_TOOLS) expect(html["/build"]).toContain(`href="${tool.href}"`);
+  });
+
+  it("offers every wallet with its guide, on the page and in llms.txt", () => {
+    const page = html["/use"]!.replace(/<\/?span[^>]*>/g, ""); // a command is split into words
+    for (const wallet of WALLETS) {
+      const get = "command" in wallet.get ? wallet.get.command : `href="${wallet.get.href}"`;
+      for (const part of [`id="${wallet.id}"`, `href="${wallet.guide}"`, get]) expect(page).toContain(part);
+      expect(TOOLS).toContainEqual({ label: wallet.name, href: `/use#${wallet.id}` });
+      expect(GUIDE).toContain(wallet.guide);
+      if ("command" in wallet.get) expect(GUIDE).toContain(wallet.get.command);
+    }
+    expect(GUIDE).toContain(`https://xian.technology${BROWSER_WALLET_DOWNLOAD}`);
+  });
+
+  it("gives every public page a canonical address, and leaves the 404 page out", async () => {
+    const map = await (await sitemap({ site: new URL("https://xian.technology") } as Parameters<typeof sitemap>[0])).text();
+    for (const route of Object.keys(PAGES).filter(route => route !== "/404")) {
+      const url = `https://xian.technology${route}`;
+      expect(html[route]).toContain(`<link rel="canonical" href="${url}"`);
+      expect(html[route]).toContain(`<meta property="og:url" content="${url}"`);
+      expect(map).toContain(`<loc>${url}</loc>`);
+    }
+    expect(html["/404"]).not.toContain("canonical");
   });
 
   it("shows the roadmap fallback without a Fizzy token", () => {

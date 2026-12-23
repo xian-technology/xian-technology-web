@@ -89,6 +89,10 @@ it("formats what the lab shows", () => {
 
   assert.deepEqual([show(null), show(true), show(false), show(5), show("bob")], ["None", "True", "False", "5", '"bob"']);
   assert.deepEqual([argument(" 100 "), argument("-5"), argument("bob"), argument("1.5")], [100, -5, "bob", "1.5"]);
+  // An int a JavaScript number would round keeps every digit.
+  assert.deepEqual(argument("99999999999999999999"), { __big_int__: "99999999999999999999" });
+  assert.equal(argument("9007199254740991"), Number.MAX_SAFE_INTEGER);
+  assert.equal(show(argument("99999999999999999999")), "99999999999999999999");
   assert.equal(signature("alice", "transfer", { amount: 100, to: "bob" }), 'alice → transfer(amount=100, to="bob")');
 
   assert.deepEqual(report({ error: "boom" }), { failed: true, status: "not deployed", lines: [["error", "boom"]] });

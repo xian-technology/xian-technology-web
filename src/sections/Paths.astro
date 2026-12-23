@@ -1,0 +1,18 @@
+---
+// The fork in the road under the hero: use Xian, build on it, or read it as an agent.
+import Icon from "../components/Icon.astro";
+import { PATHS } from "../data";
+---
+
+<section class="paths band" aria-label="Where to start">
+  <div class="projects thirds">
+    {PATHS.map(path => (
+      <a href={path.href} class="project" data-reveal>
+        <span class="project-top" aria-hidden="true"><Icon name={path.icon} size={22} /></span>
+        <h3>{path.title}</h3>
+        <p>{path.text}</p>
+        <span class="more">{path.action}<Icon name="arrow-right" size={16} /></span>
+      </a>
+    ))}
+  </div>
+</section>

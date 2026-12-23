@@ -40,12 +40,15 @@ function startSite(site) {
 
 document.addEventListener("click", event => {
   const target = event.target.closest("button, a");
+  if (!event.target.closest(".site-header")) toggleMenu(menuButton(), false);
+  // The dialog's panel covers it, so a click on the dialog itself landed on the backdrop.
+  if (event.target.matches("#agent-view")) return setView("human");
   if (!target) return;
   if (target.matches("[role=tab]")) return selectTab(target);
   if (target.matches(".copy")) return copy(target);
   if (target.matches(".menu-button")) return toggleMenu(target);
   if (target.matches(".theme-toggle")) return toggleTheme();
-  if (target.closest("#site-nav")) toggleMenu(document.querySelector(".menu-button"), false);
+  if (target.closest("#site-nav")) toggleMenu(menuButton(), false);
   if (target.dataset.view) setView(target.dataset.view);
 });
 
@@ -55,8 +58,10 @@ function toggleTheme() {
   const dark = !root.classList.contains("dark");
   root.classList.toggle("dark", dark);
   root.classList.toggle("light", !dark);
-  localStorage.setItem("theme", dark ? "dark" : "light");
+  try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch { /* Storage is blocked: the choice lasts for this page. */ }
 }
+
+const menuButton = () => document.querySelector(".menu-button");
 
 function toggleMenu(button, open = button.getAttribute("aria-expanded") !== "true") {
   if (!button) return;
@@ -75,11 +80,23 @@ function selectTab(tab) {
 }
 
 document.addEventListener("keydown", event => {
+  if (event.key !== "Escape" || menuButton()?.getAttribute("aria-expanded") !== "true") return;
+  toggleMenu(menuButton(), false);
+  menuButton().focus();
+});
+
+// Which tab a key moves to, from the current index and the number of tabs.
+const TAB_KEYS = {
+  ArrowLeft: (i, n) => (i - 1 + n) % n, ArrowUp: (i, n) => (i - 1 + n) % n,
+  ArrowRight: (i, n) => (i + 1) % n, ArrowDown: (i, n) => (i + 1) % n,
+  Home: () => 0, End: (_, n) => n - 1,
+};
+document.addEventListener("keydown", event => {
   const tab = event.target.closest?.("[role=tab]");
-  if (!tab || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key)) return;
+  const move = TAB_KEYS[event.key];
+  if (!tab || !move) return;
   const tabs = [...tab.closest("[role=tablist]").querySelectorAll("[role=tab]")];
-  const step = event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 1;
-  const next = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
+  const next = tabs[move(tabs.indexOf(tab), tabs.length)];
   event.preventDefault();
   next.focus();
   selectTab(next);
@@ -93,7 +110,7 @@ async function copy(button) {
     label.textContent = "Copied";
   } catch {
     getSelection().selectAllChildren(code);
-    label.textContent = "Press ⌘C";
+    label.textContent = /Mac|iP/.test(navigator.platform) ? "Press ⌘C" : "Press Ctrl+C";
   }
   button.classList.add("copied");
   setTimeout(() => {

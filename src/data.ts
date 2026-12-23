@@ -20,43 +20,140 @@ export interface Link {
   href: string;
 }
 
+export type Audience = "user" | "builder";
+
 export interface Project {
   name: string;
   host: string;
   icon: IconName;
+  audience: Audience;
+  /** Whether the hosted app already answers; the others open with the public network. */
+  open?: boolean;
   summary: string;
 }
 
 export const projectUrl = (project: Project): string => `https://${project.host}.xian.technology`;
 
 export const PROJECTS: readonly Project[] = [
-  { name: "DEX", host: "dex", icon: "arrow-left-right",
+  { name: "DEX", host: "dex", icon: "arrow-left-right", audience: "user",
     summary: "Swap tokens, provide liquidity and follow every pool on live candlestick charts." },
-  { name: "Playground", host: "playground", icon: "play",
+  { name: "Playground", host: "playground", icon: "play", audience: "builder", open: true,
     summary: "Write, deploy and call contracts in the browser. Your code never leaves your machine." },
-  { name: "IDE", host: "ide", icon: "square-code",
+  { name: "IDE", host: "ide", icon: "square-code", audience: "builder",
     summary: "A full contract editor with compiler diagnostics, simulation and wallet deploys." },
-  { name: "Explorer", host: "explorer", icon: "scan-search",
+  { name: "Explorer", host: "explorer", icon: "scan-search", audience: "user",
     summary: "Look up blocks, transactions, contracts and accounts." },
-  { name: "Contracting Hub", host: "hub", icon: "library-big",
+  { name: "Contracting Hub", host: "hub", icon: "library-big", audience: "builder",
     summary: "Curated, versioned contracts with source diffs, lint reports and ratings." },
-  { name: "Governance", host: "governance", icon: "landmark",
+  { name: "Governance", host: "governance", icon: "landmark", audience: "user",
     summary: "Follow validator proposals, votes and protocol changes as they happen." },
-  { name: "Map", host: "map", icon: "waypoints",
+  { name: "Map", host: "map", icon: "waypoints", audience: "builder",
     summary: "Explore the whole Xian codebase as one interactive map of parts and connections." },
-  { name: "NFT", host: "nft", icon: "grid-2x2",
+  { name: "NFT", host: "nft", icon: "grid-2x2", audience: "user",
     summary: "Mint, trade and collect, including pixel art that lives entirely on-chain." },
 ];
 
-export const TOOLS: readonly Link[] = [
-  { label: "Python SDK", href: docs("tools/xian-py.html") },
-  { label: "TypeScript SDK", href: docs("tools/xian-js.html") },
-  { label: "Browser wallet", href: docs("tools/xian-wallet-browser.html") },
-  { label: "Mobile wallet", href: docs("tools/xian-wallet-mobile.html") },
-  { label: "Terminal wallet", href: docs("tools/xian-wallet-cli.html") },
-  { label: "xian-cli", href: docs("tools/xian-cli.html") },
-  { label: "Linter", href: docs("tools/linter.html") },
-  { label: "WebAssembly VM", href: docs("tools/vm.html") },
+// Where a visitor goes next, by what they came for.
+export const PATHS: readonly { title: string; text: string; action: string; href: string; icon: IconName }[] = [
+  { title: "I want to use Xian", href: "/use", icon: "wallet", action: "Get a wallet",
+    text: "Pick a wallet, keep your own keys and see which apps are on the way." },
+  { title: "I want to build on Xian", href: "/build", icon: "square-code", action: "Start building",
+    text: "Write a contract, test it on your machine and connect an app to it." },
+  { title: "I’m an agent", href: "/llms.txt", icon: "scan-text", action: "Read llms.txt",
+    text: "Skip the layout. One plain-text page has the rules, the tools and every link." },
+];
+
+export interface Wallet {
+  id: string;
+  name: string;
+  icon: IconName;
+  platform: string;
+  summary: string;
+  guide: string;
+  /** How to get it: a link, or a command to run. */
+  get: Link | { command: string };
+}
+
+export const BROWSER_WALLET_REPO = "xian-wallet-browser";
+/** Redirects to the newest extension archive, so the link never names a version. */
+export const BROWSER_WALLET_DOWNLOAD = "/download/browser-wallet";
+
+export const WALLETS: readonly Wallet[] = [
+  { id: "browser-wallet", name: "Browser wallet", icon: "puzzle", platform: "Chrome and other Chromium browsers, version 123 or newer",
+    summary: "The easiest start. Send and receive, connect to apps and approve every request yourself.",
+    guide: docs("tools/xian-wallet-browser.html"),
+    get: { label: "Download the extension", href: BROWSER_WALLET_DOWNLOAD } },
+  { id: "mobile-wallet", name: "Mobile wallet", icon: "smartphone", platform: "Android and iOS 16.4 or newer",
+    summary: "The same accounts on your phone, with biometric unlock. There’s no ready-made app to install yet, so for now you build it from source.",
+    guide: docs("tools/xian-wallet-mobile.html"),
+    get: { label: "Build it from source", href: `${GITHUB}/xian-wallet-mobile#quick-start` } },
+  { id: "terminal-wallet", name: "Terminal wallet", icon: "terminal", platform: "macOS and Linux, with Python 3.14 and uv",
+    summary: "For the command line. An agent can prepare a transfer while you keep the key and approve it.",
+    guide: docs("tools/xian-wallet-cli.html"),
+    get: { command: "uv tool install xian-tech-wallet-cli" } },
+];
+
+export const INSTALL_STEPS: readonly { title: string; text: string }[] = [
+  { title: "Download and unzip",
+    text: "Put the unzipped folder somewhere permanent. Your browser loads the wallet from there, so don’t move or delete it later." },
+  { title: "Open the extensions page",
+    text: "Type chrome://extensions into the address bar and switch on Developer mode in the top corner." },
+  { title: "Load the wallet",
+    text: "Choose “Load unpacked” and select the folder that contains manifest.json. Pin Xian Wallet to keep it in reach." },
+  { title: "Create your account",
+    text: "Set a password, then write your recovery phrase on paper. It brings your accounts back if you lose this device." },
+];
+
+export const WALLET_FAQ: readonly { question: string; answer: string }[] = [
+  { question: "Can I use Xian today?",
+    answer: "There is no public network yet. You can set up a wallet now, but until launch it only has " +
+      "something to connect to if you or someone you trust runs a network." },
+  { question: "What is a recovery phrase?",
+    answer: "A list of words that restores your accounts on any device. Whoever has it controls your " +
+      "funds, and nobody at Xian can reset it. Keep it on paper and never type it into a website or a chat." },
+  { question: "Can I use one account in several wallets?",
+    answer: "Yes, if it was made from a recovery phrase. The same phrase and account number restore the " +
+      "same address in the browser, mobile and terminal wallets." },
+  { question: "How do I update the browser wallet?",
+    answer: "It doesn’t update itself. Export an encrypted backup under Settings → Backup, download the " +
+      "new version, replace the files in the same folder and press reload on the extensions page." },
+];
+
+export interface Tool extends Link {
+  icon: IconName;
+  summary: string;
+}
+
+export const DEVELOPER_TOOLS: readonly Tool[] = [
+  { label: "Python SDK", href: docs("tools/xian-py.html"), icon: "package",
+    summary: "Read state and send transactions from Python scripts and services." },
+  { label: "TypeScript SDK", href: docs("tools/xian-js.html"), icon: "braces",
+    summary: "Connect web apps to a node and to the visitor’s wallet." },
+  { label: "xian-cli", href: docs("tools/xian-cli.html"), icon: "terminal",
+    summary: "Set up nodes and run a local network of validators." },
+  { label: "Linter", href: docs("tools/linter.html"), icon: "list-checks",
+    summary: "Catch code the contract language doesn’t allow before you deploy." },
+  { label: "WebAssembly VM", href: docs("tools/vm.html"), icon: "cpu",
+    summary: "Run the Xian VM in a browser, as the live demo on this site does." },
+  { label: "MCP server", href: docs("tools/mcp-server.html"), icon: "plug-zap",
+    summary: "Give an AI assistant tools to query chains and inspect contracts." },
+];
+
+const WALLET_LINKS: readonly Link[] = WALLETS.map(wallet => ({ label: wallet.name, href: `/use#${wallet.id}` }));
+const [PYTHON_SDK, TYPESCRIPT_SDK, ...OTHER_TOOLS] = DEVELOPER_TOOLS;
+
+export const TOOLS: readonly Link[] = [PYTHON_SDK!, TYPESCRIPT_SDK!, ...WALLET_LINKS, ...OTHER_TOOLS];
+
+export const DEVELOPER_GUIDES: readonly Link[] = [
+  { label: "Your first contract", href: docs("getting-started/first-contract.html") },
+  { label: "Tutorials", href: docs("tutorials/") },
+  { label: "Language rules", href: docs("smart-contracts/valid-code.html") },
+  { label: "Testing", href: docs("smart-contracts/testing/") },
+  { label: "Contract standards", href: docs("smart-contracts/standards/") },
+  { label: "Security checklist", href: docs("smart-contracts/security/audit-checklist.html") },
+  { label: "Local network", href: docs("node/malachite-localnet.html") },
+  { label: "Run a node", href: docs("node/") },
+  { label: "Node APIs", href: docs("api/") },
 ];
 
 export const FACTS: readonly { figure: string; label: string }[] = [
@@ -257,23 +354,31 @@ export const SOCIAL: readonly Link[] = [
   { label: "YouTube", href: "https://www.youtube.com/xian-technology" },
 ];
 
+/** The header’s call to action, unless a page has its own. */
+export const START_BUILDING: Link = { label: "Start building", href: docs("getting-started/") };
+
 export const NAV: readonly Link[] = [
   { label: "Why Xian", href: "/#why" },
   { label: "Python", href: "/#python" },
   { label: "Try it", href: "/#live" },
   { label: "Ecosystem", href: "/#ecosystem" },
+  { label: "Wallets", href: "/use" },
   { label: "Agents", href: "/#agents" },
 ];
 
 export const FOOTER: readonly { title: string; links: readonly Link[] }[] = [
   { title: "Build", links: [
+    { label: "For developers", href: "/build" },
     { label: "Get started", href: docs("getting-started/") },
     { label: "Documentation", href: DOCS },
     { label: "Tutorials", href: docs("tutorials/") },
     { label: "Run a node", href: docs("node/") },
     { label: "GitHub", href: GITHUB },
   ] },
-  { title: "Ecosystem", links: PROJECTS.map(project => ({ label: project.name, href: projectUrl(project) })) },
+  { title: "Ecosystem", links: [
+    { label: "Wallets", href: "/use" },
+    ...PROJECTS.map(project => ({ label: project.name, href: projectUrl(project) })),
+  ] },
   { title: "Xian", links: [
     { label: "About", href: "/about" },
     { label: "Roadmap", href: "/roadmap" },

@@ -20,12 +20,14 @@ export function tokens(source) {
 }
 
 export const show = value =>
-  value === null ? "None" : value === true ? "True" : value === false ? "False" : JSON.stringify(value);
+  value?.__big_int__ ? value.__big_int__ : value === null ? "None" : value === true ? "True" : value === false ? "False" : JSON.stringify(value);
 
-// Form text becomes an int when it is one, as the contract's type hints expect.
+// Form text becomes an int when it is one, as the contract's type hints expect. Ints that a
+// JavaScript number would round travel in the VM's tagged form instead.
 export function argument(value) {
   const text = value.trim();
-  return /^-?\d+$/.test(text) ? Number(text) : text;
+  if (!/^-?\d+$/.test(text)) return text;
+  return Number.isSafeInteger(Number(text)) ? Number(text) : { __big_int__: String(BigInt(text)) };
 }
 
 export const signature = (sender, method, kwargs) =>

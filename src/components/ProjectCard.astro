@@ -1,0 +1,18 @@
+---
+// One hosted app in a ruled grid. Apps that already answer say so.
+import { projectUrl, type Project } from "../data";
+import Icon from "./Icon.astro";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<a href={projectUrl(project)} class="project" data-reveal>
+  <span class="project-top"><Icon name={project.icon} size={22} />{project.open && <span class="status"><span class="dot"></span>Open now</span>}<Icon name="arrow-up-right" size={18} /></span>
+  <h3>{project.name}</h3>
+  <p>{project.summary}</p>
+  <span class="host">{project.host}.xian.technology</span>
+</a>

@@ -17,8 +17,9 @@ if (Astro.request.method === "POST") {
     { form: await Astro.request.formData(), peer: Astro.clientAddress, forwardedFor: Astro.request.headers.get("x-forwarded-for") },
     contactServices(),
   );
-  // After a send, a reload must not post the message twice.
-  if (outcome.sent) return Astro.redirect("/contact?sent=1", 303);
+  // After a send, a reload must not post the message twice. The fragment brings the
+  // confirmation into view on small screens, where it sits below the fold.
+  if (outcome.sent) return Astro.redirect("/contact?sent=1#sent", 303);
   Astro.response.status = 422;
 }
 const sent = Astro.url.searchParams.has("sent");
@@ -54,7 +55,7 @@ const cooldown = sent ? contactServices().settings.cooldownSeconds : 0;
         <small class="field-error" id="message-error" hidden={!outcome?.messageError}>{outcome?.messageError}</small>
       </label>
       {outcome?.formError && <p class="notice error" role="alert"><Icon name="triangle-exclamation-point" size={17} />{outcome.formError}</p>}
-      {sent && <p class="notice" role="status"><Icon name="check" size={17} />Message sent. The foundation will follow up soon.</p>}
+      {sent && <p class="notice" id="sent" role="status"><Icon name="check" size={17} />Message sent. The foundation will follow up soon.</p>}
       <button type="submit" class="button">Send message</button>
     </form>
   </section>
@@ -91,5 +92,9 @@ const cooldown = sent ? contactServices().settings.cooldownSeconds : 0;
       if (remaining-- > 0) setTimeout(tick, 1000);
     };
     if (remaining > 0) tick();
+    // The back button can restore this page as it was left, with the button still on "Sending…".
+    addEventListener("pageshow", event => {
+      if (event.persisted && remaining <= 0) tick();
+    });
   }
 </script>

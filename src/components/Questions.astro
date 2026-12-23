@@ -1,0 +1,15 @@
+---
+// Questions that unfold into answers.
+import Icon from "./Icon.astro";
+
+interface Props {
+  items: readonly { question: string; answer: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="faq">
+  {/* A shared name makes the browser keep one answer open at a time. */}
+  {items.map(item => <details name="faq" data-reveal><summary>{item.question}<Icon name="plus" size={18} /></summary><p>{item.answer}</p></details>)}
+</div>

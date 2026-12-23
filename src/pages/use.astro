@@ -1,0 +1,44 @@
+---
+// For people who want to use Xian: get a wallet first, then see the apps.
+import Heading from "../components/Heading.astro";
+import Icon from "../components/Icon.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Questions from "../components/Questions.astro";
+import WalletCard from "../components/WalletCard.astro";
+import { BROWSER_WALLET_DOWNLOAD, INSTALL_STEPS, PROJECTS, WALLETS, WALLET_FAQ } from "../data";
+import Layout from "../layouts/Layout.astro";
+
+const number = (n: number) => String(n).padStart(2, "0");
+---
+
+<Layout title="Get a wallet · Xian" main="inner" action={{ label: "Get a wallet", href: "/use#wallets" }}
+        description="Get a Xian wallet for your browser, phone or terminal. Your keys stay on your device.">
+  <section class="band">
+    <div class="page-intro">
+      <h1>Get a wallet. Keep your own keys.</h1>
+      <p>A wallet holds your Xian accounts and asks you before anything is signed. Your keys stay on your device, and there’s nothing to sign up for.</p>
+    </div>
+  </section>
+  <section id="wallets" class="band">
+    <h2>Pick your wallet</h2>
+    <div class="projects thirds">{WALLETS.map((wallet, i) => <WalletCard wallet={wallet} suggested={i === 0} />)}</div>
+  </section>
+  <section id="install" class="split band">
+    <div>
+      <h2>Install the browser wallet</h2>
+      <p>It takes a few minutes on a computer. The wallet comes straight from its GitHub releases, so you add it to your browser by hand.</p>
+      <a href={BROWSER_WALLET_DOWNLOAD} class="button ghost">Download the extension<Icon name="download" size={17} /></a>
+    </div>
+    <ol class="timeline numbered">
+      {INSTALL_STEPS.map((step, i) => <li><span class="index" aria-hidden="true">{number(i + 1)}</span><div><h3>{step.title}</h3><p>{step.text}</p></div></li>)}
+    </ol>
+  </section>
+  <section id="apps" class="band">
+    <Heading title="What you’ll use it for." text="These apps open with the public network. Your wallet connects to them, and you approve each request." />
+    <div class="projects">{PROJECTS.filter(project => project.audience === "user").map(project => <ProjectCard project={project} />)}</div>
+  </section>
+  <section id="questions" class="band">
+    <h2>Good to know</h2>
+    <Questions items={WALLET_FAQ} />
+  </section>
+</Layout>

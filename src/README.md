@@ -8,19 +8,20 @@ roadmap and the contact form.
 
 ## Contents
 
-- `pages/` — one file per route: home, about, roadmap, contact, 404 and the
-  sitemap. Roadmap and contact render on request; the rest are prerendered.
-- `sections/` — the homepage sections in page order: hero, facts, reasons,
+- `pages/` — one file per route: home, use (wallets), build (developers),
+  about, roadmap, contact, 404, the sitemap and the browser wallet download.
+  Roadmap, contact and the download run on request; the rest are prerendered.
+- `sections/` — the homepage sections in page order: hero, paths, facts, reasons,
   Python, lab, architecture, build steps, ecosystem, agents, FAQ, closing.
 - `components/` — header, footer, agent view, code blocks with static
-  highlighting, the Xian mark and seal, icons and form fields.
+  highlighting, project and wallet cards, the Xian mark and seal, icons and form fields.
 - `layouts/Layout.astro` — the page shell: head tags, theme script, header,
   footer and the client script.
 - `data.ts` — every piece of site content; `icons.ts` — the icons in use.
 - `lib/` — syntax highlighting and the contact rules shared by browser and
   server.
 - `server/` — `fizzy.ts` (Fizzy API client), `roadmap.ts` (board layout and
-  cache), `contact.ts` (one submission), `rate-limit.ts`, `mail.ts` (SMTP),
+  cache), `contact.ts` (one submission), `releases.ts` (latest wallet release), `rate-limit.ts`, `mail.ts` (SMTP),
   `settings.ts` (environment parsing) and `runtime.ts` (wiring).
 - `scripts/` — `site.js` (interactions, theme, reveals) and `hero.mjs` (the
   hero canvas). The lab lives unbundled in `../public/js/lab/`.
