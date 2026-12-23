@@ -3,20 +3,31 @@
 `xian-technology-web` is the public marketing and information website for
 Xian Technology at [xian.technology](https://xian.technology). It is an
 [Astro](https://astro.build) site: every page is prerendered HTML, except the
-Fizzy-backed roadmap and the contact form, which a small Node server renders
-on request.
+Fizzy-backed roadmap, the contact form and the wallet download redirect, which
+a small Node server answers on request.
 
 This repo is the *brand site*, not the documentation. Developer
 documentation lives in [`xian-docs-web`](../xian-docs-web).
 
 ## Public entry points
 
-The site is one homepage plus About, Roadmap, Contact and a 404 page.
+The site is a homepage, a page for people who want a wallet, a page for
+developers, About, Roadmap, Contact and a 404 page.
 
 - **Homepage** — the hero with the Xian mark drawn from committed blocks, why
   Xian, why Python contracts (an annotated token contract), a live contract
   lab, the execution path, the build workflow, the ecosystem, agent resources
   and FAQ.
+- **Paths** — under the hero, visitors choose between `/use` (wallets,
+  installation, user apps), `/build` (workflow, tools, builder apps, guides)
+  and `/llms.txt` for agents.
+- **Wallet download** — `/download/browser-wallet` and `/download/android-wallet`
+  redirect to the extension archive and the APK in the latest releases of
+  `xian-wallet-browser` and `xian-wallet-mobile`. Each release must hold exactly
+  one matching file (`xian-wallet-extension-*.zip`, `*.apk`); GitHub’s "latest"
+  skips pre-releases. The iOS button opens the latest mobile release page. The lookup uses GitHub's
+  public API, is cached for ten minutes and falls back to the release page, so
+  the server needs outbound HTTPS to `api.github.com` for the direct download.
 - **Live lab** — runs the token contract in the browser through the
   published `@xian-tech/vm` npm package (served from `public/vm/`, driven by
   `public/js/lab/`). Execution is local: no signatures, consensus or fees.
@@ -24,7 +35,7 @@ The site is one homepage plus About, Roadmap, Contact and a 404 page.
   The header's Human/Agent switch renders it in a dialog.
 - **Content** — all copy, links and project hosts live in `src/data.ts`.
   The project hosts (`https://<host>.xian.technology`) are planned
-  destinations. Keep availability language aligned with the workspace launch
+  destinations until `open` is set on the project. Keep availability language aligned with the workspace launch
   status.
 - **Design** — plain CSS in `src/styles/site.css` (dark and light themes,
   reduced-motion support, crossfades between pages) on top of Tailwind's
@@ -130,12 +141,13 @@ failed loads are not cached.
   lab, a hash of the inline theme script in `src/layouts/Layout.astro` (or
   `'unsafe-inline'`), and `'unsafe-inline'` in `style-src` for the inline
   layout variables. `'unsafe-eval'` is not needed.
-- Home-page social preview metadata is defined in `src/data.ts` and rendered
-  by `src/layouts/Layout.astro`.
+- `src/layouts/Layout.astro` renders the canonical address and social preview
+  of every page that has a description.
 
 ## Key Directories
 
-- `src/pages/` — one file per route; `roadmap.astro` and `contact.astro` set
+- `src/pages/` — one file per route; `roadmap.astro`, `contact.astro` and
+  `download/[wallet].ts` set
   `prerender = false`.
 - `src/sections/` — the homepage sections.
 - `src/components/` — shared markup: header, footer, agent view, code blocks,

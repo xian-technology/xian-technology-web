@@ -5,6 +5,8 @@ const TOKEN = /(?<comment>#[^\n]*)|(?<string>"[^"\n]*"|'[^'\n]*')|(?<decorator>@
 const FIRST_RUN_TIMEOUT = 20000;  // includes compiling the Wasm VM
 const RUN_TIMEOUT = 4000;
 const LOG_SIZE = 12;
+// Sign, whole and fractional digits without padding zeros. The VM keeps 30 fractional digits.
+const NUMBER = /^(-?)(?=\.?\d)0*(\d*)(?:\.(\d{0,30}?)0*)?$/;
 
 // Source split into [kind, text] pairs; plain text has the kind "".
 export function tokens(source) {
@@ -19,13 +21,35 @@ export function tokens(source) {
   return pairs;
 }
 
-export const show = value =>
-  value === null ? "None" : value === true ? "True" : value === false ? "False" : JSON.stringify(value);
+const CONSTANTS = new Map([[null, "None"], [true, "True"], [false, "False"]]);
 
-// Form text becomes an int when it is one, as the contract's type hints expect.
+// A value as Python writes it. Numbers in the VM's tagged forms show their exact digits.
+export function show(value) {
+  if (CONSTANTS.has(value)) return CONSTANTS.get(value);
+  if (typeof value !== "object") return JSON.stringify(value);
+  if (Array.isArray(value)) return `[${value.map(show).join(",")}]`;
+  return value.__fixed__ ?? value.__big_int__
+    ?? `{${Object.entries(value).map(([key, item]) => `${JSON.stringify(key)}:${show(item)}`).join(",")}}`;
+}
+
+// Form text becomes a number when it is one, as the contract's type hints expect. Fractions, and
+// ints that a JavaScript number would round, travel in the VM's tagged forms to stay exact.
 export function argument(value) {
   const text = value.trim();
-  return /^-?\d+$/.test(text) ? Number(text) : text;
+  const number = NUMBER.exec(text);
+  if (!number) return text;
+  const [, sign, whole, fraction] = number;
+  if (fraction) return { __fixed__: `${sign}${whole || "0"}.${fraction}` };
+  const integer = BigInt(`${sign}${whole || "0"}`);
+  return Number.isSafeInteger(Number(integer)) ? Number(integer) : { __big_int__: String(integer) };
+}
+
+// Contracts write decimals with a dot, but many phone keypads only offer a comma.
+export function keepDot(field) {
+  if (field.inputMode !== "decimal" || !field.value.includes(",")) return;
+  const caret = field.selectionStart;
+  field.value = field.value.replaceAll(",", ".");
+  field.setSelectionRange(caret, caret);
 }
 
 export const signature = (sender, method, kwargs) =>
@@ -47,7 +71,7 @@ export function report({ outcome, error }) {
     lines: [
       ["returns", show(outcome.value)],
       ...outcome.writes.map(([key, value]) => ["write", `${key.replace(/^[^.]+\./, "")} = ${show(value)}`]),
-      ...outcome.events.map(({ event, data }) => ["event", `${event} ${JSON.stringify(data)}`]),
+      ...outcome.events.map(({ event, data }) => ["event", `${event} ${show(data)}`]),
     ],
   };
 }
@@ -117,6 +141,7 @@ class Lab {
     this.listeners = [
       [this.input, "input", () => this.edited()],
       [this.input, "scroll", () => this.view.parentElement.scrollTo(this.input.scrollLeft, this.input.scrollTop)],
+      [lab, "input", event => keepDot(event.target)],
       [lab, "submit", event => this.submit(event)],
       [lab, "click", event => this.click(event)],
       [lab, "keydown", event => this.keys(event)],

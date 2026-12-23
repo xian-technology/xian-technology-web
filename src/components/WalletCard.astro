@@ -1,0 +1,28 @@
+---
+// One wallet: where it runs, what it is for and the shortest way to get it.
+import type { Wallet } from "../data";
+import Icon from "./Icon.astro";
+import More from "./More.astro";
+import TextBlock from "./TextBlock.astro";
+
+interface Props {
+  wallet: Wallet;
+  /** Draws its button solid; one wallet per page is the suggested start. */
+  suggested: boolean;
+}
+
+const { wallet, suggested } = Astro.props;
+---
+
+<article class="project wallet" id={wallet.id} data-reveal>
+  <span class="project-top" aria-hidden="true"><Icon name={wallet.icon} size={22} /></span>
+  <h3>{wallet.name}</h3>
+  <p class="platform">{wallet.platform}</p>
+  <p>{wallet.summary}</p>
+  <div class="get">
+    {"command" in wallet.get
+      ? <TextBlock text={wallet.get.command} command />
+      : <div class="actions">{wallet.get.map(link => <a href={link.href} class:list={["button", { ghost: !suggested }]}>{link.label}<Icon name={link.icon} size={17} /></a>)}</div>}
+    <More label="Read the guide" href={wallet.guide} size={14} />
+  </div>
+</article>

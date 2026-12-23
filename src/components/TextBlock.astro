@@ -4,9 +4,11 @@ import CopyButton from "./CopyButton.astro";
 
 interface Props {
   text: string;
+  /** A command wraps between its words only, never inside a package name. */
+  command?: boolean;
 }
 
-const { text } = Astro.props;
+const { text, command = false } = Astro.props;
 ---
 
-<div class="code text"><pre><code>{text}</code></pre><CopyButton /></div>
+<div class="code text"><pre><code>{command ? text.split(/( )/).map(part => part === " " ? part : <span class="word">{part}</span>) : text}</code></pre><CopyButton /></div>

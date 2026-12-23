@@ -1,20 +1,13 @@
 ---
 import Heading from "../components/Heading.astro";
-import Icon from "../components/Icon.astro";
-import { PROJECTS, TOOLS, projectUrl } from "../data";
+import ProjectCard from "../components/ProjectCard.astro";
+import { PROJECTS, TOOLS } from "../data";
 ---
 
 <section id="ecosystem" class="band">
-  <Heading title="One stack. Every tool you need." text="Trade, build, inspect and govern with apps designed for Xian from day one. The hosted versions open with the public network." />
+  <Heading title="One stack. Every tool you need." text="Trade, build, inspect and govern with apps designed for Xian from day one. The Playground is open now, and the other hosted versions open with the public network." />
   <div class="projects">
-    {PROJECTS.map(project => (
-      <a href={projectUrl(project)} class="project" data-reveal>
-        <span class="project-top" aria-hidden="true"><Icon name={project.icon} size={22} /><Icon name="arrow-up-right" size={18} /></span>
-        <h3>{project.name}</h3>
-        <p>{project.summary}</p>
-        <span class="host">{project.host}.xian.technology</span>
-      </a>
-    ))}
+    {PROJECTS.map(project => <ProjectCard project={project} />)}
   </div>
   <div class="toolbelt" data-reveal>
     <span>SDKs and tools</span>

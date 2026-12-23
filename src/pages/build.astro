@@ -1,0 +1,44 @@
+---
+// For developers: the four-step workflow, the tools, the builder apps and the guides.
+import Heading from "../components/Heading.astro";
+import Icon from "../components/Icon.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { DEVELOPER_GUIDES, DEVELOPER_TOOLS, PROJECTS, START_BUILDING } from "../data";
+import Layout from "../layouts/Layout.astro";
+import Build from "../sections/Build.astro";
+---
+
+<Layout title="Build on Xian" main="inner"
+        description="Everything you need to write, test and ship Python smart contracts on Xian: SDKs, tools, apps and guides.">
+  <section class="band">
+    <div class="page-intro">
+      <h1>Build on Xian with the Python you know.</h1>
+      <p>Write a contract, test it with pytest and run a network on your own machine. You don’t need a node, a wallet or tokens to begin.</p>
+      <div class="actions">
+        <a href={START_BUILDING.href} class="button">{START_BUILDING.label}<Icon name="arrow-up-right" size={18} /></a>
+        <a href="/#live" class="button ghost"><Icon name="play" size={16} />Run a contract</a>
+      </div>
+    </div>
+  </section>
+  <Build />
+  <section id="tools" class="band">
+    <Heading title="SDKs and tools." text="Use what fits your project. Each one is open source and works on its own." />
+    <div class="projects thirds">
+      {DEVELOPER_TOOLS.map(tool => (
+        <a href={tool.href} class="project tool" data-reveal>
+          <span class="project-top" aria-hidden="true"><Icon name={tool.icon} size={22} /><Icon name="arrow-up-right" size={18} /></span>
+          <h3>{tool.label}</h3>
+          <p>{tool.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section id="apps" class="band">
+    <Heading title="Apps for builders." text="The Playground is open today. The others open with the public network." />
+    <div class="projects">{PROJECTS.filter(project => project.audience === "builder").map(project => <ProjectCard project={project} />)}</div>
+    <div class="toolbelt" data-reveal>
+      <span>Guides</span>
+      {DEVELOPER_GUIDES.map(guide => <a href={guide.href}>{guide.label}</a>)}
+    </div>
+  </section>
+</Layout>

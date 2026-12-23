@@ -30,6 +30,13 @@
 - [Chi and fees](https://docs.xian.technology/concepts/chi.html)
 - [Architecture overview](https://docs.xian.technology/introduction/architecture-overview.html)
 
+## Get a wallet
+
+- [Wallets for people](https://xian.technology/use): compare the three wallets and install one.
+- [Browser wallet](https://docs.xian.technology/tools/xian-wallet-browser.html): extension for Chromium browsers. [Download the newest release](https://xian.technology/download/browser-wallet), unzip it and load the folder as an unpacked extension.
+- [Mobile wallet](https://docs.xian.technology/tools/xian-wallet-mobile.html): Android and iOS. [Download the newest Android release](https://xian.technology/download/android-wallet), or find both apps on the [release page](https://github.com/xian-technology/xian-wallet-mobile/releases/latest).
+- [Terminal wallet](https://docs.xian.technology/tools/xian-wallet-cli.html): `uv tool install xian-tech-wallet-cli`. An agent can prepare and submit a transfer that the owner approves, without access to the spending key.
+
 ## Agent tools
 
 - [MCP server](https://docs.xian.technology/tools/mcp-server.html): wallets, reads, simulations, submissions and DEX events for MCP clients.
@@ -41,7 +48,7 @@ Run the MCP server locally. Its wallet tools stay disabled until you opt in; kee
 
 ## Ecosystem
 
-These hosted apps are planned and open with the public network. They are websites, not node endpoints.
+The Playground is open now. The other hosted apps are planned and open with the public network. They are websites, not node endpoints.
 
 - [DEX](https://dex.xian.technology): swap tokens and provide liquidity.
 - [Playground](https://playground.xian.technology): write, deploy and call contracts in the browser.
@@ -60,6 +67,7 @@ These hosted apps are planned and open with the public network. They are website
 
 ## About
 
+- [For developers](https://xian.technology/build): tools, builder apps and guides on one page.
 - [About the foundation](https://xian.technology/about)
 - [Roadmap](https://xian.technology/roadmap)
 - [Contact](https://xian.technology/contact)

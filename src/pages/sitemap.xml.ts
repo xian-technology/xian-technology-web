@@ -1,7 +1,7 @@
 // The public pages, for search engines. The 404 page is left out on purpose.
 import type { APIRoute } from "astro";
 
-const PAGES = ["/", "/about", "/roadmap", "/contact"];
+const PAGES = ["/", "/use", "/build", "/about", "/roadmap", "/contact"];
 
 export const GET: APIRoute = ({ site }) => {
   const urls = PAGES.map(path => `<url><loc>${new URL(path, site)}</loc></url>`).join("");

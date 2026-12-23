@@ -11,12 +11,14 @@ import Facts from "../sections/Facts.astro";
 import Faq from "../sections/Faq.astro";
 import Hero from "../sections/Hero.astro";
 import Lab from "../sections/Lab.astro";
+import Paths from "../sections/Paths.astro";
 import Python from "../sections/Python.astro";
 import Reasons from "../sections/Reasons.astro";
 ---
 
-<Layout title={TITLE} description={DESCRIPTION} main="home" social>
+<Layout title={TITLE} description={DESCRIPTION} main="home">
   <Hero />
+  <Paths />
   <Facts />
   <Reasons />
   <Python />
