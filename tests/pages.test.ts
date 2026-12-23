@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
-import { AGENT_RESOURCES, ANDROID_WALLET_DOWNLOAD, BROWSER_WALLET_DOWNLOAD, DEVELOPER_TOOLS, PATHS, PROJECTS, projectUrl, TOOLS, WALLETS } from "../src/data";
+import { AGENT_RESOURCES, ANDROID_WALLET_DOWNLOAD, BROWSER_WALLET_DOWNLOAD, DEVELOPER_TOOLS, NAV, PATHS, PROJECTS, projectUrl, TOOLS, WALLETS } from "../src/data";
 import { EMAIL_PATTERN } from "../src/lib/contact-rules";
 import { tokens } from "../src/lib/highlight";
 import NotFound from "../src/pages/404.astro";
@@ -56,6 +56,29 @@ describe("pages", () => {
       expect(html[project.audience === "user" ? "/use" : "/build"]).toContain(`href="${projectUrl(project)}"`);
     }
     for (const tool of DEVELOPER_TOOLS) expect(html["/build"]).toContain(`href="${tool.href}"`);
+  });
+
+  it("keeps the top menu to sections of the homepage", () => {
+    for (const { href } of NAV) {
+      expect(href).toMatch(/^\/#/);
+      expect(html["/"]).toContain(`id="${href.slice(2)}"`);
+    }
+  });
+
+  it("offers a wallet in the header of every page", () => {
+    for (const [route, page] of Object.entries(html)) {
+      const header = page.match(/<header class="site-header">.*?<\/header>/s)![0];
+      expect(header).toMatch(route === "/use" ? /href="\/use#wallets" class="button small">Get a wallet/ : /href="\/use" class="button small">Get a wallet/);
+    }
+  });
+
+  it("takes fractions in the lab, written with a dot in every language", () => {
+    const field = html["/"]!.match(/<input name="amount"[^>]*>/)![0];
+    expect(field).toContain('value="12.5"');
+    expect(field).not.toContain('type="number"'); // a browser would write it the visitor's way, as 12,5
+    const pattern = new RegExp(`^(?:${field.match(/ pattern="([^"]*)"/)![1]})$`, "v");
+    for (const amount of ["12.5", "100", "-5", ".5", "5."]) expect(amount).toMatch(pattern);
+    for (const amount of ["12,5", "1.2.3", "1e5", "ten", ".", "-"]) expect(amount).not.toMatch(pattern);
   });
 
   it("offers every wallet with its guide, on the page and in llms.txt", () => {

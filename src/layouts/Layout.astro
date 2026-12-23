@@ -5,7 +5,7 @@ import "../styles/site.css";
 import AgentView from "../components/AgentView.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import { SITE_URL, SOCIAL_IMAGE_URL, START_BUILDING, TITLE, type Link } from "../data";
+import { GET_WALLET, SITE_URL, SOCIAL_IMAGE_URL, TITLE, type Link } from "../data";
 
 interface Props {
   title: string;
@@ -17,7 +17,7 @@ interface Props {
   action?: Link;
 }
 
-const { title, description, main, action = START_BUILDING } = Astro.props;
+const { title, description, main, action = GET_WALLET } = Astro.props;
 // Pages are built as .html files (the homepage as index.html); public addresses have neither.
 const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), SITE_URL).href;
 const FONTS = ["Archivo-Variable", "JetBrainsMono-Variable"];

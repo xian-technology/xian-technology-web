@@ -365,14 +365,15 @@ export const SOCIAL: readonly Link[] = [
 ];
 
 /** The header’s call to action, unless a page has its own. */
+export const GET_WALLET: Link = { label: "Get a wallet", href: "/use" };
 export const START_BUILDING: Link = { label: "Start building", href: docs("getting-started/") };
 
+/** The top menu: sections of the homepage only. */
 export const NAV: readonly Link[] = [
   { label: "Why Xian", href: "/#why" },
   { label: "Python", href: "/#python" },
   { label: "Try it", href: "/#live" },
   { label: "Ecosystem", href: "/#ecosystem" },
-  { label: "Wallets", href: "/use" },
   { label: "Agents", href: "/#agents" },
 ];
 
