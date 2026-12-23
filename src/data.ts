@@ -63,6 +63,10 @@ export const PATHS: readonly { title: string; text: string; action: string; href
     text: "Skip the layout. One plain-text page has the rules, the tools and every link." },
 ];
 
+export interface WalletLink extends Link {
+  icon: IconName;
+}
+
 export interface Wallet {
   id: string;
   name: string;
@@ -70,23 +74,29 @@ export interface Wallet {
   platform: string;
   summary: string;
   guide: string;
-  /** How to get it: a link, or a command to run. */
-  get: Link | { command: string };
+  /** How to get it: links to the newest release, or a command to run. */
+  get: readonly WalletLink[] | { command: string };
 }
 
-export const BROWSER_WALLET_REPO = "xian-wallet-browser";
-/** Redirects to the newest extension archive, so the link never names a version. */
+/** GitHub’s own address for a repo’s newest release. */
+export const latestRelease = (repo: string): string => `${GITHUB}/${repo}/releases/latest`;
+
+// These redirect to the file in the newest release, so a link never names a version.
 export const BROWSER_WALLET_DOWNLOAD = "/download/browser-wallet";
+export const ANDROID_WALLET_DOWNLOAD = "/download/android-wallet";
 
 export const WALLETS: readonly Wallet[] = [
   { id: "browser-wallet", name: "Browser wallet", icon: "puzzle", platform: "Chrome and other Chromium browsers, version 123 or newer",
     summary: "The easiest start. Send and receive, connect to apps and approve every request yourself.",
     guide: docs("tools/xian-wallet-browser.html"),
-    get: { label: "Download the extension", href: BROWSER_WALLET_DOWNLOAD } },
+    get: [{ label: "Get the extension", href: BROWSER_WALLET_DOWNLOAD, icon: "download" }] },
   { id: "mobile-wallet", name: "Mobile wallet", icon: "smartphone", platform: "Android and iOS 16.4 or newer",
-    summary: "The same accounts on your phone, with biometric unlock. There’s no ready-made app to install yet, so for now you build it from source.",
+    summary: "The same accounts on your phone, with biometric unlock. Both apps come from the wallet’s newest release on GitHub.",
     guide: docs("tools/xian-wallet-mobile.html"),
-    get: { label: "Build it from source", href: `${GITHUB}/xian-wallet-mobile#quick-start` } },
+    get: [
+      { label: "Android", href: ANDROID_WALLET_DOWNLOAD, icon: "download" },
+      { label: "iOS", href: latestRelease("xian-wallet-mobile"), icon: "arrow-up-right" },
+    ] },
   { id: "terminal-wallet", name: "Terminal wallet", icon: "terminal", platform: "macOS and Linux, with Python 3.14 and uv",
     summary: "For the command line. An agent can prepare a transfer while you keep the key and approve it.",
     guide: docs("tools/xian-wallet-cli.html"),

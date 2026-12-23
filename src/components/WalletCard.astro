@@ -22,7 +22,7 @@ const { wallet, suggested } = Astro.props;
   <div class="get">
     {"command" in wallet.get
       ? <TextBlock text={wallet.get.command} command />
-      : <a href={wallet.get.href} class:list={["button", { ghost: !suggested }]}>{wallet.get.label}<Icon name={suggested ? "download" : "arrow-up-right"} size={17} /></a>}
+      : <div class="actions">{wallet.get.map(link => <a href={link.href} class:list={["button", { ghost: !suggested }]}>{link.label}<Icon name={link.icon} size={17} /></a>)}</div>}
     <More label="Read the guide" href={wallet.guide} size={14} />
   </div>
 </article>

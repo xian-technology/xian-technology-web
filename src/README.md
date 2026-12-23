@@ -9,8 +9,8 @@ roadmap and the contact form.
 ## Contents
 
 - `pages/` — one file per route: home, use (wallets), build (developers),
-  about, roadmap, contact, 404, the sitemap and the browser wallet download.
-  Roadmap, contact and the download run on request; the rest are prerendered.
+  about, roadmap, contact, 404, the sitemap and the wallet downloads.
+  Roadmap, contact and the downloads run on request; the rest are prerendered.
 - `sections/` — the homepage sections in page order: hero, paths, facts, reasons,
   Python, lab, architecture, build steps, ecosystem, agents, FAQ, closing.
 - `components/` — header, footer, agent view, code blocks with static

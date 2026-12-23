@@ -1,25 +1,38 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Fetch } from "../src/server/fizzy";
-import { latestBrowserWallet } from "../src/server/releases";
+import { DOWNLOADS, isDownload, latestFile } from "../src/server/releases";
 
-const DOWNLOADS = "https://github.com/xian-technology/xian-wallet-browser/releases/download/v1.2.3";
+const files = (repo: string) => `https://github.com/xian-technology/${repo}/releases/download/v1.2.3`;
+const BROWSER = files("xian-wallet-browser");
+const MOBILE = files("xian-wallet-mobile");
 const answering = (body: unknown, status = 200): Fetch => async () => new Response(JSON.stringify(body), { status });
-const release = (...urls: string[]) => ({ assets: urls.map(browser_download_url => ({ browser_download_url })) });
+const release = (...urls: string[]) => answering({ assets: urls.map(browser_download_url => ({ browser_download_url })) });
 
-describe("browser wallet release", () => {
-  it("picks the extension archive out of the latest release", async () => {
-    const fetcher = vi.fn(answering(release(`${DOWNLOADS}/xian-tech-wallet-core-1.2.3.tgz`, `${DOWNLOADS}/xian-wallet-extension-1.2.3.zip`)));
-    await expect(latestBrowserWallet(fetcher)).resolves.toBe(`${DOWNLOADS}/xian-wallet-extension-1.2.3.zip`);
-    expect(fetcher.mock.calls[0]![0]).toBe("https://api.github.com/repos/xian-technology/xian-wallet-browser/releases/latest");
+describe("wallet releases", () => {
+  it("picks each wallet's file out of its repo's latest release", async () => {
+    const browser = vi.fn(release(`${BROWSER}/xian-tech-wallet-core-1.2.3.tgz`, `${BROWSER}/xian-wallet-extension-1.2.3.zip`));
+    await expect(latestFile(DOWNLOADS["browser-wallet"], browser)).resolves.toBe(`${BROWSER}/xian-wallet-extension-1.2.3.zip`);
+    expect(browser.mock.calls[0]![0]).toBe("https://api.github.com/repos/xian-technology/xian-wallet-browser/releases/latest");
+
+    const mobile = vi.fn(release(`${MOBILE}/app.json`, `${MOBILE}/xian-wallet-mobile-1.2.3.ipa`, `${MOBILE}/xian-wallet-mobile-1.2.3.apk`));
+    await expect(latestFile(DOWNLOADS["android-wallet"], mobile)).resolves.toBe(`${MOBILE}/xian-wallet-mobile-1.2.3.apk`);
+    expect(mobile.mock.calls[0]![0]).toBe("https://api.github.com/repos/xian-technology/xian-wallet-mobile/releases/latest");
   });
 
-  it("fails when there is no archive, so the visitor gets the release page", async () => {
-    await expect(latestBrowserWallet(answering(release(`${DOWNLOADS}/notes.txt`)))).rejects.toThrow(/no extension archive/);
-    await expect(latestBrowserWallet(answering({}))).rejects.toThrow(/no extension archive/);
-    await expect(latestBrowserWallet(answering({}, 403))).rejects.toThrow(/403/);
+  it("fails without exactly one file, so the visitor gets the release page", async () => {
+    const android = DOWNLOADS["android-wallet"];
+    await expect(latestFile(android, release(`${MOBILE}/xian-wallet-mobile-1.2.3-android-export.tar.gz`))).rejects.toThrow(/0 matching/);
+    await expect(latestFile(android, release(`${MOBILE}/arm64.apk`, `${MOBILE}/x86.apk`))).rejects.toThrow(/2 matching/);
+    await expect(latestFile(android, answering({}))).rejects.toThrow(/0 matching/);
+    await expect(latestFile(android, answering({}, 403))).rejects.toThrow(/403/);
   });
 
-  it("never sends a visitor to an archive outside the wallet's own releases", async () => {
-    await expect(latestBrowserWallet(answering(release("https://example.com/xian-wallet-extension-1.2.3.zip")))).rejects.toThrow();
+  it("never sends a visitor to a file outside the wallet's own releases", async () => {
+    await expect(latestFile(DOWNLOADS["android-wallet"], release("https://example.com/wallet.apk"))).rejects.toThrow();
+    await expect(latestFile(DOWNLOADS["android-wallet"], release(`${BROWSER}/wallet.apk`))).rejects.toThrow();
+  });
+
+  it("knows only the listed downloads", () => {
+    expect(["browser-wallet", "android-wallet", "ios-wallet", "toString"].map(isDownload)).toEqual([true, true, false, false]);
   });
 });

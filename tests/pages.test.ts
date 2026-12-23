@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
-import { AGENT_RESOURCES, BROWSER_WALLET_DOWNLOAD, DEVELOPER_TOOLS, PATHS, PROJECTS, projectUrl, TOOLS, WALLETS } from "../src/data";
+import { AGENT_RESOURCES, ANDROID_WALLET_DOWNLOAD, BROWSER_WALLET_DOWNLOAD, DEVELOPER_TOOLS, PATHS, PROJECTS, projectUrl, TOOLS, WALLETS } from "../src/data";
 import { EMAIL_PATTERN } from "../src/lib/contact-rules";
 import { tokens } from "../src/lib/highlight";
 import NotFound from "../src/pages/404.astro";
@@ -12,6 +12,7 @@ import Home from "../src/pages/index.astro";
 import Roadmap from "../src/pages/roadmap.astro";
 import { GET as sitemap } from "../src/pages/sitemap.xml";
 import Use from "../src/pages/use.astro";
+import { isDownload } from "../src/server/releases";
 
 const GUIDE = readFileSync("public/llms.txt", "utf8");
 const PAGES = { "/": Home, "/use": Use, "/build": Build, "/about": About, "/roadmap": Roadmap, "/contact": Contact, "/404": NotFound };
@@ -60,13 +61,16 @@ describe("pages", () => {
   it("offers every wallet with its guide, on the page and in llms.txt", () => {
     const page = html["/use"]!.replace(/<\/?span[^>]*>/g, ""); // a command is split into words
     for (const wallet of WALLETS) {
-      const get = "command" in wallet.get ? wallet.get.command : `href="${wallet.get.href}"`;
-      for (const part of [`id="${wallet.id}"`, `href="${wallet.guide}"`, get]) expect(page).toContain(part);
+      const get = "command" in wallet.get ? [wallet.get.command] : wallet.get.map(link => `href="${link.href}"`);
+      for (const part of [`id="${wallet.id}"`, `href="${wallet.guide}"`, ...get]) expect(page).toContain(part);
       expect(TOOLS).toContainEqual({ label: wallet.name, href: `/use#${wallet.id}` });
       expect(GUIDE).toContain(wallet.guide);
       if ("command" in wallet.get) expect(GUIDE).toContain(wallet.get.command);
     }
-    expect(GUIDE).toContain(`https://xian.technology${BROWSER_WALLET_DOWNLOAD}`);
+    for (const path of [BROWSER_WALLET_DOWNLOAD, ANDROID_WALLET_DOWNLOAD]) {
+      expect(GUIDE).toContain(`https://xian.technology${path}`);
+      expect(isDownload(path.replace("/download/", ""))).toBe(true);
+    }
   });
 
   it("gives every public page a canonical address, and leaves the 404 page out", async () => {

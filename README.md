@@ -21,8 +21,11 @@ developers, About, Roadmap, Contact and a 404 page.
 - **Paths** — under the hero, visitors choose between `/use` (wallets,
   installation, user apps), `/build` (workflow, tools, builder apps, guides)
   and `/llms.txt` for agents.
-- **Wallet download** — `/download/browser-wallet` redirects to the extension
-  archive of the latest `xian-wallet-browser` release. The lookup uses GitHub's
+- **Wallet download** — `/download/browser-wallet` and `/download/android-wallet`
+  redirect to the extension archive and the APK in the latest releases of
+  `xian-wallet-browser` and `xian-wallet-mobile`. Each release must hold exactly
+  one matching file (`xian-wallet-extension-*.zip`, `*.apk`); GitHub’s "latest"
+  skips pre-releases. The iOS button opens the latest mobile release page. The lookup uses GitHub's
   public API, is cached for ten minutes and falls back to the release page, so
   the server needs outbound HTTPS to `api.github.com` for the direct download.
 - **Live lab** — runs the token contract in the browser through the
@@ -144,7 +147,7 @@ failed loads are not cached.
 ## Key Directories
 
 - `src/pages/` — one file per route; `roadmap.astro`, `contact.astro` and
-  `download/browser-wallet.ts` set
+  `download/[wallet].ts` set
   `prerender = false`.
 - `src/sections/` — the homepage sections.
 - `src/components/` — shared markup: header, footer, agent view, code blocks,

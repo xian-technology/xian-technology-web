@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-- `src/pages/` holds one Astro file per route. Pages are prerendered; only `roadmap.astro`, `contact.astro` and `download/browser-wallet.ts` set `prerender = false` and run on request. `use.astro` is for people who want a wallet, `build.astro` for developers.
+- `src/pages/` holds one Astro file per route. Pages are prerendered; only `roadmap.astro`, `contact.astro` and `download/[wallet].ts` set `prerender = false` and run on request. `use.astro` is for people who want a wallet, `build.astro` for developers.
 - `src/sections/` holds the homepage sections; `src/components/` holds shared markup (header, footer, agent view, code blocks, the Xian mark, icons); `src/layouts/Layout.astro` is the page shell.
 - `src/data.ts` stores all site content and navigation metadata; `src/icons.ts` lists the Lucide icons in use.
 - `src/server/` holds the server-only modules: Fizzy client, roadmap board, contact handling, wallet release lookup, rate limiter, SMTP delivery and environment settings. `src/server/runtime.ts` is the only module that reads the environment.
