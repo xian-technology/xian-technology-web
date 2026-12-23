@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { it } from "vitest";
 import { COLUMNS, placeBlocks, pose, progress, push } from "../src/scripts/hero.mjs";
-import { argument, compare, report, show, signature, tokens } from "../public/js/lab/ui.mjs";
+import { argument, compare, keepDot, report, show, signature, tokens } from "../public/js/lab/ui.mjs";
 
 it("assembles, pushes and seals the hero blocks", () => {
   // Hero: blocks fill exactly the cells inside the mark and fly in from the bottom left.
@@ -75,6 +75,22 @@ it("assembles, pushes and seals the hero blocks", () => {
   assert.ok(Number.isFinite(centred.dx) && Number.isFinite(centred.dy), "a pointer dead centre cannot break a block");
 });
 
+it("turns a typed comma into a dot where the caret is", () => {
+  const field = (inputMode, value, caret) => ({
+    inputMode, value, selectionStart: caret, setSelectionRange(start, end) { this.selection = [start, end]; },
+  });
+  const amount = field("decimal", "12,5", 3);
+  keepDot(amount);
+  assert.deepEqual([amount.value, amount.selection], ["12.5", [3, 3]]);
+
+  // Anything else keeps its text and caret: other fields, the editor and amounts without a comma.
+  for (const other of [field("", "a, b", 2), field("decimal", "12.5", 2)]) {
+    const { value } = other;
+    keepDot(other);
+    assert.deepEqual([other.value, other.selection], [value, undefined]);
+  }
+});
+
 it("formats what the lab shows", () => {
   // The editor highlighter keeps every character and labels the Python it knows.
   const source = '@export\ndef go(n: int = 1):  # hi\n    return "x"';
@@ -88,7 +104,18 @@ it("formats what the lab shows", () => {
   });
 
   assert.deepEqual([show(null), show(true), show(false), show(5), show("bob")], ["None", "True", "False", "5", '"bob"']);
-  assert.deepEqual([argument(" 100 "), argument("-5"), argument("bob"), argument("1.5")], [100, -5, "bob", "1.5"]);
+  assert.deepEqual([argument(" 100 "), argument("-5"), argument("bob"), argument("1.2.3")], [100, -5, "bob", "1.2.3"]);
+  // Fractions travel in the VM's exact decimal form, never as a JavaScript number.
+  assert.deepEqual([" 12.5 ", "-0.5", ".5", "-.5"].map(argument), ["12.5", "-0.5", "0.5", "-0.5"].map(digits => ({ __fixed__: digits })));
+  // The VM takes one spelling per number, so padding is dropped before the call.
+  assert.deepEqual(["1.50", "007.5", "100.0", "5.", "-0.0", "0"].map(argument),
+    [{ __fixed__: "1.5" }, { __fixed__: "7.5" }, 100, 5, 0, 0]);
+  assert.deepEqual(["", ".", "-", "-.", "1e5"].map(argument), ["", ".", "-", "-.", "1e5"]);
+  const smallest = `0.${"0".repeat(29)}1`;
+  assert.deepEqual(argument(smallest), { __fixed__: smallest });
+  assert.equal(argument(`${smallest}1`), `${smallest}1`, "the VM keeps 30 fractional digits");
+  assert.equal(show(argument("0.000000000000000001")), "0.000000000000000001");
+  assert.equal(show({ to: "bob", amounts: [argument("12.5"), 3], memo: null }), '{"to":"bob","amounts":[12.5,3],"memo":None}');
   // An int a JavaScript number would round keeps every digit.
   assert.deepEqual(argument("99999999999999999999"), { __big_int__: "99999999999999999999" });
   assert.equal(argument("9007199254740991"), Number.MAX_SAFE_INTEGER);
@@ -104,13 +131,13 @@ it("formats what the lab shows", () => {
   assert.deepEqual(report({
     outcome: {
       ok: true, chi: 162, value: null,
-      writes: [["con_token.balances:bob", 100]],
-      events: [{ event: "Transfer", data: { amount: 100 } }],
+      writes: [["con_token.balances:bob", { __fixed__: "12.5" }]],
+      events: [{ event: "Transfer", data: { to: "bob", amount: { __fixed__: "12.5" } } }],
     },
   }), {
     failed: false,
     status: "ok · 162 chi",
-    lines: [["returns", "None"], ["write", "balances:bob = 100"], ["event", 'Transfer {"amount":100}']],
+    lines: [["returns", "None"], ["write", "balances:bob = 12.5"], ["event", 'Transfer {"to":"bob","amount":12.5}']],
   });
 
   const first = compare(new Map(), [["balances:alice", 1000]]);

@@ -216,7 +216,7 @@ def seed():
     balances[ctx.caller] = 1_000_000
 
 @export
-def transfer(amount: int, to: str):
+def transfer(amount: decimal, to: str):
     assert amount > 0, "Amount must be positive"
     assert balances[ctx.caller] >= amount, "Not enough balance"
     balances[ctx.caller] -= amount
@@ -235,7 +235,7 @@ export const LAB_SOURCE = `balances = Hash(default_value=0)
 Transfer = LogEvent("Transfer", {
     "sender": indexed(str),
     "to": indexed(str),
-    "amount": int,
+    "amount": decimal,
 })
 
 @construct
@@ -243,7 +243,7 @@ def seed():
     balances[ctx.caller] = 1000
 
 @export
-def transfer(amount: int, to: str):
+def transfer(amount: decimal, to: str):
     assert amount > 0, "Amount must be positive"
     assert balances[ctx.caller] >= amount, "Not enough balance"
     balances[ctx.caller] -= amount
@@ -251,7 +251,7 @@ def transfer(amount: int, to: str):
     Transfer({"sender": ctx.caller, "to": to, "amount": amount})
 
 @export
-def balance_of(account: str) -> int:
+def balance_of(account: str) -> decimal:
     return balances[account]`;
 
 export const STAGES: readonly { name: string; role: string; text: string }[] = [
