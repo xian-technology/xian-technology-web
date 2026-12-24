@@ -58,6 +58,7 @@ The Playground is open now. The other hosted apps are planned and open with the 
 - [Governance](https://governance.xian.technology): validator proposals and votes.
 - [Map](https://map.xian.technology): an interactive map of the Xian codebase.
 - [NFT](https://nft.xian.technology): mint, trade and collect NFTs.
+- [DAO](https://dao.xian.technology): create a shared treasury, propose and vote.
 
 ## Questions
 

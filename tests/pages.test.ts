@@ -36,7 +36,7 @@ describe("pages", () => {
   it("links every project on its subdomain, on the page and in llms.txt", () => {
     expect(Object.fromEntries(PROJECTS.map(project => [project.name, project.host]))).toEqual({
       DEX: "dex", Playground: "playground", IDE: "ide", Explorer: "explorer",
-      "Contracting Hub": "hub", Governance: "governance", Map: "map", NFT: "nft",
+      "Contracting Hub": "hub", Governance: "governance", Map: "map", NFT: "nft", DAO: "dao",
     });
     for (const project of PROJECTS) {
       expect(html["/"]).toContain(`href="${projectUrl(project)}"`);

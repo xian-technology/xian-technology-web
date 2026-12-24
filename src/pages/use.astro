@@ -35,7 +35,7 @@ const number = (n: number) => String(n).padStart(2, "0");
   </section>
   <section id="apps" class="band">
     <Heading title="What you’ll use it for." text="These apps open with the public network. Your wallet connects to them, and you approve each request." />
-    <div class="projects">{PROJECTS.filter(project => project.audience === "user").map(project => <ProjectCard project={project} />)}</div>
+    <div class="projects apps">{PROJECTS.filter(project => project.audience === "user").map(project => <ProjectCard project={project} />)}</div>
   </section>
   <section id="questions" class="band">
     <h2>Good to know</h2>

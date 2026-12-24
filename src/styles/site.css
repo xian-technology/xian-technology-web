@@ -463,7 +463,15 @@ html.dark { background: #0b0b0d; color-scheme: dark }
 /* Ecosystem */
 
 .projects { grid-template-columns: repeat(4, minmax(0, 1fr)) }
-.projects.thirds { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.projects:is(.thirds, .apps) { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+/* The last app fills its row. */
+@media (min-width: 1081px) {
+  .projects.apps > :last-child:nth-child(3n+1) { grid-column: span 3 }
+  .projects.apps > :last-child:nth-child(3n+2) { grid-column: span 2 }
+}
+@media (min-width: 601px) and (max-width: 1080px) {
+  .projects.apps > :last-child:nth-child(odd) { grid-column: span 2 }
+}
 .project { display: flex; flex-direction: column; min-height: 240px; padding: 26px 28px 28px }
 .project-top { display: flex; align-items: center; justify-content: space-between }
 .project-top svg { transition: color .3s, transform .35s var(--ease) }
@@ -677,7 +685,7 @@ html.dark { background: #0b0b0d; color-scheme: dark }
 
 @media (max-width: 1080px) {
   .reasons { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .projects, .projects.apps { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .projects.thirds { grid-template-columns: minmax(0, 1fr) }
   .python, .split { grid-template-columns: minmax(0, 1fr) }
   .python-code { position: static }
@@ -734,7 +742,7 @@ html.dark { background: #0b0b0d; color-scheme: dark }
   .hero-art { max-width: 280px; margin-bottom: -18px }
   .code:not(.text) { --pt: 56px }
   .bar { gap: 12px }
-  .reasons, .projects, .projects.thirds, .team, .board { grid-template-columns: minmax(0, 1fr) }
+  .reasons, .projects, .projects:is(.thirds, .apps), .team, .board { grid-template-columns: minmax(0, 1fr) }
   .keep-remove, .field-grid { grid-template-columns: minmax(0, 1fr) }
   .facts dl { grid-template-columns: minmax(0, 1fr) }
   .facts div, .facts div:nth-child(2) { border-right: 0; margin-right: 0; padding-right: 0; border-top: 1px solid var(--line) }

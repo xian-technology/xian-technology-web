@@ -35,6 +35,7 @@ import SquareCode from "@lucide/astro/icons/square-code";
 import Sun from "@lucide/astro/icons/sun";
 import Terminal from "@lucide/astro/icons/terminal";
 import TriangleExclamationPoint from "@lucide/astro/icons/triangle-exclamation-point";
+import Vote from "@lucide/astro/icons/vote";
 import Wallet from "@lucide/astro/icons/wallet";
 import Waypoints from "@lucide/astro/icons/waypoints";
 import X from "@lucide/astro/icons/x";
@@ -74,6 +75,7 @@ export const ICONS = {
   "sun": Sun,
   "terminal": Terminal,
   "triangle-exclamation-point": TriangleExclamationPoint,
+  "vote": Vote,
   "wallet": Wallet,
   "waypoints": Waypoints,
   "x": X,

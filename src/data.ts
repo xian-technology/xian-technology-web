@@ -51,6 +51,8 @@ export const PROJECTS: readonly Project[] = [
     summary: "Explore the whole Xian codebase as one interactive map of parts and connections." },
   { name: "NFT", host: "nft", icon: "grid-2x2", audience: "user",
     summary: "Mint, trade and collect, including pixel art that lives entirely on-chain." },
+  { name: "DAO", host: "dao", icon: "vote", audience: "user",
+    summary: "Hold funds together and decide by vote what happens with them." },
 ];
 
 // Where a visitor goes next, by what they came for.
