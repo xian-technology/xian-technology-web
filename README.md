@@ -25,7 +25,7 @@ developers, About, Roadmap, Contact and a 404 page.
   redirect to the extension archive and the APK in the latest releases of
   `xian-wallet-browser` and `xian-wallet-mobile`. Each release must hold exactly
   one matching file (`xian-wallet-extension-*.zip`, `*.apk`); GitHub’s "latest"
-  skips pre-releases. The iOS button opens the latest mobile release page. The lookup uses GitHub's
+  skips pre-releases. The iOS button opens the build guide in the docs, because releases hold no iOS app. The lookup uses GitHub's
   public API, is cached for ten minutes and falls back to the release page, so
   the server needs outbound HTTPS to `api.github.com` for the direct download.
 - **Live lab** — runs the token contract in the browser through the

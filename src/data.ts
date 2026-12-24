@@ -43,13 +43,13 @@ export const PROJECTS: readonly Project[] = [
     summary: "A full contract editor with compiler diagnostics, simulation and wallet deploys." },
   { name: "Explorer", host: "explorer", icon: "scan-search", audience: "user",
     summary: "Look up blocks, transactions, contracts and accounts." },
-  { name: "Contracting Hub", host: "hub", icon: "library-big", audience: "builder",
+  { name: "Xian Hub", host: "hub", icon: "library-big", audience: "builder",
     summary: "Curated, versioned contracts with source diffs, lint reports and ratings." },
   { name: "Governance", host: "governance", icon: "landmark", audience: "user",
     summary: "Follow validator proposals, votes and protocol changes as they happen." },
   { name: "Map", host: "map", icon: "waypoints", audience: "builder",
     summary: "Explore the whole Xian codebase as one interactive map of parts and connections." },
-  { name: "NFT", host: "nft", icon: "grid-2x2", audience: "user",
+  { name: "NFT platform", host: "nft", icon: "grid-2x2", audience: "user",
     summary: "Mint, trade and collect, including pixel art that lives entirely on-chain." },
   { name: "DAO", host: "dao", icon: "vote", audience: "user",
     summary: "Hold funds together and decide by vote what happens with them." },
@@ -93,11 +93,11 @@ export const WALLETS: readonly Wallet[] = [
     guide: docs("tools/xian-wallet-browser.html"),
     get: [{ label: "Get the extension", href: BROWSER_WALLET_DOWNLOAD, icon: "download" }] },
   { id: "mobile-wallet", name: "Mobile wallet", icon: "smartphone", platform: "Android and iOS 16.4 or newer",
-    summary: "The same accounts on your phone, with biometric unlock. Both apps come from the wallet’s newest release on GitHub.",
+    summary: "The same accounts on your phone, with biometric unlock. Android has a ready-made app. For iOS you build it yourself with Xcode.",
     guide: docs("tools/xian-wallet-mobile.html"),
     get: [
       { label: "Android", href: ANDROID_WALLET_DOWNLOAD, icon: "download" },
-      { label: "iOS", href: latestRelease("xian-wallet-mobile"), icon: "arrow-up-right" },
+      { label: "Build for iOS", href: docs("tools/xian-wallet-mobile.html#install-or-build"), icon: "arrow-up-right" },
     ] },
   { id: "terminal-wallet", name: "Terminal wallet", icon: "terminal", platform: "macOS and Linux, with Python 3.14 and uv",
     summary: "For the command line. An agent can prepare a transfer while you keep the key and approve it.",
@@ -113,7 +113,7 @@ export const INSTALL_STEPS: readonly { title: string; text: string }[] = [
   { title: "Load the wallet",
     text: "Choose “Load unpacked” and select the folder that contains manifest.json. Pin Xian Wallet to keep it in reach." },
   { title: "Create your account",
-    text: "Set a password, then write your recovery phrase on paper. It brings your accounts back if you lose this device." },
+    text: "Set a password, then write your recovery phrase on paper. It brings back the accounts made from it if you lose this device." },
 ];
 
 export const WALLET_FAQ: readonly { question: string; answer: string }[] = [
@@ -121,8 +121,9 @@ export const WALLET_FAQ: readonly { question: string; answer: string }[] = [
     answer: "There is no public network yet. You can set up a wallet now, but until launch it only has " +
       "something to connect to if you or someone you trust runs a network." },
   { question: "What is a recovery phrase?",
-    answer: "A list of words that restores your accounts on any device. Whoever has it controls your " +
-      "funds, and nobody at Xian can reset it. Keep it on paper and never type it into a website or a chat." },
+    answer: "A list of words that restores the accounts made from it on any device. Whoever has it controls " +
+      "them, and nobody at Xian can reset it. Keep it on paper and never type it into a website or a chat. " +
+      "Hybrid accounts, which add post-quantum keys, and private XIAN need an encrypted backup file instead." },
   { question: "Can I use one account in several wallets?",
     answer: "Yes, if it was made from a recovery phrase. The same phrase and account number restore the " +
       "same address in the browser, mobile and terminal wallets." },
@@ -194,7 +195,7 @@ export const REASONS: readonly { key: ReasonKey; title: string; text: string }[]
     text: "Validators sign with ML-DSA-65 keys. Accounts use hybrid Ed25519 + ML-DSA-65 " +
       "authorization with a separate recovery key." },
   { key: "govern", title: "Upgrades decided on-chain",
-    text: "Validators propose and vote on contract calls and scheduled state patches. Every " +
+    text: "Validators vote on settings, contract calls, state patches and protocol upgrades. Every " +
       "node applies an approved change at the same height." },
 ];
 
@@ -344,7 +345,8 @@ export const FAQ: readonly { question: string; answer: string }[] = [
       "that needs the network or files belongs in an off-chain service." },
   { question: "What is chi?",
     answer: "Chi is Xian’s execution budget, not a separate token. You set a chi limit per " +
-      "transaction and pay for the chi you use in XIAN. Simulate a call first to estimate it." },
+      "transaction and pay in XIAN for the chi you use, plus half of what you set and don’t use. " +
+      "Simulate a call first to estimate it." },
   { question: "How do developers earn?",
     answer: "When a paid transaction succeeds, the developer share of its fee (30% by default) " +
       "is split between the contracts it ran, weighted by execution cost. Validators can " +

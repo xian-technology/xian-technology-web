@@ -6,8 +6,8 @@
 
 - Contracts are Python modules with persistent storage (`Variable`, `Hash`), a constructor (`@construct`) and public functions (`@export`). `ctx.caller` is the immediate caller.
 - Contracts cannot access files, the network, the operating system or arbitrary imports. They may import other deployed contracts. `now` is the block time and `random` is reproducible, not secret.
-- A failed `assert` rolls back the call's writes and events. An included transaction still consumes its nonce and, on a paid network, pays for the chi it used.
-- Chi is the execution budget, not a token. Every transaction supplies a positive chi limit. Simulate a call to estimate it before signing.
+- A failed `assert` rolls back the call's writes and events. An included transaction still consumes its nonce and, on a paid network, pays for the chi it used plus half of the supplied chi it did not use.
+- Chi is the execution budget, not a token. Every transaction supplies a chi limit, at least 250 by default. Simulate a call to estimate it before signing.
 - A block commits when validators holding more than two thirds of voting power sign it. Committed blocks are final.
 - By default, 30% of the fee for each successful paid call goes to the developers of the contracts it ran, weighted by execution cost. Validators can change the split by governance vote.
 - Validators use ML-DSA-65 (FIPS 204) keys. Accounts use hybrid Ed25519 + ML-DSA-65 authorization with separate recovery keys.
@@ -19,7 +19,7 @@
 - [Test a counter without a node](https://docs.xian.technology/getting-started/first-contract.html)
 - [Testing contracts](https://docs.xian.technology/smart-contracts/testing/)
 - [Security checklist](https://docs.xian.technology/smart-contracts/security/audit-checklist.html)
-- [Contract standards (XSC-0001 to XSC-0005)](https://docs.xian.technology/smart-contracts/standards/)
+- [Contract standards (XSC-0001 to XSC-0006)](https://docs.xian.technology/smart-contracts/standards/)
 
 ## Run a network and connect an app
 
@@ -29,12 +29,15 @@
 - [Node RPC and data APIs](https://docs.xian.technology/api/)
 - [Chi and fees](https://docs.xian.technology/concepts/chi.html)
 - [Architecture overview](https://docs.xian.technology/introduction/architecture-overview.html)
+- [System contracts](https://docs.xian.technology/reference/system-contracts.html): what the genesis block deploys and who controls it.
+- [Network parameters](https://docs.xian.technology/reference/network-parameters.html): fees, limits, validator policy and governance delays.
+- [Network governance](https://docs.xian.technology/concepts/governance.html)
 
 ## Get a wallet
 
 - [Wallets for people](https://xian.technology/use): compare the three wallets and install one.
 - [Browser wallet](https://docs.xian.technology/tools/xian-wallet-browser.html): extension for Chromium browsers. [Download the newest release](https://xian.technology/download/browser-wallet), unzip it and load the folder as an unpacked extension.
-- [Mobile wallet](https://docs.xian.technology/tools/xian-wallet-mobile.html): Android and iOS. [Download the newest Android release](https://xian.technology/download/android-wallet), or find both apps on the [release page](https://github.com/xian-technology/xian-wallet-mobile/releases/latest).
+- [Mobile wallet](https://docs.xian.technology/tools/xian-wallet-mobile.html): Android and iOS. [Download the newest Android release](https://xian.technology/download/android-wallet), or [build the iOS app](https://docs.xian.technology/tools/xian-wallet-mobile.html#install-or-build) with Xcode.
 - [Terminal wallet](https://docs.xian.technology/tools/xian-wallet-cli.html): `uv tool install xian-tech-wallet-cli`. An agent can prepare and submit a transfer that the owner approves, without access to the spending key.
 
 ## Agent tools
@@ -54,10 +57,10 @@ The Playground is open now. The other hosted apps are planned and open with the 
 - [Playground](https://playground.xian.technology): write, deploy and call contracts in the browser.
 - [IDE](https://ide.xian.technology): edit, simulate and deploy contracts through a wallet.
 - [Explorer](https://explorer.xian.technology): blocks, transactions, contracts and accounts.
-- [Contracting Hub](https://hub.xian.technology): curated, versioned contracts.
+- [Xian Hub](https://hub.xian.technology): curated, versioned contracts.
 - [Governance](https://governance.xian.technology): validator proposals and votes.
 - [Map](https://map.xian.technology): an interactive map of the Xian codebase.
-- [NFT](https://nft.xian.technology): mint, trade and collect NFTs.
+- [NFT platform](https://nft.xian.technology): mint, trade and collect NFTs.
 - [DAO](https://dao.xian.technology): create a shared treasury, propose and vote.
 
 ## Questions
