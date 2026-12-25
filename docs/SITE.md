@@ -1,0 +1,46 @@
+# Pages and Content
+
+What each part of the website shows and where its content comes from.
+
+The site is a homepage, a page for people who want a wallet, a page for
+developers, About, Roadmap, Contact and a 404 page.
+
+- **Homepage** — the hero with the Xian mark drawn from committed blocks, why
+  Xian, why Python contracts (an annotated token contract), a live contract
+  lab, the execution path, the build workflow, the ecosystem, agent resources
+  and FAQ.
+- **Paths** — under the hero, visitors choose between `/use` (wallets,
+  installation, user apps), `/build` (workflow, tools, builder apps, guides)
+  and `/llms.txt` for agents.
+- **Wallet download** — `/download/browser-wallet` and `/download/android-wallet`
+  redirect to the extension archive and the APK in the latest releases of
+  `xian-wallet-browser` and `xian-wallet-mobile`. Each release must hold exactly
+  one matching file (`xian-wallet-extension-*.zip`, `*.apk`); GitHub’s "latest"
+  skips pre-releases. The iOS button opens the build guide in the docs, because releases hold no iOS app. The lookup uses GitHub's
+  public API, is cached for ten minutes and falls back to the release page, so
+  the server needs outbound HTTPS to `api.github.com` for the direct download.
+- **Live lab** — runs the token contract in the browser through the
+  published `@xian-tech/vm` npm package (served from `public/vm/`, driven by
+  `public/js/lab/`). Execution is local: no signatures, consensus or fees.
+- **Agents** — `public/llms.txt` is served as plain text at the site root.
+  The header's Human/Agent switch renders it in a dialog.
+- **Content** — all copy, links and project hosts live in `src/data.ts`.
+  The project hosts (`https://<host>.xian.technology`) are planned
+  destinations until `open` is set on the project. Keep availability language aligned with the workspace launch
+  status.
+- **Design** — plain CSS in `src/styles/site.css` (dark and light themes,
+  reduced-motion support, crossfades between pages) on top of Tailwind's
+  preflight in `src/styles/reset.css`. Archivo and JetBrains Mono are
+  self-hosted under the OFL licenses in `public/fonts/`. Behavior is
+  progressive: `src/scripts/site.js` starts the hero canvas, the lab and the
+  small interactions; every section is readable without JavaScript, and the
+  contact form posts without it.
+
+## Roadmap Data
+
+Roadmap data is cached for a minute; failed loads are not cached.
+
+Fizzy pagination and redirects must stay on the configured HTTP(S) origin
+(scheme, host and port); URL credentials are rejected. Pagination rejects
+repeated URLs and stops at 100 pages. Relative next-page links resolve against
+the page that answered. These failures show the roadmap's fallback.

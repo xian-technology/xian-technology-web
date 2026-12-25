@@ -32,7 +32,7 @@ roadmap and the contact form.
 - This is the brand site; developer documentation belongs in
   `xian-docs-web`, not in these pages.
 - Keep `../public/llms.txt` in step with `data.ts`; the tests compare them.
-- Deployment and proxy requirements are described in the root README.
+- `../docs/HOSTING.md` describes deployment and proxy requirements.
 
 ## Next
 
