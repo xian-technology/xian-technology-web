@@ -47,9 +47,11 @@ export function positiveNumber(raw: string | undefined, fallback: number): numbe
   return Number.isFinite(value) && value > 0 ? value : fallback;
 }
 
+/** The default for an empty or unknown word, so that a typo cannot turn encryption off. */
 export function flag(raw: string | undefined, fallback: boolean): boolean {
-  if (raw === undefined) return fallback;
-  return ["1", "true", "yes", "on"].includes(text(raw).toLowerCase());
+  const word = text(raw).toLowerCase();
+  if (["1", "true", "yes", "on"].includes(word)) return true;
+  return ["0", "false", "no", "off"].includes(word) ? false : fallback;
 }
 
 export function fizzySettings(env: Env): FizzySettings {

@@ -89,7 +89,7 @@ works without any of these. They turn on the live roadmap and the contact form.
 | `CONTACT_RATE_GLOBAL_WINDOW_SECONDS` | `3600` | that window |
 | `CONTACT_TRUSTED_PROXY_HOPS` | `0` | reverse proxies in front of the server; selects the client address from `X-Forwarded-For` |
 
-Invalid limits and an invalid pause fall back to the defaults.
+Limits, a pause and switches with an invalid value fall back to the defaults.
 
 ## Updating the Contract Lab
 

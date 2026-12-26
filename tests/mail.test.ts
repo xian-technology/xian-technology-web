@@ -72,6 +72,15 @@ describe("SMTP delivery", () => {
     expect(received.message).toContain("Hello");
   });
 
+  it.each(["", "ture", "enabled"])("does not send a password in the clear when SMTP_USE_TLS is %j", async (value) => {
+    const { received, server, port } = await sink();
+    open = server;
+    const smtp = smtpSettings({ SMTP_HOST: "127.0.0.1", SMTP_PORT: String(port), SMTP_USE_TLS: value,
+      SMTP_USERNAME: "relay@example.com", SMTP_PASSWORD: "secret" });
+    await expect(sendEmail(smtp, letter)).rejects.toThrow();
+    expect(received.commands.some(command => command.startsWith("AUTH"))).toBe(false);
+  });
+
   it("refuses to send without a host or with a username but no password", async () => {
     await expect(sendEmail(smtpSettings({}), letter)).rejects.toThrow("SMTP_HOST is not configured.");
     await expect(sendEmail(smtpSettings({ SMTP_HOST: "mail.example", SMTP_USERNAME: "relay" }), letter))
