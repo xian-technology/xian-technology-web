@@ -44,12 +44,13 @@ export function argument(value) {
   return Number.isSafeInteger(Number(integer)) ? Number(integer) : { __big_int__: String(integer) };
 }
 
-// Contracts write decimals with a dot, but many phone keypads only offer a comma.
-export function keepDot(field) {
-  if (field.inputMode !== "decimal" || !field.value.includes(",")) return;
+// Contracts write decimals with a dot, but many phone keypads only offer a comma. A pasted
+// "1,000" can mean a thousand, so only a typed comma becomes a dot.
+export function keepDot({ target: field, inputType }) {
+  if (field.inputMode !== "decimal") return;
+  if (!inputType?.startsWith("insert") || inputType.startsWith("insertFrom")) return;
   const caret = field.selectionStart;
-  field.value = field.value.replaceAll(",", ".");
-  field.setSelectionRange(caret, caret);
+  if (field.value[caret - 1] === ",") field.setRangeText(".", caret - 1, caret, "end");
 }
 
 export const signature = (sender, method, kwargs) =>
@@ -141,7 +142,7 @@ class Lab {
     this.listeners = [
       [this.input, "input", () => this.edited()],
       [this.input, "scroll", () => this.view.parentElement.scrollTo(this.input.scrollLeft, this.input.scrollTop)],
-      [lab, "input", event => keepDot(event.target)],
+      [lab, "input", event => keepDot(event)],
       [lab, "submit", event => this.submit(event)],
       [lab, "click", event => this.click(event)],
       [lab, "keydown", event => this.keys(event)],

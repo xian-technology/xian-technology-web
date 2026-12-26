@@ -75,20 +75,24 @@ it("assembles, pushes and seals the hero blocks", () => {
   assert.ok(Number.isFinite(centred.dx) && Number.isFinite(centred.dy), "a pointer dead centre cannot break a block");
 });
 
-it("turns a typed comma into a dot where the caret is", () => {
-  const field = (inputMode, value, caret) => ({
-    inputMode, value, selectionStart: caret, setSelectionRange(start, end) { this.selection = [start, end]; },
-  });
-  const amount = field("decimal", "12,5", 3);
-  keepDot(amount);
-  assert.deepEqual([amount.value, amount.selection], ["12.5", [3, 3]]);
+it("turns a typed comma into a dot and leaves pasted text alone", () => {
+  const edit = (inputMode, value, caret, inputType = "insertText") => {
+    const target = {
+      inputMode, value, selectionStart: caret,
+      setRangeText(text, start, end) { this.value = this.value.slice(0, start) + text + this.value.slice(end); },
+    };
+    keepDot({ target, inputType });
+    return target.value;
+  };
+  assert.equal(edit("decimal", "12,", 3), "12.");
+  assert.equal(edit("decimal", "12,5", 3, "insertCompositionText"), "12.5");
 
-  // Anything else keeps its text and caret: other fields, the editor and amounts without a comma.
-  for (const other of [field("", "a, b", 2), field("decimal", "12.5", 2)]) {
-    const { value } = other;
-    keepDot(other);
-    assert.deepEqual([other.value, other.selection], [value, undefined]);
-  }
+  // "1,000" can mean a thousand, so the form's pattern refuses it instead.
+  assert.equal(edit("decimal", "1,", 2, "insertFromPaste"), "1,");
+  assert.equal(edit("decimal", "1,", 2, "deleteContentBackward"), "1,");
+  assert.equal(edit("decimal", "1,0", 3), "1,0");
+  assert.equal(edit("decimal", "1,", 2, null), "1,");
+  assert.equal(edit("", "a,", 2), "a,");
 });
 
 it("formats what the lab shows", () => {
