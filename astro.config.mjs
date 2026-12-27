@@ -7,7 +7,8 @@ import { defineConfig } from "astro/config";
 export default defineConfig({
   site: "https://xian.technology",
   output: "static",
-  adapter: node({ mode: "standalone" }),
+  // The largest contact form takes about 75 KB; the adapter would read up to 1 GB into memory.
+  adapter: node({ mode: "standalone", bodySizeLimit: 256 * 1024 }),
   trailingSlash: "never",
   build: { format: "file" },
   devToolbar: { enabled: false },
