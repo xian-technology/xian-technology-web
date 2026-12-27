@@ -236,7 +236,7 @@ export const TOKEN_NOTES: readonly { line: number; title: string; text: string }
 export const LAB_SOURCE = `balances = Hash(default_value=0)
 
 Transfer = LogEvent("Transfer", {
-    "sender": indexed(str),
+    "from": indexed(str),
     "to": indexed(str),
     "amount": decimal,
 })
@@ -251,7 +251,7 @@ def transfer(amount: decimal, to: str):
     assert balances[ctx.caller] >= amount, "Not enough balance"
     balances[ctx.caller] -= amount
     balances[to] += amount
-    Transfer({"sender": ctx.caller, "to": to, "amount": amount})
+    Transfer({"from": ctx.caller, "to": to, "amount": amount})
 
 @export
 def balance_of(account: str) -> decimal:

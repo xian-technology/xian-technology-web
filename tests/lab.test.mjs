@@ -18,7 +18,7 @@ it("runs the displayed contracts in the browser VM", async () => {
   const sent = lab.call("transfer", { amount: argument("12.5"), to: "bob" });
   assert.ok(sent.ok && sent.chi > 0);
   assert.deepEqual(sent.writes, [["con_token.balances:alice", fixed("987.5")], ["con_token.balances:bob", fixed("12.5")]]);
-  assert.deepEqual(sent.events, [{ event: "Transfer", data: { sender: "alice", to: "bob", amount: fixed("12.5") } }]);
+  assert.deepEqual(sent.events, [{ event: "Transfer", data: { from: "alice", to: "bob", amount: fixed("12.5") } }]);
 
   for (const [kwargs, sender, message] of [
     [{ amount: 5000, to: "alice" }, "bob", "Not enough balance"],
