@@ -14,9 +14,10 @@ the reverse proxy in front of the server.
   so the contact limit keys on the address your proxy appended. For allowed
   domains Astro reports the left-most `X-Forwarded-For` entry, which clients
   can write, as the client address.
-- A Content Security Policy needs `'wasm-unsafe-eval'` in `script-src` for the
-  lab, a hash of the inline theme script in `src/layouts/Layout.astro` (or
-  `'unsafe-inline'`), and `'unsafe-inline'` in `style-src` for the inline
-  layout variables. `'unsafe-eval'` is not needed.
+- Send the security headers of [nginx.conf](nginx.conf) with every answer. It is ready
+  for nginx, for one proxy and the default port; other proxies send the same values.
+  The page then runs only its own scripts, and no other site can put it into a frame.
+  The policy holds a hash of the inline theme script in `src/layouts/Layout.astro`,
+  and a test fails when the two differ.
 - `src/layouts/Layout.astro` renders the canonical address and social preview
   of every page that has a description.

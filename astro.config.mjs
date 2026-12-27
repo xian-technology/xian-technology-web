@@ -12,6 +12,8 @@ export default defineConfig({
   trailingSlash: "never",
   build: { format: "file" },
   devToolbar: { enabled: false },
+  // The security headers block a script written into the page. Astro does that to small ones.
+  vite: { build: { assetsInlineLimit: 0 } },
   security: {
     // Behind the HTTPS proxy, trust its Host and X-Forwarded-Proto for this domain only, so
     // the request URL matches the browser's Origin and form posts pass the origin check.
