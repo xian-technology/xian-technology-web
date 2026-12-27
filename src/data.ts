@@ -173,7 +173,7 @@ export const FACTS: readonly { figure: string; label: string }[] = [
   { figure: "Python", label: "Contracts are a readable, deterministic subset of Python." },
   { figure: "1 block", label: "Committed blocks are final. Malachite BFT never reorganizes history." },
   { figure: "30%", label: "of each successful paid call’s fee goes to its contract developers by default." },
-  { figure: "ML-DSA-65", label: "Every block and transaction is signed with post-quantum keys (FIPS 204)." },
+  { figure: "ML-DSA-65", label: "Post-quantum signatures (FIPS 204) for validators and accounts, required on strict networks." },
 ];
 
 export type ReasonKey = "read" | "earn" | "final" | "chi" | "quantum" | "govern";
@@ -192,8 +192,8 @@ export const REASONS: readonly { key: ReasonKey; title: string; text: string }[]
     text: "Chi meters every operation. Simulate a call to see its cost before you sign. " +
       "A transaction that runs out rolls back cleanly." },
   { key: "quantum", title: "Ready for post-quantum",
-    text: "Validators sign with ML-DSA-65 keys. Accounts use hybrid Ed25519 + ML-DSA-65 " +
-      "authorization with a separate recovery key." },
+    text: "On a strict network validators sign with ML-DSA-65 keys, and every account needs an " +
+      "Ed25519 and an ML-DSA-65 signature to spend. A separate recovery key can replace both." },
   { key: "govern", title: "Upgrades decided on-chain",
     text: "Validators vote on settings, contract calls, state patches and protocol upgrades. Every " +
       "node applies an approved change at the same height." },
