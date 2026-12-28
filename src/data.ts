@@ -123,7 +123,7 @@ export const WALLET_FAQ: readonly { question: string; answer: string }[] = [
   { question: "What is a recovery phrase?",
     answer: "A list of words that restores the accounts made from it on any device. Whoever has it controls " +
       "them, and nobody at Xian can reset it. Keep it on paper and never type it into a website or a chat. " +
-      "Hybrid accounts, which add post-quantum keys, and private XIAN need an encrypted backup file instead." },
+      "Private XIAN, and an account whose keys you changed, also need an encrypted backup file." },
   { question: "Can I use one account in several wallets?",
     answer: "Yes, if it was made from a recovery phrase. The same phrase and account number restore the " +
       "same address in the browser, mobile and terminal wallets." },
