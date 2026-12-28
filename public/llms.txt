@@ -47,7 +47,7 @@
 - [Agent skills](https://github.com/xian-technology/xian-ai-skills): install-ready skills for coding agents, starting with the contract skill (xian-contract-skill) for writing, reviewing and testing contracts, plus node, wallet, SDK and DEX skills.
 - [Source repositories](https://github.com/xian-technology)
 
-Run the MCP server locally. Its wallet tools stay disabled until you opt in; keep them off for inspection. Never request private keys in chat. Get explicit permission before signing or submitting a transaction.
+Run the MCP server locally. Set `XIAN_MCP_MODE=public` for inspection: it then offers no tool that handles a key. Never request private keys in chat. Get explicit permission before signing or submitting a transaction.
 
 ## Ecosystem
 
