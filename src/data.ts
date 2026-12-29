@@ -27,8 +27,6 @@ export interface Project {
   host: string;
   icon: IconName;
   audience: Audience;
-  /** Whether the hosted app already answers; the others open with the public network. */
-  open?: boolean;
   summary: string;
 }
 
@@ -37,17 +35,17 @@ export const projectUrl = (project: Project): string => `https://${project.host}
 export const PROJECTS: readonly Project[] = [
   { name: "DEX", host: "dex", icon: "arrow-left-right", audience: "user",
     summary: "Swap tokens, provide liquidity and follow every pool on live candlestick charts." },
-  { name: "Playground", host: "playground", icon: "play", audience: "builder", open: true,
+  { name: "Playground", host: "playground", icon: "play", audience: "builder",
     summary: "Write, deploy and call contracts in the browser. Your code never leaves your machine." },
-  { name: "IDE", host: "ide", icon: "square-code", audience: "builder", open: true,
+  { name: "IDE", host: "ide", icon: "square-code", audience: "builder",
     summary: "A full contract editor with compiler diagnostics, simulation and wallet deploys." },
   { name: "Explorer", host: "explorer", icon: "scan-search", audience: "user",
     summary: "Look up blocks, transactions, contracts and accounts." },
-  { name: "Xian Hub", host: "hub", icon: "library-big", audience: "builder", open: true,
+  { name: "Xian Hub", host: "hub", icon: "library-big", audience: "builder",
     summary: "Curated, versioned contracts with source diffs, lint reports and ratings." },
   { name: "Governance", host: "gov", icon: "landmark", audience: "user",
     summary: "Follow validator proposals, votes and protocol changes as they happen." },
-  { name: "Map", host: "map", icon: "waypoints", audience: "builder", open: true,
+  { name: "Map", host: "map", icon: "waypoints", audience: "builder",
     summary: "Explore the whole Xian codebase as one interactive map of parts and connections." },
   { name: "NFT platform", host: "nft", icon: "grid-2x2", audience: "user",
     summary: "Mint, trade and collect, including pixel art that lives entirely on-chain." },
@@ -58,7 +56,7 @@ export const PROJECTS: readonly Project[] = [
 // Where a visitor goes next, by what they came for.
 export const PATHS: readonly { title: string; text: string; action: string; href: string; icon: IconName }[] = [
   { title: "I want to use Xian", href: "/use", icon: "wallet", action: "Get a wallet",
-    text: "Pick a wallet, keep your own keys and see which apps are on the way." },
+    text: "Pick a wallet, keep your own keys and see which apps you can use." },
   { title: "I want to build on Xian", href: "/build", icon: "square-code", action: "Start building",
     text: "Write a contract, test it on your machine and connect an app to it." },
   { title: "I’m an agent", href: "/llms.txt", icon: "scan-text", action: "Read llms.txt",
@@ -118,8 +116,8 @@ export const INSTALL_STEPS: readonly { title: string; text: string }[] = [
 
 export const WALLET_FAQ: readonly { question: string; answer: string }[] = [
   { question: "Can I use Xian today?",
-    answer: "There is no public network yet. You can set up a wallet now, but until launch it only has " +
-      "something to connect to if you or someone you trust runs a network." },
+    answer: "Only to try it out. Mainnet has not started. The apps run on a test network, where coins have no " +
+      "value and everything can be reset. A wallet you set up now can connect to it." },
   { question: "What is a recovery phrase?",
     answer: "A list of words that restores the accounts made from it on any device. Whoever has it controls " +
       "them, and nobody at Xian can reset it. Keep it on paper and never type it into a website or a chat. " +
@@ -337,8 +335,8 @@ export const AGENT_PROMPT =
 
 export const FAQ: readonly { question: string; answer: string }[] = [
   { question: "Is Xian live?",
-    answer: "Not yet. There is no public testnet or mainnet. You can test contracts on your " +
-      "computer today and run a multi-validator network locally." },
+    answer: "Not yet. Mainnet has not started. The apps run on a test network, where coins have no value. " +
+      "You can also test contracts on your computer and run a multi-validator network locally." },
   { question: "Can I use any Python package?",
     answer: "No. Contracts use a restricted subset of Python and can import only other deployed " +
       "contracts. Runtime modules such as hashlib, datetime and random are built in. Work " +

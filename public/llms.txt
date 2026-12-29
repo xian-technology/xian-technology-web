@@ -1,6 +1,6 @@
 # Xian
 
-> Xian is an open-source blockchain for smart contracts written in a restricted, deterministic subset of Python. Validators compile contract source to a canonical IR and execute it on the Xian VM, a Rust engine. Malachite BFT consensus orders transactions and makes every committed block final. There is no public testnet or mainnet yet: use the local test client or a local network.
+> Xian is an open-source blockchain for smart contracts written in a restricted, deterministic subset of Python. Validators compile contract source to a canonical IR and execute it on the Xian VM, a Rust engine. Malachite BFT consensus orders transactions and makes every committed block final. Mainnet has not started: use the local test client or a local network.
 
 ## How Xian works
 
@@ -51,7 +51,7 @@ Run the MCP server locally. Set `XIAN_MCP_MODE=public` for inspection: it then o
 
 ## Ecosystem
 
-Playground, IDE, Xian Hub and Map are open now. The other hosted apps are planned and open with the public network. They are websites, not node endpoints.
+All hosted apps are open now. Those that need a network run on a test network, where coins have no value and everything can be reset. They are websites, not node endpoints.
 
 - [DEX](https://dex.xian.technology): swap tokens and provide liquidity.
 - [Playground](https://playground.xian.technology): write, deploy and call contracts in the browser.
@@ -65,7 +65,7 @@ Playground, IDE, Xian Hub and Map are open now. The other hosted apps are planne
 
 ## Questions
 
-- Is Xian live? Not yet. There is no public testnet or mainnet.
+- Is Xian live? Not yet. Mainnet has not started. The hosted apps run on a test network.
 - Can contracts use any Python package? No. Only the contract subset, deployed contracts and built-in runtime modules.
 - Does Xian run the EVM? No. Contracts are Python, executed by the Xian VM.
 

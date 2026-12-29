@@ -46,16 +46,17 @@ describe("pages", () => {
     }
   });
 
-  it("marks the apps that are open now, on the page and in llms.txt", () => {
-    const open = PROJECTS.filter(project => project.open).map(project => project.name);
-    expect(open).toEqual(["Playground", "IDE", "Xian Hub", "Map"]);
-    expect(html["/"]!.match(/Open now/g)).toHaveLength(open.length);
-    expect(GUIDE).toContain(`${open.slice(0, -1).join(", ")} and ${open.at(-1)} are open now.`);
+  it("marks every app as open and says that they run on a test network", () => {
+    expect(html["/"]!.match(/Open now/g)).toHaveLength(PROJECTS.length);
+    expect(html["/"]).toContain("on a test network");
+    expect(html["/use"]).toContain("on a test network");
+    expect(GUIDE).toContain("The hosted apps run on a test network.");
+    expect(Object.values(html).join("") + GUIDE).not.toMatch(/open with the public network|no public (network|testnet)/);
   });
 
   it("keeps the agent guide in step with the page", () => {
     for (const resource of AGENT_RESOURCES) if (resource.href.startsWith("http")) expect(GUIDE).toContain(resource.href);
-    expect(GUIDE.toLowerCase()).toContain("no public testnet or mainnet");
+    expect(GUIDE).toContain("Mainnet has not started");
   });
 
   it("sends people, builders and agents to their own page", () => {
