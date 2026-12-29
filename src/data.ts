@@ -11,7 +11,6 @@ export const TITLE = "Xian — Smart contracts in Python";
 export const DESCRIPTION =
   "Xian is an open-source blockchain for smart contracts written in Python. " +
   "Contracts run on a deterministic Rust VM and are finalized by Malachite BFT consensus.";
-export const SOCIAL_IMAGE_URL = `${SITE_URL}/social-preview.png`;
 
 export const docs = (path: string): string => `${DOCS}/${path}`;
 

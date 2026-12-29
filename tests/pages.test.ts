@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
 import { AGENT_RESOURCES, ANDROID_WALLET_DOWNLOAD, BROWSER_WALLET_DOWNLOAD, DEVELOPER_TOOLS, NAV, PATHS, PROJECTS, projectUrl, TOOLS, WALLETS } from "../src/data";
@@ -112,6 +112,11 @@ describe("pages", () => {
       const url = `https://xian.technology${route}`;
       expect(html[route]).toContain(`<link rel="canonical" href="${url}"`);
       expect(html[route]).toContain(`<meta property="og:url" content="${url}"`);
+      // Services keep the picture of a link by its address, so a new picture needs a new one: the build names it.
+      const [, picture] = html[route].match(/property="og:image" content="([^"]+)"/)!;
+      expect(picture).toMatch(/^https:\/\/xian\.technology\/.*social-preview/);
+      expect(html[route]).toContain(`<meta name="twitter:image" content="${picture}"`);
+      expect(existsSync(`public${new URL(picture).pathname}`)).toBe(false);
       expect(map).toContain(`<loc>${url}</loc>`);
     }
     expect(html["/404"]).not.toContain("canonical");

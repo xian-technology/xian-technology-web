@@ -17,6 +17,7 @@ roadmap and the contact form.
   highlighting, project and wallet cards, the Xian mark and seal, icons and form fields.
 - `layouts/Layout.astro` — the page shell: head tags, theme script, header,
   footer and the client script.
+- `assets/social-preview.png` — the picture of shared links; the build puts a hash in its name, so a new one gets a new address.
 - `data.ts` — every piece of site content; `icons.ts` — the icons in use.
 - `lib/` — syntax highlighting and the contact rules shared by browser and
   server.

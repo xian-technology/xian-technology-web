@@ -2,10 +2,11 @@
 // Page shell shared by every route: head, header, agent view and footer.
 import "../styles/reset.css";
 import "../styles/site.css";
+import socialPreview from "../assets/social-preview.png";
 import AgentView from "../components/AgentView.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
-import { GET_WALLET, SITE_URL, SOCIAL_IMAGE_URL, TITLE, type Link } from "../data";
+import { GET_WALLET, SITE_URL, TITLE, type Link } from "../data";
 
 interface Props {
   title: string;
@@ -20,6 +21,8 @@ interface Props {
 const { title, description, main, action = GET_WALLET } = Astro.props;
 // Pages are built as .html files (the homepage as index.html); public addresses have neither.
 const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), SITE_URL).href;
+// Named after its content by the build: services keep a picture by its address.
+const picture = new URL(socialPreview.src, SITE_URL).href;
 const FONTS = ["Archivo-Variable", "JetBrainsMono-Variable"];
 ---
 
@@ -44,7 +47,7 @@ const FONTS = ["Archivo-Variable", "JetBrainsMono-Variable"];
         <meta property="og:url" content={url} />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content={SOCIAL_IMAGE_URL} />
+        <meta property="og:image" content={picture} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={TITLE} />
@@ -52,7 +55,7 @@ const FONTS = ["Archivo-Variable", "JetBrainsMono-Variable"];
         <meta name="twitter:site" content="@xian_technology" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={SOCIAL_IMAGE_URL} />
+        <meta name="twitter:image" content={picture} />
       </>
     )}
     <script is:inline>
