@@ -9,7 +9,6 @@ export interface Card {
   id: string;
   number: number;
   title: string;
-  url: string;
   tags: string[];
 }
 
@@ -58,7 +57,6 @@ function card(data: Json): Card {
     id: String(data.id ?? ""),
     number: Number(data.number ?? 0),
     title: String(data.title ?? ""),
-    url: String(data.url ?? ""),
     tags: tagNames(data.tags),
   };
 }

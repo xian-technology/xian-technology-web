@@ -10,6 +10,8 @@ import Build from "../src/pages/build.astro";
 import Contact from "../src/pages/contact.astro";
 import Home from "../src/pages/index.astro";
 import Roadmap from "../src/pages/roadmap.astro";
+import RoadmapColumn from "../src/components/RoadmapColumn.astro";
+import { arrange } from "../src/server/roadmap";
 import { GET as sitemap } from "../src/pages/sitemap.xml";
 import Use from "../src/pages/use.astro";
 import { isDownload } from "../src/server/releases";
@@ -105,6 +107,16 @@ describe("pages", () => {
       expect(map).toContain(`<loc>${url}</loc>`);
     }
     expect(html["/404"]).not.toContain("canonical");
+  });
+
+  it("shows roadmap cards without a link, because visitors cannot sign in to Fizzy", async () => {
+    const open = [{ id: "a", number: 1, title: "Move old XIAN", url: "https://tasks.example/1/cards/1", tags: ["launch"] }];
+    const [column] = arrange([], open, [], "board", new Set()).columns;
+    const container = await AstroContainer.create();
+    const rendered = await container.renderToString(RoadmapColumn, { props: { ...column } });
+    expect(rendered).toContain("Move old XIAN");
+    expect(rendered).toContain("launch");
+    expect(rendered).not.toContain("<a ");
   });
 
   it("shows the roadmap fallback without a Fizzy token", () => {
