@@ -51,7 +51,7 @@ Run the MCP server locally. Set `XIAN_MCP_MODE=public` for inspection: it then o
 
 ## Ecosystem
 
-The Playground is open now. The other hosted apps are planned and open with the public network. They are websites, not node endpoints.
+Playground, IDE, Xian Hub and Map are open now. The other hosted apps are planned and open with the public network. They are websites, not node endpoints.
 
 - [DEX](https://dex.xian.technology): swap tokens and provide liquidity.
 - [Playground](https://playground.xian.technology): write, deploy and call contracts in the browser.

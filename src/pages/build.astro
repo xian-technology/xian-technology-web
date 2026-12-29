@@ -34,7 +34,7 @@ import Build from "../sections/Build.astro";
     </div>
   </section>
   <section id="apps" class="band">
-    <Heading title="Apps for builders." text="The Playground is open today. The others open with the public network." />
+    <Heading title="Apps for builders." text="All of them are open today. Deploying from the IDE needs a network, such as one on your own computer." />
     <div class="projects">{PROJECTS.filter(project => project.audience === "builder").map(project => <ProjectCard project={project} />)}</div>
     <div class="toolbelt" data-reveal>
       <span>Guides</span>

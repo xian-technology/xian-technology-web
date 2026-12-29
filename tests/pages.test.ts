@@ -46,6 +46,13 @@ describe("pages", () => {
     }
   });
 
+  it("marks the apps that are open now, on the page and in llms.txt", () => {
+    const open = PROJECTS.filter(project => project.open).map(project => project.name);
+    expect(open).toEqual(["Playground", "IDE", "Xian Hub", "Map"]);
+    expect(html["/"]!.match(/Open now/g)).toHaveLength(open.length);
+    expect(GUIDE).toContain(`${open.slice(0, -1).join(", ")} and ${open.at(-1)} are open now.`);
+  });
+
   it("keeps the agent guide in step with the page", () => {
     for (const resource of AGENT_RESOURCES) if (resource.href.startsWith("http")) expect(GUIDE).toContain(resource.href);
     expect(GUIDE.toLowerCase()).toContain("no public testnet or mainnet");
