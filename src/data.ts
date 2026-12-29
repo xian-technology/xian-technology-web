@@ -45,7 +45,7 @@ export const PROJECTS: readonly Project[] = [
     summary: "Look up blocks, transactions, contracts and accounts." },
   { name: "Xian Hub", host: "hub", icon: "library-big", audience: "builder",
     summary: "Curated, versioned contracts with source diffs, lint reports and ratings." },
-  { name: "Governance", host: "governance", icon: "landmark", audience: "user",
+  { name: "Governance", host: "gov", icon: "landmark", audience: "user",
     summary: "Follow validator proposals, votes and protocol changes as they happen." },
   { name: "Map", host: "map", icon: "waypoints", audience: "builder",
     summary: "Explore the whole Xian codebase as one interactive map of parts and connections." },

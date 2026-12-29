@@ -58,7 +58,7 @@ The Playground is open now. The other hosted apps are planned and open with the 
 - [IDE](https://ide.xian.technology): edit, simulate and deploy contracts through a wallet.
 - [Explorer](https://explorer.xian.technology): blocks, transactions, contracts and accounts.
 - [Xian Hub](https://hub.xian.technology): curated, versioned contracts.
-- [Governance](https://governance.xian.technology): validator proposals and votes.
+- [Governance](https://gov.xian.technology): validator proposals and votes.
 - [Map](https://map.xian.technology): an interactive map of the Xian codebase.
 - [NFT platform](https://nft.xian.technology): mint, trade and collect NFTs.
 - [DAO](https://dao.xian.technology): create a shared treasury, propose and vote.
