@@ -230,7 +230,7 @@ export const TOKEN_NOTES: readonly { line: number; title: string; text: string }
   { line: 3, title: "Constructor", text: "@construct runs once, when the contract is deployed." },
   { line: 7, title: "Public function", text: "@export makes a function callable in a transaction." },
   { line: 9, title: "Guard", text: "A failed assert rolls back every write and event of the call." },
-  { line: 10, title: "Signer", text: "ctx.caller is the account or contract calling this function." },
+  { line: 10, title: "Caller", text: "ctx.caller is the account or contract calling this function." },
 ];
 
 export const LAB_SOURCE = `balances = Hash(default_value=0)
@@ -365,7 +365,6 @@ export const SOCIAL: readonly Link[] = [
   { label: "GitHub", href: GITHUB },
   { label: "X", href: "https://x.com/xian_technology" },
   { label: "Telegram", href: "https://t.me/xian_technology" },
-  { label: "YouTube", href: "https://www.youtube.com/xian-technology" },
 ];
 
 /** The header’s call to action, unless a page has its own. */
