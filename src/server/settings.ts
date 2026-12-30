@@ -1,9 +1,10 @@
-// Runtime settings for the roadmap and the contact form, read from environment variables.
+// Runtime settings for the live network, the roadmap and the contact form, read from environment variables.
 // Every variable is optional: without them the pages still render, without live data or mail.
 
 import type { Limits } from "./rate-limit";
 
 export const ENV_KEYS = [
+  "XIAN_NODE_URL",
   "FIZZY_TOKEN", "FIZZY_ACCOUNT_SLUG", "FIZZY_BOARD_ID", "FIZZY_BASE_URL", "FIZZY_EXCLUDE_TAGS",
   "CONTACT_EMAIL_TO", "CONTACT_EMAIL_FROM",
   "SMTP_HOST", "SMTP_PORT", "SMTP_USERNAME", "SMTP_PASSWORD", "SMTP_USE_TLS", "SMTP_USE_SSL",
@@ -53,6 +54,9 @@ export function flag(raw: string | undefined, fallback: boolean): boolean {
   if (["1", "true", "yes", "on"].includes(word)) return true;
   return ["0", "false", "no", "off"].includes(word) ? false : fallback;
 }
+
+/** The node the live network page reads. Empty: the page shows no live figures. */
+export const nodeUrl = (env: Env): string => text(env.XIAN_NODE_URL);
 
 export function fizzySettings(env: Env): FizzySettings {
   return {

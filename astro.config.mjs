@@ -2,8 +2,8 @@
 import node from "@astrojs/node";
 import { defineConfig } from "astro/config";
 
-// Pages are prerendered to plain HTML. Only the roadmap (live Fizzy data) and the
-// contact form (SMTP) render on request, served by the standalone Node server.
+// Pages are prerendered to plain HTML. Only the live network, the roadmap (Fizzy data) and
+// the contact form (SMTP) render on request, served by the standalone Node server.
 export default defineConfig({
   site: "https://xian.technology",
   output: "static",

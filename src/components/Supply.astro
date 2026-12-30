@@ -1,0 +1,27 @@
+---
+// The whole supply as one bar, drawn to scale, and who gets which part.
+import { ALLOCATION, SUPPLY } from "../data";
+
+const percent = (amount: number) => (amount / SUPPLY) * 100;
+---
+
+<div class="supply">
+  <p class="supply-figure" data-reveal>
+    <span class="sr-only">111,111,111 XIAN</span>
+    <span aria-hidden="true">{["111", "111", "111"].map((group, g) => (
+      <span class="digits">{[...group].map((digit, d) => <i style={`--d:${g * 3 + d}`}>{digit}</i>)}{g < 2 && <b>,</b>}</span>
+    ))}</span>
+    <span class="supply-unit" aria-hidden="true">XIAN</span>
+  </p>
+  <div class="supply-bar" aria-hidden="true" data-reveal>
+    {ALLOCATION.map(part => <span data-part={part.key} style={`flex-grow:${percent(part.amount)}`}></span>)}
+  </div>
+  <div class="holders">
+    {ALLOCATION.map(part => (
+      <div class="holder-part" style={`--holders:${part.holders.length}`} data-reveal>
+        <p class="part-share"><i data-part={part.key} aria-hidden="true"></i>{percent(part.amount).toFixed(1)}%</p>
+        {part.holders.map(holder => <div class="holder"><h3>{holder.name}</h3><p class="share-of">{holder.share}</p><p>{holder.text}</p></div>)}
+      </div>
+    ))}
+  </div>
+</div>

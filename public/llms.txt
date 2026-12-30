@@ -56,12 +56,20 @@ All hosted apps are open now. Those that need a network run on a test network, w
 - [DEX](https://dex.xian.technology): swap tokens and provide liquidity.
 - [Playground](https://playground.xian.technology): write, deploy and call contracts in the browser.
 - [IDE](https://ide.xian.technology): edit, simulate and deploy contracts through a wallet.
-- [Explorer](https://explorer.xian.technology): blocks, transactions, contracts and accounts.
+- [Names](https://names.xian.technology): names for accounts, for a year or forever, and auctions of them.
 - [Xian Hub](https://hub.xian.technology): curated, versioned contracts.
 - [Governance](https://gov.xian.technology): validator proposals and votes.
 - [Map](https://map.xian.technology): an interactive map of the Xian codebase.
 - [NFT platform](https://nft.xian.technology): mint, trade and collect NFTs.
 - [DAO](https://dao.xian.technology): create a shared treasury, propose and vote.
+- [Explorer](https://explorer.xian.technology/explorer): blocks, transactions, contracts and accounts.
+
+## The network and its token
+
+- [Live network](https://xian.technology/network): the newest blocks of the test network, the XIAN supply, where fees go and the rules planned for mainnet.
+- XIAN is the native token. Genesis creates 111,111,111 XIAN, and the token contract has no function to create more. There is no inflation: validators and the people who stake with them earn fees.
+- Of the fee for a transaction's work, 70% goes to validators and the people who stake with them and 30% to contract developers. Half of the supplied chi that was not used is burned.
+- [The XIAN token](https://docs.xian.technology/concepts/xian-token.html)
 
 ## Questions
 

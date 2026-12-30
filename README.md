@@ -14,7 +14,7 @@ This repo is the brand site. Developer documentation lives in
 ## Overview
 
 The site is built with [Astro](https://astro.build). Its pages are finished HTML, except
-the roadmap, the contact form and the wallet downloads, which a small Node server answers
+the live network, the roadmap, the contact form and the wallet downloads, which a small Node server answers
 on request.
 
 ```mermaid
@@ -22,9 +22,11 @@ flowchart LR
   Visitor["Site visitor"] --> Proxy["HTTPS reverse proxy"]
   Proxy --> Server["Astro Node server"]
   Server --> Static["Prerendered pages and files"]
+  Server --> Network["/network: network reader"]
   Server --> Roadmap["/roadmap: Fizzy client"]
   Server --> Contact["/contact: SMTP delivery"]
   Server --> Downloads["/download/*: latest wallet release"]
+  Network --> Node["Xian node"]
   Roadmap --> Fizzy["Fizzy API"]
   Contact --> Mail["Outgoing mail"]
   Downloads --> GitHub["GitHub releases"]
@@ -35,6 +37,7 @@ flowchart LR
 | `/` | what Xian is, a live contract lab, the ecosystem and an FAQ |
 | `/use` | wallets, installation and apps for users |
 | `/build` | workflow, tools and guides for developers |
+| `/network` | the newest blocks of a network, the XIAN supply, fees and the rules planned for mainnet |
 | `/about`, `/roadmap`, `/contact` | the team, planned work and a contact form |
 | `/download/browser-wallet`, `/download/android-wallet` | the newest wallet release |
 | `/llms.txt` | the site as plain text for AI agents |
@@ -65,11 +68,12 @@ headers and the content security policy it needs.
 ## Configuration
 
 `npm run dev` reads `.env`; the production server reads the process environment. The site
-works without any of these. They turn on the live roadmap and the contact form.
+works without any of these. They turn on the live network, the live roadmap and the contact form.
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `HOST`, `PORT` | `localhost`, `4321` | address the production server listens on |
+| `XIAN_NODE_URL` | unset | RPC address of an indexed node; needed for the live figures on `/network`. Only the server reads it |
 | `FIZZY_TOKEN` | unset | read-only Fizzy API token; needed for live roadmap data |
 | `FIZZY_ACCOUNT_SLUG` | `1` | Fizzy account |
 | `FIZZY_BOARD_ID` | `03fiomkit5oknquymk0ooi26m` | Fizzy board |
@@ -111,20 +115,22 @@ the WebAssembly binary, the license and the notices with the locked npm archive.
 - **Brand site, not docs.** Marketing, the contact form and the public roadmap live here.
 - **Static first.** Agents and crawlers can read every page. JavaScript only adds motion,
   form hints and the lab.
-- **Live data is optional.** Without a Fizzy token the roadmap shows a fallback.
+- **Live data is optional.** Without a node or a Fizzy token, the network page and the
+  roadmap show a fallback.
 - **Deployment settings stay outside.** Addresses, ports and proxy behavior belong to the
   deployment.
 - **No tracking needed.** Every page works without third-party analytics.
 
 ## Key Directories
 
-- `src/pages/` — one file per route; `roadmap.astro`, `contact.astro` and
-  `download/[wallet].ts` run on request
+- `src/pages/` — one file per route; `network.astro`, `network.json.ts`,
+  `roadmap.astro`, `contact.astro` and `download/[wallet].ts` run on request
 - `src/sections/` — the homepage sections
 - `src/components/`, `src/layouts/` — shared parts and the page shell
 - `src/data.ts`, `src/icons.ts` — all content and the icons in use
-- `src/lib/` — code highlighting, and the contact rules shared by browser and server
-- `src/server/` — Fizzy client, roadmap, contact, rate limits, mail and settings
+- `src/lib/` — code highlighting, and what browser and server share: the contact rules and
+  the wording of the live network
+- `src/server/` — network reader, Fizzy client, roadmap, contact, rate limits, mail and settings
 - `src/scripts/`, `src/styles/` — client script and CSS
 - `public/` — files served as they are: `vm/`, `js/lab/`, `fonts/`, `team/`, `llms.txt`
 - `scripts/` — `sync-vm.mjs`, which copies the locked VM into `public/vm/`

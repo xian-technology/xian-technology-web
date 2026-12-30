@@ -105,6 +105,7 @@ html.dark { background: #0b0b0d; color-scheme: dark }
   letter-spacing: -.035em;
 }
 .heading p { margin-top: 18px; font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 640px }
+.heading .more { margin-top: 24px }
 
 /* Buttons and small parts */
 
@@ -638,6 +639,82 @@ html.dark { background: #0b0b0d; color-scheme: dark }
 .board-fallback { display: grid; justify-items: start; gap: 14px; margin-top: 48px; padding: 32px; border-radius: var(--radius); background: var(--bg-2) }
 .board-fallback h2 { margin: 0; font-size: 24px }
 
+/* Live network */
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.live-network { margin-top: clamp(40px, 5vw, 64px) }
+.pulse { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600 }
+.pulse .chain { font: 500 13px var(--mono); color: var(--muted) }
+.pulse .dot { animation: beat 1s var(--ease) infinite alternate }
+.pulse .dot.paused { background: var(--muted); box-shadow: 0 0 0 4px var(--line); animation: none }
+/* The newest block is the seal and stays at the right; older ones leave under the faded left
+   edge. A block grows with its transactions. */
+.blocks {
+  display: flex; justify-content: flex-end; align-items: flex-end; height: 88px; margin-top: 6px; padding-block: 12px; overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 22%);
+}
+.block {
+  flex: none; width: 20px; height: calc(20px + min(var(--n), 5) * 8px); margin-left: 7px; border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) calc(min(var(--n), 1) * 100%), var(--panel));
+  box-shadow: inset 0 0 0 1.5px var(--line-2);
+  transition: background-color .6s, box-shadow .6s, transform .3s var(--ease);
+}
+.block:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1.5px var(--ink) }
+.block:last-child { background: var(--seal); box-shadow: none }
+.block.arriving { animation: arrive .7s var(--ease) backwards }
+.live-network dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line) }
+.live-network dl div { padding: 26px 24px 0 0 }
+.live-network dl div + div { padding-left: 24px; border-left: 1px solid var(--line) }
+.live-network dt { font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; font-stretch: 112%; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums }
+.live-network dd { margin-top: 12px; max-width: 240px; font-size: 15px; line-height: 1.5; color: var(--muted) }
+@keyframes beat { from { box-shadow: 0 0 0 2px var(--seal-soft) } to { box-shadow: 0 0 0 7px var(--seal-soft) } }
+@keyframes arrive { from { width: 0; margin-left: 0; opacity: 0; transform: scale(1.7) rotate(-14deg) } }
+
+/* Supply */
+
+.supply-figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .22em; font-size: clamp(44px, 10.6vw, 148px); font-weight: 850; font-stretch: 116%; letter-spacing: -.05em; line-height: 1 }
+.digits { display: inline-block; white-space: nowrap }
+.digits :is(i, b) { display: inline-block; font: inherit }
+.supply-unit { font-size: .3em; font-stretch: 110%; letter-spacing: -.03em; color: var(--muted) }
+.supply-bar { display: flex; gap: 3px; height: 26px; margin-top: clamp(28px, 3.4vw, 44px); transform-origin: left }
+.supply-bar span { flex-basis: 0; min-width: 5px; border-radius: 6px }
+[data-part=holders] { background: var(--line-2) }
+[data-part=validators] { background: var(--ink) }
+[data-part=foundation] { background: var(--seal) }
+.supply > .holders { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; margin-top: 32px }
+.holder-part { display: grid; grid-template-columns: repeat(var(--holders), minmax(0, 1fr)); align-content: start; gap: 0 32px }
+.part-share { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--line); font: 600 14px var(--mono) }
+.part-share i { width: 12px; height: 12px; border-radius: 4px }
+.holder { padding-top: 18px }
+.holder h3 { font-size: 21px; font-weight: 750; font-stretch: 108%; letter-spacing: -.025em }
+.holder p { margin-top: 8px; font-size: 15px; line-height: 1.5; color: var(--muted) }
+.holder .share-of { margin-top: 2px; font-weight: 600; color: var(--ink) }
+
+/* Where a fee goes */
+
+.fee { display: grid; grid-template-columns: 190px minmax(0, 1fr) 270px; align-items: center; gap: 24px }
+.fee b { display: block; font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; font-stretch: 112%; letter-spacing: -.04em; line-height: 1.1; color: var(--ink) }
+.fee p { font-size: 15px; line-height: 1.45; color: var(--muted) }
+.fee svg { width: 100%; height: 260px; overflow: visible }
+.fee path { fill: none; vector-effect: non-scaling-stroke; stroke: var(--ink) }
+.fee path.developers { stroke: var(--seal) }
+.fee .rail { stroke-width: 1.5; opacity: .28 }
+.fee .flow { stroke-width: 4; stroke-linecap: round; stroke-dasharray: .1 74; animation: flow 3.2s linear infinite; animation-delay: calc(var(--i) * -.37s) }
+.fee-to { display: flex; flex-direction: column; align-self: stretch }
+.fee-to p { flex-basis: 0; display: flex; flex-direction: column; justify-content: center }
+.fee ~ .caption { max-width: 640px; margin-top: 32px; font-size: 16px }
+.caption + .more, .rules + .more { margin-top: 28px }
+@keyframes flow { from { stroke-dashoffset: 74.1 } to { stroke-dashoffset: 0 } }
+
+/* Rules */
+
+.rules > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 8px 32px; padding: 22px 0; border-top: 1px solid var(--line) }
+.rules > div:last-child { border-bottom: 1px solid var(--line) }
+.rules dt { font-size: 17px; font-weight: 600 }
+.rules dd { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 8px 32px; align-items: baseline }
+.rules b { font-size: 21px; font-weight: 750; font-stretch: 108%; letter-spacing: -.025em; line-height: 1.2 }
+.rules span { font-size: 15px; line-height: 1.5; color: var(--muted) }
+
 /* Motion */
 
 @keyframes rise { from { opacity: 0; transform: translateY(8px) } }
@@ -647,6 +724,11 @@ html.dark { background: #0b0b0d; color-scheme: dark }
 .motion .reasons > :nth-child(3n+2), .motion .projects > :nth-child(4n+2), .motion .facts dl > :nth-child(2) { --stagger: 1 }
 .motion .reasons > :nth-child(3n), .motion .projects > :nth-child(4n+3), .motion .facts dl > :nth-child(3) { --stagger: 2 }
 .motion .projects > :nth-child(4n), .motion .facts dl > :nth-child(4) { --stagger: 3 }
+/* The digits of the supply stand up one after the other, then the bar is drawn. */
+.motion .digits i { transition: transform .8s var(--ease); transition-delay: calc(var(--d) * 45ms); transform-origin: bottom }
+.motion .supply-figure:not(.in) .digits i { transform: scaleY(0) }
+.motion .supply-bar { transition-property: transform; transition-duration: 1.4s }
+.motion .supply-bar:not(.in) { opacity: 1; transform: scaleX(0) }
 /* The hero enters from the first paint and stays readable throughout. */
 @keyframes enter { from { opacity: .4; transform: translateY(16px) } }
 @media (prefers-reduced-motion: no-preference) {
@@ -727,6 +809,15 @@ html.dark { background: #0b0b0d; color-scheme: dark }
   .steps [role=tabpanel] { grid-column: 1 }
   .agents { grid-template-columns: minmax(0, 1fr) }
   .faq { grid-template-columns: minmax(0, 1fr) }
+  .live-network dl { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .live-network dl div { padding-bottom: 26px }
+  .live-network dl div:nth-child(3) { padding-left: 0; border-left: 0 }
+  .live-network dl div:nth-child(n+3) { border-top: 1px solid var(--line) }
+  .supply > .holders { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  .supply > .holders > :first-child { grid-column: 1 / -1 }
+  .fee { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+  .fee-from { grid-column: 1 / -1 }
+  .rules > div, .rules dd { grid-template-columns: minmax(0, 1fr) }
   .contact { grid-template-columns: minmax(0, 1fr) }
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
@@ -755,4 +846,8 @@ html.dark { background: #0b0b0d; color-scheme: dark }
   .call .run { width: 100% }
   .fields { flex-direction: column }
   .stamp { right: 14px; top: 60px }
+  .live-network dd { font-size: 14px }
+  .supply > .holders { grid-template-columns: minmax(0, 1fr) }
+  .holder-part { grid-template-columns: minmax(0, 1fr) }
+  .fee { gap: 16px }
 }

@@ -4,6 +4,7 @@
 import ArrowLeftRight from "@lucide/astro/icons/arrow-left-right";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import AtSign from "@lucide/astro/icons/at-sign";
 import BookOpenText from "@lucide/astro/icons/book-open-text";
 import Braces from "@lucide/astro/icons/braces";
 import Check from "@lucide/astro/icons/check";
@@ -44,6 +45,7 @@ export const ICONS = {
   "arrow-left-right": ArrowLeftRight,
   "arrow-right": ArrowRight,
   "arrow-up-right": ArrowUpRight,
+  "at-sign": AtSign,
   "book-open-text": BookOpenText,
   "braces": Braces,
   "check": Check,

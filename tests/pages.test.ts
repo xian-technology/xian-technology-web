@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { beforeAll, describe, expect, it } from "vitest";
-import { AGENT_RESOURCES, ANDROID_WALLET_DOWNLOAD, BROWSER_WALLET_DOWNLOAD, DEVELOPER_TOOLS, NAV, PATHS, PROJECTS, projectUrl, TOOLS, WALLETS } from "../src/data";
+import { ALLOCATION, AGENT_RESOURCES, ANDROID_WALLET_DOWNLOAD, BROWSER_WALLET_DOWNLOAD, DEVELOPER_TOOLS, EXPLORER, NAV, PATHS, PROJECTS, projectUrl, TOOLS, WALLETS } from "../src/data";
 import { EMAIL_PATTERN } from "../src/lib/contact-rules";
 import { tokens } from "../src/lib/highlight";
 import NotFound from "../src/pages/404.astro";
@@ -9,6 +9,7 @@ import About from "../src/pages/about.astro";
 import Build from "../src/pages/build.astro";
 import Contact from "../src/pages/contact.astro";
 import Home from "../src/pages/index.astro";
+import LivePage from "../src/pages/network.astro";
 import Roadmap from "../src/pages/roadmap.astro";
 import RoadmapColumn from "../src/components/RoadmapColumn.astro";
 import { arrange } from "../src/server/roadmap";
@@ -17,7 +18,7 @@ import Use from "../src/pages/use.astro";
 import { isDownload } from "../src/server/releases";
 
 const GUIDE = readFileSync("public/llms.txt", "utf8");
-const PAGES = { "/": Home, "/use": Use, "/build": Build, "/about": About, "/roadmap": Roadmap, "/contact": Contact, "/404": NotFound };
+const PAGES = { "/": Home, "/use": Use, "/build": Build, "/network": LivePage, "/about": About, "/roadmap": Roadmap, "/contact": Contact, "/404": NotFound };
 
 let html: Record<string, string>;
 
@@ -37,7 +38,7 @@ describe("pages", () => {
 
   it("links every project on its subdomain, on the page and in llms.txt", () => {
     expect(Object.fromEntries(PROJECTS.map(project => [project.name, project.host]))).toEqual({
-      DEX: "dex", Playground: "playground", IDE: "ide", Explorer: "explorer",
+      DEX: "dex", Playground: "playground", IDE: "ide", Names: "names",
       "Xian Hub": "hub", Governance: "gov", Map: "map", "NFT platform": "nft", DAO: "dao",
     });
     for (const project of PROJECTS) {
@@ -134,6 +135,17 @@ describe("pages", () => {
 
   it("shows the roadmap fallback without a Fizzy token", () => {
     expect(html["/roadmap"]).toContain("The roadmap is unavailable right now.");
+  });
+
+  it("explains the token even when the network does not answer", () => {
+    const page = html["/network"]!;
+    expect(page).toContain("The live figures are unavailable right now.");
+    expect(page).toContain("Mainnet has not started");
+    expect(page).toContain("111,111,111 XIAN");
+    for (const part of ALLOCATION) for (const { name } of part.holders) expect(page).toContain(name);
+    expect(html["/"]).toContain('href="/network"');
+    for (const text of [page, html["/"], GUIDE]) expect(text).toContain(EXPLORER);
+    expect(GUIDE).toContain("https://xian.technology/network");
   });
 
   it("renders the contact form fields", () => {

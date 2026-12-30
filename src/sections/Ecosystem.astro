@@ -1,11 +1,12 @@
 ---
 import Heading from "../components/Heading.astro";
+import More from "../components/More.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import { PROJECTS, TOOLS } from "../data";
+import { LIVE_NETWORK, PROJECTS, TOOLS } from "../data";
 ---
 
 <section id="ecosystem" class="band">
-  <Heading title="One stack. Every tool you need." text="Trade, build, inspect and govern with apps designed for Xian from day one. All of them are open now, on a test network until mainnet starts." />
+  <Heading title="One stack. Every tool you need." text="Trade, build, inspect and govern with apps designed for Xian from day one. All of them are open now, on a test network until mainnet starts."><More label="Watch the network live" href={LIVE_NETWORK.href} /></Heading>
   <div class="projects apps">
     {PROJECTS.map(project => <ProjectCard project={project} />)}
   </div>

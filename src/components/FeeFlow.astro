@@ -1,0 +1,22 @@
+---
+// Where a fee goes. Ten lines leave it, a tenth each, so counting them gives the split.
+import { FEE_TENTHS } from "../data";
+
+const HEIGHT = 240;
+const row = (i: number) => (i + 0.5) * (HEIGHT / 10);
+const lines = Array.from({ length: 10 }, (_, i) => {
+  const from = HEIGHT / 2 + (i - 4.5) * 7;
+  return { to: i < FEE_TENTHS.validators ? "validators" : "developers", d: `M0 ${from} C240 ${from} 320 ${row(i)} 600 ${row(i)}` };
+});
+---
+
+<div class="fee" data-reveal>
+  <p class="fee-from"><b>1 XIAN</b>of fees for the work of a transaction</p>
+  <svg viewBox={`0 0 600 ${HEIGHT}`} preserveAspectRatio="none" aria-hidden="true">
+    {lines.map(({ to, d }, i) => <><path class:list={["rail", to]} d={d} /><path class:list={["flow", to]} d={d} style={`--i:${i}`} /></>)}
+  </svg>
+  <div class="fee-to">
+    <p style={`flex-grow:${FEE_TENTHS.validators}`}><b>{FEE_TENTHS.validators * 10}%</b>Validators, and everyone who stakes with them</p>
+    <p style={`flex-grow:${FEE_TENTHS.developers}`}><b>{FEE_TENTHS.developers * 10}%</b>Developers of the contracts that did the work</p>
+  </div>
+</div>

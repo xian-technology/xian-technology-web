@@ -1,0 +1,18 @@
+---
+// Where to go next: one choice in a ruled grid.
+import type { Path } from "../data";
+import Icon from "./Icon.astro";
+
+interface Props {
+  path: Path;
+}
+
+const { path } = Astro.props;
+---
+
+<a href={path.href} class="project" data-reveal>
+  <span class="project-top" aria-hidden="true"><Icon name={path.icon} size={22} /></span>
+  <h3>{path.title}</h3>
+  <p>{path.text}</p>
+  <span class="more">{path.action}<Icon name="arrow-right" size={16} /></span>
+</a>

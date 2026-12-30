@@ -25,8 +25,8 @@ developers, About, Roadmap, Contact and a 404 page.
 - **Agents** — `public/llms.txt` is served as plain text at the site root.
   The header's Human/Agent switch renders it in a dialog.
 - **Content** — all copy, links and project hosts live in `src/data.ts`.
-  The project hosts (`https://<host>.xian.technology`) are planned
-  destinations until `open` is set on the project. Keep availability language aligned with the workspace launch
+  The project hosts (`https://<host>.xian.technology`) run on the test
+  network. Keep availability language aligned with the workspace launch
   status.
 - **Design** — plain CSS in `src/styles/site.css` (dark and light themes,
   reduced-motion support, crossfades between pages) on top of Tailwind's
@@ -35,6 +35,21 @@ developers, About, Roadmap, Contact and a 404 page.
   progressive: `src/scripts/site.js` starts the hero canvas, the lab and the
   small interactions; every section is readable without JavaScript, and the
   contact form posts without it.
+
+## Live Network
+
+`/network` shows the network behind `XIAN_NODE_URL`. The server reads
+`/status`, `/validators`, `/bds_status` and `/blocks` from it, keeps the answer
+for a second and shares it between all visitors. The browser asks the site for
+`/network.json` every two seconds, never the node. It stops while the page is
+hidden or somebody points at a block. If the node is slow or lacks the index,
+the page shows a fallback and the token part stays.
+
+The supply, its planned split, the fee split and the starting rules are
+`SUPPLY`, `ALLOCATION`, `FEE_TENTHS` and `RULES` in `src/data.ts`. They follow
+the mainnet bundle of `xian-configs`, `xian-meta/docs/MAINNET_LAUNCH_PLAN.md`
+and the network parameters in `xian-docs-web`. Change them together. The share
+of the old holders is open until the snapshot, so the page names no number.
 
 ## Roadmap Data
 

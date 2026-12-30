@@ -38,8 +38,8 @@ export const PROJECTS: readonly Project[] = [
     summary: "Write, deploy and call contracts in the browser. Your code never leaves your machine." },
   { name: "IDE", host: "ide", icon: "square-code", audience: "builder",
     summary: "A full contract editor with compiler diagnostics, simulation and wallet deploys." },
-  { name: "Explorer", host: "explorer", icon: "scan-search", audience: "user",
-    summary: "Look up blocks, transactions, contracts and accounts." },
+  { name: "Names", host: "names", icon: "at-sign", audience: "user",
+    summary: "Give your account a name people can pay, and buy or auction names." },
   { name: "Xian Hub", host: "hub", icon: "library-big", audience: "builder",
     summary: "Curated, versioned contracts with source diffs, lint reports and ratings." },
   { name: "Governance", host: "gov", icon: "landmark", audience: "user",
@@ -52,8 +52,20 @@ export const PROJECTS: readonly Project[] = [
     summary: "Hold funds together and decide by vote what happens with them." },
 ];
 
+/** Belongs to the live network page rather than to the apps. */
+export const EXPLORER = "https://explorer.xian.technology/explorer";
+export const explorerBlock = (height: number): string => `${EXPLORER}/block/${height}`;
+
+export interface Path {
+  title: string;
+  text: string;
+  action: string;
+  href: string;
+  icon: IconName;
+}
+
 // Where a visitor goes next, by what they came for.
-export const PATHS: readonly { title: string; text: string; action: string; href: string; icon: IconName }[] = [
+export const PATHS: readonly Path[] = [
   { title: "I want to use Xian", href: "/use", icon: "wallet", action: "Get a wallet",
     text: "Pick a wallet, keep your own keys and see which apps you can use." },
   { title: "I want to build on Xian", href: "/build", icon: "square-code", action: "Start building",
@@ -194,6 +206,64 @@ export const REASONS: readonly { key: ReasonKey; title: string; text: string }[]
   { key: "govern", title: "Upgrades decided on-chain",
     text: "Validators vote on settings, contract calls, state patches and protocol upgrades. Every " +
       "node applies an approved change at the same height." },
+];
+
+/** No function of the token contract creates XIAN, so genesis is all there ever is. */
+export const SUPPLY = 111_111_111;
+
+const FOUNDATION = 1_000_000;
+const FIRST_VALIDATORS = 5;
+const VALIDATOR_BONUS = 500_000;
+
+export interface Holder {
+  name: string;
+  share: string;
+  text: string;
+}
+
+export type PartKey = "holders" | "validators" | "foundation";
+
+/** The planned genesis balances. The old network's snapshot decides how the first part splits,
+    so nobody can name its two shares yet. */
+export const ALLOCATION: readonly { key: PartKey; amount: number; holders: readonly Holder[] }[] = [
+  { key: "holders", amount: SUPPLY - FOUNDATION - FIRST_VALIDATORS * VALIDATOR_BONUS, holders: [
+    { name: "Today’s holders", share: "The balance they have",
+      text: "A snapshot of the old network carries over every address with at least 10 XIAN." },
+    { name: "Network treasury", share: "Everything that is left",
+      text: "Validators spend it by vote. A payment needs 4/5 of the voting power, then waits seven days." },
+  ] },
+  { key: "validators", amount: FIRST_VALIDATORS * VALIDATOR_BONUS, holders: [
+    { name: "First validators", share: "500,000 each, for up to five",
+      text: "It is their stake and stays locked for a year. Whoever leaves earlier loses it to the treasury." },
+  ] },
+  { key: "foundation", amount: FOUNDATION, holders: [
+    { name: "Xian Foundation", share: "1,000,000",
+      text: "Two of its three members have to approve every payment." },
+  ] },
+];
+
+/** Of the fee for the work of a transaction, in tenths. */
+export const FEE_TENTHS = { validators: 7, developers: 3 } as const;
+
+export const RULES: readonly { name: string; value: string; text: string }[] = [
+  { name: "Smallest fee", value: "0.5 XIAN",
+    text: "One XIAN pays for 500 chi of work, and a transaction uses at least 250. Sending XIAN costs about 1." },
+  { name: "Validators", value: "13 at most", text: "Each has one equal vote, whatever its stake." },
+  { name: "Stake of a validator", value: "500,000 XIAN",
+    text: "At least 100,000 is its own. Anyone can add to the rest and share the fees." },
+  { name: "Getting stake back", value: "14 days", text: "It earns nothing while it waits." },
+  { name: "Signing two blocks at once", value: "5% of the stake",
+    text: "It goes to the treasury, and the validator is shut out." },
+  { name: "Changing a rule", value: "4/5 of the votes", text: "Validators have seven days to decide." },
+];
+
+export const NETWORK_PATHS: readonly Path[] = [
+  { title: "Explorer", href: EXPLORER, icon: "scan-search", action: "Open the explorer",
+    text: "Look up every block, transaction, contract and account." },
+  { title: "Governance", href: "https://gov.xian.technology", icon: "landmark", action: "See the votes",
+    text: "Follow what validators propose and how they vote on it." },
+  { title: "Your own node", href: docs("node/"), icon: "cpu", action: "Read the guide",
+    text: "Check every block yourself, or become one of the validators." },
 ];
 
 export const PYTHON_KEEPS = [
@@ -368,6 +438,8 @@ export const SOCIAL: readonly Link[] = [
 export const GET_WALLET: Link = { label: "Get a wallet", href: "/use" };
 export const START_BUILDING: Link = { label: "Start building", href: docs("getting-started/") };
 
+export const LIVE_NETWORK: Link = { label: "Live network", href: "/network" };
+
 /** The top menu: sections of the homepage only. */
 export const NAV: readonly Link[] = [
   { label: "Why Xian", href: "/#why" },
@@ -389,8 +461,10 @@ export const FOOTER: readonly { title: string; links: readonly Link[] }[] = [
   { title: "Ecosystem", links: [
     { label: "Wallets", href: "/use" },
     ...PROJECTS.map(project => ({ label: project.name, href: projectUrl(project) })),
+    { label: "Explorer", href: EXPLORER },
   ] },
   { title: "Xian", links: [
+    LIVE_NETWORK,
     { label: "About", href: "/about" },
     { label: "Roadmap", href: "/roadmap" },
     { label: "Contact", href: "/contact" },

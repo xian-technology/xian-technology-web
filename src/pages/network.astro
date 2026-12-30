@@ -1,0 +1,66 @@
+---
+// The network as it runs, and the token that pays for it. Without a node it shows no live figures.
+import FeeFlow from "../components/FeeFlow.astro";
+import Heading from "../components/Heading.astro";
+import Icon from "../components/Icon.astro";
+import LiveNetwork from "../components/LiveNetwork.astro";
+import More from "../components/More.astro";
+import PathCard from "../components/PathCard.astro";
+import Supply from "../components/Supply.astro";
+import { docs, EXPLORER, NETWORK_PATHS, RULES } from "../data";
+import Layout from "../layouts/Layout.astro";
+import type { Network } from "../lib/network";
+import { ageOf } from "../server/network";
+import { liveNetwork } from "../server/runtime";
+
+export const prerender = false;
+
+let network: Network | undefined;
+try {
+  network = await liveNetwork();
+} catch (error) {
+  console.error("Network unavailable:", error instanceof Error ? error.message : error);
+}
+---
+
+<Layout title="Live network · Xian" main="inner"
+        description="Watch the Xian test network make blocks, and see how the XIAN token works: its supply, its fees and the rules planned for mainnet.">
+  <section class="band">
+    <div class="page-intro">
+      <h1>Watch Xian run.</h1>
+      <p>This is the test network. Its coins have no value and it can be reset at any time. Mainnet has not started.</p>
+      <div class="actions">
+        <a href={EXPLORER} class="button">Open the explorer<Icon name="arrow-up-right" size={17} /></a>
+        <a href="/use" class="button ghost">Get a wallet</a>
+      </div>
+    </div>
+    {network ? <LiveNetwork network={network} age={ageOf(network)} /> : (
+      <div class="board-fallback">
+        <h2>The live figures are unavailable right now.</h2>
+        <p>The explorer may still show the newest blocks.</p>
+      </div>
+    )}
+  </section>
+  <section id="supply" class="band">
+    <Heading title="One supply. No inflation." text="All XIAN exists from the first block of mainnet, and the token has no function to make more. This is the plan for the start." />
+    <Supply />
+  </section>
+  <section id="fees" class="band">
+    <Heading title="Fees pay the people who do the work." text="Validators earn no new coins, only fees. Whoever wrote a contract earns each time somebody uses it." />
+    <FeeFlow />
+    <p class="caption">You set a limit for each transaction. Half of what you set and don’t use is burned, so the supply can only shrink. If a transaction fails, the developers’ part goes to the validators.</p>
+    <More label="The XIAN token in detail" href={docs("concepts/xian-token.html")} />
+  </section>
+  <section id="rules" class="band">
+    <Heading title="The rules at the start." text="These settings are planned for mainnet. The test network differs in some of them, and validators can change most by vote." />
+    <dl class="rules">
+      {RULES.map(rule => <div data-reveal><dt>{rule.name}</dt><dd><b>{rule.value}</b><span>{rule.text}</span></dd></div>)}
+    </dl>
+    <More label="All settings" href={docs("reference/network-parameters.html")} />
+  </section>
+  <section class="band" aria-label="Look closer">
+    <div class="projects thirds">{NETWORK_PATHS.map(path => <PathCard path={path} />)}</div>
+  </section>
+</Layout>
+
+<script>import "../scripts/network";</script>
