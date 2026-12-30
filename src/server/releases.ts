@@ -11,7 +11,7 @@ export interface Download {
 /** The downloads under /download/, each found by its file name in the repo's latest release. */
 export const DOWNLOADS = {
   "browser-wallet": { repo: "xian-wallet-browser", file: /\/xian-wallet-extension-[\w.-]+\.zip$/ },
-  "android-wallet": { repo: "xian-wallet-mobile", file: /\/[\w.-]+\.apk$/ },
+  "android-wallet": { repo: "xian-wallet-app", file: /\/[\w.-]+\.apk$/ },
 } as const satisfies Record<string, Download>;
 
 export type DownloadName = keyof typeof DOWNLOADS;
