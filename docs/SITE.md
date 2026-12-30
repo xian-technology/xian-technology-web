@@ -12,13 +12,14 @@ developers, About, Roadmap, Contact and a 404 page.
 - **Paths** — under the hero, visitors choose between `/use` (wallets,
   installation, user apps), `/build` (workflow, tools, builder apps, guides)
   and `/llms.txt` for agents.
-- **Wallet download** — `/download/browser-wallet` and `/download/android-wallet`
-  redirect to the extension archive and the APK in the latest releases of
-  `xian-wallet-browser` and `xian-wallet-app`. Each release must hold exactly
-  one matching file (`xian-wallet-extension-*.zip`, `*.apk`); GitHub’s "latest"
-  skips pre-releases. The iOS and desktop link opens the build guide. The lookup uses GitHub's
-  public API, is cached for ten minutes and falls back to the release page, so
-  the server needs outbound HTTPS to `api.github.com` for the direct download.
+- **Wallet downloads** — The browser extension uses its own GitHub release.
+  The Android, Windows, macOS and Linux downloads share one lookup of the latest
+  stable wallet app release. The server caches each repository’s response for
+  ten minutes. Each link requires exactly one asset in the right repository
+  and tag. Desktop filenames also have to match the version, architecture and
+  format. Missing or ambiguous files and API errors lead to the release page.
+  Allow outbound HTTPS to `api.github.com`. Keep the signing notice above the
+  downloads up to date if the publisher or notarization status changes.
 - **Live lab** — runs the token contract in the browser through the
   published `@xian-tech/vm` npm package (served from `public/vm/`, driven by
   `public/js/lab/`). Execution is local: no signatures, consensus or fees.

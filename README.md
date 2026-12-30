@@ -39,7 +39,9 @@ flowchart LR
 | `/build` | workflow, tools and guides for developers |
 | `/network` | the newest blocks of a network, the XIAN supply, fees and the rules planned for mainnet |
 | `/about`, `/roadmap`, `/contact` | the team, planned work and a contact form |
-| `/download/browser-wallet`, `/download/android-wallet` | the newest wallet release |
+| `/download/browser-wallet`, `/download/android-wallet` | extension ZIP and signed Android APK |
+| `/download/windows-wallet`, `/download/macos-wallet` | Windows x64 installer and universal macOS DMG |
+| `/download/linux-wallet`, `/download/linux-wallet-deb` | Linux x64 AppImage and Debian package |
 | `/llms.txt` | the site as plain text for AI agents |
 
 All text, links and project addresses are in `src/data.ts`.

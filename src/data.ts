@@ -96,17 +96,24 @@ export const latestRelease = (repo: string): string => `${GITHUB}/${repo}/releas
 export const BROWSER_WALLET_DOWNLOAD = "/download/browser-wallet";
 export const ANDROID_WALLET_DOWNLOAD = "/download/android-wallet";
 
+export const DESKTOP_DOWNLOADS = [
+  { label: "Windows", platform: "x64", format: "EXE", href: "/download/windows-wallet" },
+  { label: "macOS", platform: "14+ · Apple Silicon and Intel", format: "DMG", href: "/download/macos-wallet" },
+  { label: "Linux", platform: "x64", format: "AppImage", href: "/download/linux-wallet" },
+  { label: "Linux", platform: "x64 · Debian and Ubuntu", format: "DEB", href: "/download/linux-wallet-deb" },
+] as const;
+
 export const WALLETS: readonly Wallet[] = [
   { id: "browser-wallet", name: "Browser wallet", icon: "puzzle", platform: "Chrome and other Chromium browsers, version 123 or newer",
     summary: "The easiest start. Send and receive, connect to apps and approve every request yourself.",
     guide: docs("tools/xian-wallet-browser.html"),
     get: [{ label: "Get the extension", href: BROWSER_WALLET_DOWNLOAD, icon: "download" }] },
   { id: "mobile-wallet", name: "Wallet app", icon: "smartphone", platform: "Android, iOS 16.4+, Windows, macOS 14+ and Linux",
-    summary: "Use your accounts on a phone or computer. Download the Android app or build the iOS and desktop apps from source.",
+    summary: "Use the same accounts on your phone and computer. Download the app or build it from source for iOS.",
     guide: docs("tools/xian-wallet-app.html"),
     get: [
       { label: "Android", href: ANDROID_WALLET_DOWNLOAD, icon: "download" },
-      { label: "Build for iOS or desktop", href: docs("tools/xian-wallet-app.html#install-or-build"), icon: "arrow-up-right" },
+      { label: "Desktop", href: "#desktop-wallet", icon: "arrow-right" },
     ] },
   { id: "terminal-wallet", name: "Terminal wallet", icon: "terminal", platform: "macOS and Linux, with Python 3.14 and uv",
     summary: "For the command line. An agent can prepare a transfer while you keep the key and approve it.",
@@ -135,7 +142,7 @@ export const WALLET_FAQ: readonly { question: string; answer: string }[] = [
       "Private XIAN, and an account whose keys you changed, also need an encrypted backup file." },
   { question: "Can I use one account in several wallets?",
     answer: "Yes, if it was made from a recovery phrase. The same phrase and account number restore the " +
-      "same address in the browser, mobile and terminal wallets." },
+      "same address in the browser, mobile, desktop and terminal wallets." },
   { question: "How do I update the browser wallet?",
     answer: "It doesn’t update itself. Export an encrypted backup under Settings → Backup, download the " +
       "new version, replace the files in the same folder and press reload on the extensions page." },

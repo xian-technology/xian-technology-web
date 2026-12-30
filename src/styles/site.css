@@ -571,6 +571,17 @@ html.dark { background: #0b0b0d; color-scheme: dark }
 .wallet .code.text pre { padding: 16px 52px 16px 18px }
 .wallet .word { white-space: nowrap }
 .wallet .more { font-size: 15px }
+#desktop-wallet { scroll-margin-top: 96px }
+#desktop-wallet .more { margin-top: 18px }
+.desktop-downloads { border-top: 1px solid var(--line) }
+.desktop-downloads a {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  min-height: 76px; padding: 14px 0; border-bottom: 1px solid var(--line);
+  font-weight: 650; transition: border-color .2s, color .2s;
+}
+.desktop-downloads a:is(:hover, :focus-visible) { color: var(--seal); border-color: var(--seal) }
+.desktop-downloads small { display: block; color: var(--muted); font-size: 14px; font-weight: 450 }
+.desktop-downloads span:last-child { display: inline-flex; gap: 12px; align-items: center; font-size: 15px }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start }
 .split > div > p { color: var(--muted); max-width: 440px }
 .split .button { margin-top: 28px }

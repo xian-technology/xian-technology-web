@@ -10,7 +10,7 @@ export const GET: APIRoute = async ({ params, redirect }) => {
   const name = params.wallet ?? "";
   if (!isDownload(name)) return new Response(null, { status: 404 });
   try {
-    return redirect(await walletFile[name](), 302);
+    return redirect(await walletFile(name), 302);
   } catch (error) {
     console.error(`Download of ${name} unavailable:`, error instanceof Error ? error.message : error);
     return redirect(latestRelease(DOWNLOADS[name].repo), 302);

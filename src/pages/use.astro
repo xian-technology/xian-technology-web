@@ -2,10 +2,11 @@
 // For people who want to use Xian: get a wallet first, then see the apps.
 import Heading from "../components/Heading.astro";
 import Icon from "../components/Icon.astro";
+import More from "../components/More.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Questions from "../components/Questions.astro";
 import WalletCard from "../components/WalletCard.astro";
-import { BROWSER_WALLET_DOWNLOAD, GET_WALLET, INSTALL_STEPS, PROJECTS, WALLETS, WALLET_FAQ } from "../data";
+import { BROWSER_WALLET_DOWNLOAD, DESKTOP_DOWNLOADS, GET_WALLET, latestRelease, INSTALL_STEPS, PROJECTS, WALLETS, WALLET_FAQ } from "../data";
 import Layout from "../layouts/Layout.astro";
 
 const number = (n: number) => String(n).padStart(2, "0");
@@ -22,6 +23,21 @@ const number = (n: number) => String(n).padStart(2, "0");
   <section id="wallets" class="band">
     <h2>Pick your wallet</h2>
     <div class="projects thirds">{WALLETS.map((wallet, i) => <WalletCard wallet={wallet} suggested={i === 0} />)}</div>
+  </section>
+  <section id="desktop-wallet" class="split band">
+    <div>
+      <h2>Desktop wallet</h2>
+      <p>Windows and Linux packages are unsigned. The macOS app has an ad hoc signature and is not notarized. Your system may warn you or block installation.</p>
+      <More label="Release notes and checksums" href={latestRelease("xian-wallet-app")} />
+    </div>
+    <div class="desktop-downloads">
+      {DESKTOP_DOWNLOADS.map(({ label, platform, format, href }) => (
+        <a href={href} aria-label={`Download ${label} ${format} for ${platform}`}>
+          <span>{label}<small>{platform}</small></span>
+          <span>{format}<Icon name="download" size={18} /></span>
+        </a>
+      ))}
+    </div>
   </section>
   <section id="install" class="split band">
     <div>

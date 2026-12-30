@@ -107,6 +107,16 @@ describe("pages", () => {
     }
   });
 
+  it("links each desktop format and explains the signing limitations before installation", () => {
+    const page = html["/use"]!;
+    for (const route of ["windows-wallet", "macos-wallet", "linux-wallet", "linux-wallet-deb"]) {
+      expect(page).toContain(`href="/download/${route}"`);
+      expect(GUIDE).toContain(`https://xian.technology/download/${route}`);
+    }
+    expect(page).toMatch(/Windows[^.]*unsigned/);
+    expect(page).toMatch(/macOS[^.]*not notarized/);
+  });
+
   it("gives every public page a canonical address, and leaves the 404 page out", async () => {
     const map = await (await sitemap({ site: new URL("https://xian.technology") } as Parameters<typeof sitemap>[0])).text();
     for (const route of Object.keys(PAGES).filter(route => route !== "/404")) {
