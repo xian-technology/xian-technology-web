@@ -43,12 +43,12 @@
 
 ## Agent tools
 
-- [MCP server](https://docs.xian.technology/tools/mcp-server.html): wallets, reads, simulations, submissions and DEX events for MCP clients.
+- [MCP server](https://docs.xian.technology/tools/mcp-server.html): connect an MCP client to `https://mcp.xian.technology` (Streamable HTTP) for balances, contracts, blocks, simulations, DEX quotes and Hub packages of the test network.
 - [Contract guide](https://github.com/xian-technology/xian-ai-guides/blob/main/contracting-guide.md): the language rules and patterns for writing contracts.
 - [Agent skills](https://github.com/xian-technology/xian-ai-skills): install-ready skills for coding agents, starting with the contract skill (xian-contract-skill) for writing, reviewing and testing contracts, plus node, wallet, SDK and DEX skills.
 - [Source repositories](https://github.com/xian-technology)
 
-Run the MCP server locally. Set `XIAN_MCP_MODE=public` for inspection: it then offers no tool that handles a key. Never request private keys in chat. Get explicit permission before signing or submitting a transaction.
+The public MCP server only reads and offers no tool that handles a key. To create accounts, sign or send, run the server locally. Never request private keys in chat. Get explicit permission before signing or submitting a transaction.
 
 ## Ecosystem
 

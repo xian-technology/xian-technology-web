@@ -92,6 +92,13 @@ describe("pages", () => {
     for (const amount of ["12,5", "1.2.3", "1e5", "ten", ".", "-"]) expect(amount).not.toMatch(pattern);
   });
 
+  it("tells agents the address of the MCP server, on the page and in llms.txt", () => {
+    for (const text of [html["/"]!, GUIDE]) {
+      expect(text).toContain("https://mcp.xian.technology");
+      expect(text).not.toMatch(/MCP server runs on your computer|Run the MCP server locally/);
+    }
+  });
+
   it("offers every wallet with its guide, on the page and in llms.txt", () => {
     const page = html["/use"]!.replace(/<\/?span[^>]*>/g, ""); // a command is split into words
     for (const wallet of WALLETS) {

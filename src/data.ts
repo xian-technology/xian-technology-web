@@ -397,7 +397,7 @@ export const AGENT_RESOURCES: readonly { title: string; href: string; icon: Icon
   { title: "llms.txt", href: "/llms.txt", icon: "file-text",
     text: "A plain-text map of Xian and every resource below." },
   { title: "MCP server", href: docs("tools/mcp-server.html"), icon: "plug-zap",
-    text: "Query chains, inspect contracts and draft transactions from any MCP client." },
+    text: "Connect your assistant to https://mcp.xian.technology and ask about the test network." },
   { title: "Contract guide", href: `${GITHUB}/xian-ai-guides/blob/main/contracting-guide.md`,
     icon: "book-open-text", text: "The language rules and patterns an agent needs to write contracts." },
   { title: "Agent skills", href: `${GITHUB}/xian-ai-skills`, icon: "sparkles",
