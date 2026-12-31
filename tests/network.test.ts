@@ -41,6 +41,19 @@ describe("reading the network", () => {
     expect(calls.every(call => call.startsWith("http://node.example/"))).toBe(true);
   });
 
+  it("measures a fresh chain from the first validator block, excluding the genesis allocation", async () => {
+    const genesis = { height: 0, tx_count: 1, block_time_iso: "1970-01-01T00:00:00Z" };
+    const read = (...heights: number[]) => loadNetwork("http://node.example", node({
+      ...answers(), "/blocks/limit=48": [...heights.map(height => block(height)), genesis],
+    }).fetcher);
+
+    const network = await read(2, 1);
+    expect(network.secondsPerBlock).toBe(1);
+    expect(network.blocks.map(item => item.height)).toEqual([2, 1]);
+    expect((await read(1)).secondsPerBlock).toBe(0);
+    await expect(read()).rejects.toThrow(/no blocks/);
+  });
+
   it("tells the age of the newest block, also of the only one", async () => {
     const network = await loadNetwork("http://node.example", node({ ...answers(), "/blocks/limit=48": [block(HEIGHT)] }).fetcher);
     expect(network.secondsPerBlock).toBe(0);

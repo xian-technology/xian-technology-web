@@ -37,7 +37,8 @@ export async function loadNetwork(node: string, fetcher: Fetch = fetch): Promise
   const [status, validators, index, indexed] = await Promise.all([
     get("/status"), get("/validators"), query("/bds_status"), query(`/blocks/limit=${BLOCKS}`),
   ]);
-  const blocks = (indexed as IndexedBlock[]).map(shown);
+  // BDS records the genesis allocation at height zero with a Unix epoch timestamp.
+  const blocks = (indexed as IndexedBlock[]).filter(block => block.height > 0).map(shown);
   if (!blocks.length) throw new Error("The node has no blocks yet.");
   const span = seconds(blocks[0]!) - seconds(blocks.at(-1)!);
   return {
