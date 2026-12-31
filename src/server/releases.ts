@@ -13,7 +13,7 @@ function desktop(suffix: string) {
 }
 
 export const DOWNLOADS = {
-  "browser-wallet": { repo: BROWSER, matches: (name: string) => /^xian-wallet-extension-[\w.-]+\.zip$/.test(name) },
+  "browser-wallet": { repo: BROWSER, matches: (name: string, version: string) => name === `xian-wallet-extension-${version}.zip` },
   "android-wallet": { repo: APP, matches: (name: string) => /^[\w.-]+\.apk$/.test(name) },
   "windows-wallet": desktop("windows-x64.exe"),
   "macos-wallet": desktop("macos-universal.dmg"),
@@ -23,6 +23,11 @@ export const DOWNLOADS = {
 
 export type DownloadName = keyof typeof DOWNLOADS;
 export const isDownload = (name: string): name is DownloadName => Object.hasOwn(DOWNLOADS, name);
+
+function isReleaseApk(file: string, version: string): boolean {
+  // The renamed repository still serves older wallet-X.Y.Z.apk assets.
+  return file === `xian-wallet-app-${version}.apk` || /^wallet-\d+\.\d+\.\d+\.apk$/.test(file);
+}
 
 async function latestAssets(repo: string, fetcher: Fetch) {
   const response = await fetcher(`https://api.github.com/repos/xian-technology/${repo}/releases/latest`, {
@@ -51,6 +56,9 @@ export function createWalletFile(fetcher: Fetch = fetch) {
     const { urls, prefix, version } = await latest[repo]();
     const files = urls.filter(url => matches(url.slice(prefix.length), version));
     if (files.length !== 1) throw new Error(`The latest ${repo} release has ${files.length} matching files for ${name} instead of one.`);
+    if (name === "android-wallet" && !isReleaseApk(files[0]!.slice(prefix.length), version)) {
+      throw new Error(`Unexpected Android package for ${repo} ${version}.`);
+    }
     return files[0]!;
   };
 }

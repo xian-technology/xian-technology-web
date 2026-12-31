@@ -26,6 +26,15 @@ describe("wallet releases", () => {
     await expect(latestFile("android-wallet", release(apk))).resolves.toBe(apk);
   });
 
+  it.each([
+    ["browser-wallet", BROWSER, "xian-wallet-extension-1.2.2.zip"],
+    ["browser-wallet", BROWSER, "xian-wallet-extension-1.2.3-debug.zip"],
+    ["android-wallet", APP, "xian-wallet-app-1.2.2.apk"],
+    ["android-wallet", APP, "app-release-unsigned.apk"],
+  ] as const)("falls back for a mismatched %s archive at %s/%s", async (name, base, file) => {
+    await expect(latestFile(name, release(`${base}/${file}`))).rejects.toThrow();
+  });
+
   it("fails without exactly one file, so the visitor gets the release page", async () => {
     const android = "android-wallet";
     await expect(latestFile(android, release(`${APP}/xian-wallet-app-1.2.3-android-export.tar.gz`))).rejects.toThrow(/0 matching/);

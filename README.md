@@ -44,6 +44,10 @@ flowchart LR
 | `/download/linux-wallet`, `/download/linux-wallet-deb` | Linux x64 AppImage and Debian package |
 | `/llms.txt` | the site as plain text for AI agents |
 
+The download links check current wallet filenames against the stable release
+version. Android also accepts the older `wallet-X.Y.Z.apk` naming scheme.
+If the expected file is missing or ambiguous, the site opens the release page.
+
 All text, links and project addresses are in `src/data.ts`.
 [docs/SITE.md](docs/SITE.md) describes each part.
 
