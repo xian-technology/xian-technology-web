@@ -6,7 +6,7 @@ import More from "../components/More.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Questions from "../components/Questions.astro";
 import WalletCard from "../components/WalletCard.astro";
-import { BROWSER_WALLET_DOWNLOAD, DESKTOP_DOWNLOADS, GET_WALLET, latestRelease, INSTALL_STEPS, PROJECTS, WALLETS, WALLET_FAQ } from "../data";
+import { BROWSER_WALLET_DOWNLOAD, DESKTOP_DOWNLOADS, docs, GET_WALLET, latestRelease, INSTALL_STEPS, PROJECTS, WALLETS, WALLET_FAQ } from "../data";
 import Layout from "../layouts/Layout.astro";
 
 const number = (n: number) => String(n).padStart(2, "0");
@@ -28,6 +28,8 @@ const number = (n: number) => String(n).padStart(2, "0");
     <div>
       <h2>Desktop wallet</h2>
       <p>Windows and Linux packages are unsigned. The macOS app has an ad hoc signature and is not notarized. Your system may warn you or block installation.</p>
+      <p>On Linux, allow the AppImage to run in its file properties before you open it.</p>
+      <More label="Help for Linux" href={docs("tools/xian-wallet-app.html#start-the-wallet-on-linux")} />
       <More label="Release notes and checksums" href={latestRelease("xian-wallet-app")} />
     </div>
     <div class="desktop-downloads">
