@@ -70,6 +70,27 @@ describe("reading the network", () => {
     await expect(loadNetwork("http://node.example", async () => new Response("", { status: 429 }))).rejects.toThrow(/429/);
   });
 
+  it.each([
+    ["unavailable index", "/bds_status", { db_status: "error", indexed: { indexed_tx_count: null } }],
+    ["missing count", "/bds_status", { db_status: "ok", indexed: { indexed_tx_count: null } }],
+    ["contradictory status", "/status", { result: { node_info: { network: "test-1" } }, error: { code: -1 } }],
+    ["stale count on outage", "/bds_status", { db_status: "error", indexed: { indexed_tx_count: 7 } }],
+    ["negative count", "/bds_status", { db_status: "ok", indexed: { indexed_tx_count: -1 } }],
+    ["rounded count", "/bds_status", { db_status: "ok", indexed: { indexed_tx_count: 2 ** 53 } }],
+    ["missing validators", "/validators", { result: { total: 0 } }],
+    ["wrong validator type", "/validators", { result: { total: true } }],
+    ["wrong network type", "/status", { result: { node_info: { network: 1 } } }],
+    ["missing network name", "/status", { result: { node_info: { network: "" } } }],
+    ["malformed validator count", "/validators", { result: { total: "1.5" } }],
+    ["missing timestamp", "/blocks/limit=48", [{ ...block(HEIGHT), block_time_iso: null }]],
+    ["missing transaction count", "/blocks/limit=48", [{ ...block(HEIGHT), tx_count: null }]],
+    ["gap", "/blocks/limit=48", [block(HEIGHT), block(HEIGHT - 2)]],
+    ["duplicate", "/blocks/limit=48", [block(HEIGHT), block(HEIGHT)]],
+  ] as const)("keeps %s out of the live figures", async (_, route, reply) => {
+    const { fetcher } = node({ ...answers(), [route]: reply });
+    await expect(loadNetwork("http://node.example", fetcher)).rejects.toThrow();
+  });
+
   it("asks nobody without an address", async () => {
     const { calls, fetcher } = node();
     await expect(loadNetwork(nodeUrl({}), fetcher)).rejects.toThrow(/XIAN_NODE_URL/);
