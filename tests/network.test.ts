@@ -2,7 +2,7 @@ import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { describe, expect, it } from "vitest";
 import LiveNetwork from "../src/components/LiveNetwork.astro";
 import { ALLOCATION, SUPPLY } from "../src/data";
-import { blockLabel, newer, pulse } from "../src/lib/network";
+import { blockLabel, blockUpdate, pulse, validatorLabel } from "../src/lib/network";
 import { ageOf, loadNetwork } from "../src/server/network";
 import { nodeUrl } from "../src/server/settings";
 
@@ -94,12 +94,25 @@ describe("showing the network", () => {
     ]);
   });
 
-  it("adds only blocks it has not shown, oldest first", () => {
+  it("appends only new blocks and replaces the row after a reset or chain change", () => {
     const blocks = [5, 4, 3].map(height => ({ height, transactions: 0, time: "" }));
-    expect(newer(blocks, 3).map(({ height }) => height)).toEqual([4, 5]);
-    expect(newer(blocks, 5)).toEqual([]);
-    // The network was reset: its heights start again, so everything is new.
-    expect(newer(blocks, 900).map(({ height }) => height)).toEqual([3, 4, 5]);
+    const current = { name: "dev-1", blocks };
+    const plan = (height: number, name = "dev-1") => blockUpdate(current, { name, height });
+    expect(plan(3)).toEqual({ reset: false, arriving: [blocks[1], blocks[0]] });
+    expect(plan(5)).toEqual({ reset: false, arriving: [] });
+    const restart = { reset: true, arriving: [...blocks].reverse() };
+    expect(plan(900)).toEqual(restart);
+    expect(plan(5, "old-chain")).toEqual(restart);
+  });
+
+  it("starts polling with the age and validator label rendered by the server", async () => {
+    const network = await loadNetwork("http://node.example", node().fetcher);
+    const html = await (await AstroContainer.create()).renderToString(LiveNetwork, { props: { network, age: 35 } });
+    expect(html).toContain('data-age="35"');
+    expect(html).toContain('Last block 35 seconds ago');
+    expect(html).toContain('data-live="validator-label"');
+    expect(validatorLabel(1)).toBe("validator runs");
+    expect(validatorLabel(4)).toBe("validators run");
   });
 
   it("draws the blocks with the newest last, each linked to the explorer", async () => {

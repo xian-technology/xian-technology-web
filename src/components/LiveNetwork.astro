@@ -1,7 +1,7 @@
 ---
 // The newest blocks of the network and its figures. The script on the page keeps them current.
 import { explorerBlock } from "../data";
-import { blockLabel, PAUSE_SECONDS, pulse, whole, type Block, type Network } from "../lib/network";
+import { blockLabel, PAUSE_SECONDS, pulse, validatorLabel, whole, type Block, type Network } from "../lib/network";
 
 interface Props {
   network: Network;
@@ -14,7 +14,7 @@ const newest = network.blocks[0]!;
 const oldestFirst: Block[] = [...network.blocks].reverse();
 ---
 
-<div class="live-network" data-height={newest.height}>
+<div class="live-network" data-height={newest.height} data-age={age}>
   <p class="pulse">
     <span class:list={["dot", { paused: age >= PAUSE_SECONDS }]} data-dot></span>
     <span data-pulse>{pulse(age)}</span>
@@ -29,6 +29,6 @@ const oldestFirst: Block[] = [...network.blocks].reverse();
     <div><dt data-live="height">{whole(newest.height)}</dt><dd>is the newest block. A block is final as soon as it is there.</dd></div>
     <div><dt data-live="pace">{network.secondsPerBlock.toFixed(1)} s</dt><dd>from one block to the next, on average.</dd></div>
     <div><dt data-live="transactions">{whole(network.transactions)}</dt><dd>transactions since the first block.</dd></div>
-    <div><dt data-live="validators">{whole(network.validators)}</dt><dd>{network.validators === 1 ? "validator runs" : "validators run"} this test network. Mainnet starts with up to five.</dd></div>
+    <div><dt data-live="validators">{whole(network.validators)}</dt><dd><span data-live="validator-label">{validatorLabel(network.validators)}</span> this test network. Mainnet starts with up to five.</dd></div>
   </dl>
 </div>

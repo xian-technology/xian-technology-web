@@ -38,8 +38,12 @@ export function pulse(age: number): string {
 export const blockLabel = ({ height, transactions }: Block): string =>
   `Block ${whole(height)}, ${transactions === 0 ? "no transactions" : plural(transactions, "transaction")}`;
 
-/** The blocks after `shown`, oldest first. A network that was reset starts again below it. */
-export function newer(blocks: readonly Block[], shown: number): Block[] {
-  const reset = blocks[0]!.height < shown;
-  return blocks.filter(({ height }) => reset || height > shown).reverse();
+export const validatorLabel = (count: number): string =>
+  count === 1 ? "validator runs" : "validators run";
+
+/** A different chain or a reset invalidates all previously displayed blocks. */
+export function blockUpdate(network: Pick<Network, "name" | "blocks">, shown: { name: string; height: number }) {
+  const reset = network.name !== shown.name || network.blocks[0]!.height < shown.height;
+  const arriving = network.blocks.filter(block => reset || block.height > shown.height).reverse();
+  return { reset, arriving };
 }

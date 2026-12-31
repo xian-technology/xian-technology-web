@@ -1,7 +1,7 @@
 // Adds each new block to the row and keeps the figures current. The page is complete without it.
 
 import { explorerBlock } from "../data";
-import { blockLabel, newer, PAUSE_SECONDS, pulse, whole, type Block, type Pulse } from "../lib/network";
+import { blockLabel, blockUpdate, PAUSE_SECONDS, pulse, validatorLabel, whole, type Block, type Pulse } from "../lib/network";
 
 const EVERY_MS = 2000;
 const root = document.querySelector<HTMLElement>(".live-network");
@@ -9,16 +9,15 @@ if (root) follow(root);
 
 function follow(root: HTMLElement): void {
   const row = root.querySelector<HTMLElement>(".blocks")!;
-  const kept = row.childElementCount;
-  let shown = Number(root.dataset.height);
-  let newestAt = performance.now();
+  let shown = { name: root.querySelector('[data-live="name"]')!.textContent, height: Number(root.dataset.height) };
+  let newestAt = performance.now() - Number(root.dataset.age) * 1000;
 
   const figure = (name: string, value: string) => {
     const element = root.querySelector(`[data-live="${name}"]`)!;
     if (element.textContent !== value) element.textContent = value;
   };
 
-  const add = (block: Block) => {
+  const add = (block: Block, kept: number) => {
     const link = document.createElement("a");
     link.href = explorerBlock(block.height);
     link.className = "block arriving";
@@ -45,10 +44,12 @@ function follow(root: HTMLElement): void {
     figure("pace", `${network.secondsPerBlock.toFixed(1)} s`);
     figure("transactions", whole(network.transactions));
     figure("validators", whole(network.validators));
-    const blocks = newer(network.blocks, shown);
-    shown = network.blocks[0]!.height;
-    // One after the other, the way they were made, and done before the next answer.
-    blocks.forEach((block, i) => setTimeout(add, (i * EVERY_MS) / blocks.length, block));
+    figure("validator-label", validatorLabel(network.validators));
+    const { reset, arriving } = blockUpdate(network, shown);
+    if (reset) row.replaceChildren();
+    shown = { name: network.name, height: network.blocks[0]!.height };
+    // Finish the arrivals before the next poll. The row grows with a new chain.
+    arriving.forEach((block, i) => setTimeout(add, (i * EVERY_MS) / arriving.length, block, network.blocks.length));
   };
 
   // The row stands still for whoever points at a block, and nobody asks for a hidden page.
