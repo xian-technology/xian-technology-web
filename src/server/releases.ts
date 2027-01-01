@@ -25,8 +25,11 @@ export type DownloadName = keyof typeof DOWNLOADS;
 export const isDownload = (name: string): name is DownloadName => Object.hasOwn(DOWNLOADS, name);
 
 function isReleaseApk(file: string, version: string): boolean {
-  // The renamed repository still serves older wallet-X.Y.Z.apk assets.
-  return file === `xian-wallet-app-${version}.apk` || /^wallet-\d+\.\d+\.\d+\.apk$/.test(file);
+  // Every historical filename must still agree with the release tag.
+  return file === `xian-wallet-app-${version}-android.apk`
+    || file === `xian-wallet-app-${version}.apk`
+    || file === `xian-wallet-mobile-${version}.apk`
+    || file === `wallet-${version}.apk`;
 }
 
 async function latestAssets(repo: string, fetcher: Fetch) {

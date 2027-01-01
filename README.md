@@ -45,7 +45,9 @@ flowchart LR
 | `/llms.txt` | the site as plain text for AI agents |
 
 The download links check current wallet filenames against the stable release
-version. Android also accepts the older `wallet-X.Y.Z.apk` naming scheme.
+version. Android looks for `xian-wallet-app-X.Y.Z-android.apk`. Older
+`xian-wallet-app-X.Y.Z.apk`, `xian-wallet-mobile-X.Y.Z.apk` and
+`wallet-X.Y.Z.apk` files must also match the release version.
 If the expected file is missing or ambiguous, the site opens the release page.
 
 All text, links and project addresses are in `src/data.ts`.
@@ -104,11 +106,11 @@ Limits, a pause and switches with an invalid value fall back to the defaults.
 ## Updating the Contract Lab
 
 The lab runs the published `@xian-tech/vm` package from a copy in `public/vm/`, so a build
-needs no separate VM. To update it, choose the release that matches the target node. This
-example uses 0.3.3.
+needs no separate VM. To update it, set `VM_VERSION` to the published version
+that matches the target node.
 
 ```bash
-npm install --save-dev --save-exact @xian-tech/vm@0.3.3
+npm install --save-dev --save-exact "@xian-tech/vm@${VM_VERSION:?choose a published VM version}"
 npm run sync:vm
 npm test
 ```

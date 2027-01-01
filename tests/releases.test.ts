@@ -21,15 +21,37 @@ describe("wallet releases", () => {
     expect(app.mock.calls[0]![0]).toBe("https://api.github.com/repos/xian-technology/xian-wallet-app/releases/latest");
   });
 
-  it("accepts an older APK filename in the renamed repository", async () => {
-    const apk = `${APP}/wallet-0.8.0.apk`;
+  it("selects the signed Android APK beside the Expo export", async () => {
+    const prefix = "https://github.com/xian-technology/xian-wallet-app/releases/download/v0.10.0";
+    const apk = `${prefix}/xian-wallet-app-0.10.0-android.apk`;
+    const fetcher = answering({
+      tag_name: "v0.10.0",
+      assets: [
+        { browser_download_url: `${prefix}/xian-wallet-app-0.10.0-android-export.tar.gz` },
+        { browser_download_url: apk },
+      ],
+    });
+    await expect(latestFile("android-wallet", fetcher)).resolves.toBe(apk);
+  });
+
+  it.each([
+    "xian-wallet-app-1.2.3-android.apk",
+    "xian-wallet-app-1.2.3.apk",
+    "xian-wallet-mobile-1.2.3.apk",
+    "wallet-1.2.3.apk",
+  ])("accepts the matching release APK %s", async file => {
+    const apk = `${APP}/${file}`;
     await expect(latestFile("android-wallet", release(apk))).resolves.toBe(apk);
   });
 
   it.each([
     ["browser-wallet", BROWSER, "xian-wallet-extension-1.2.2.zip"],
     ["browser-wallet", BROWSER, "xian-wallet-extension-1.2.3-debug.zip"],
+    ["android-wallet", APP, "xian-wallet-app-1.2.2-android.apk"],
     ["android-wallet", APP, "xian-wallet-app-1.2.2.apk"],
+    ["android-wallet", APP, "xian-wallet-mobile-1.2.2.apk"],
+    ["android-wallet", APP, "wallet-1.2.2.apk"],
+    ["android-wallet", APP, "xian-wallet-app-1.2.3-android-export.apk"],
     ["android-wallet", APP, "app-release-unsigned.apk"],
   ] as const)("falls back for a mismatched %s archive at %s/%s", async (name, base, file) => {
     await expect(latestFile(name, release(`${base}/${file}`))).rejects.toThrow();
@@ -65,7 +87,7 @@ describe("desktop downloads", () => {
 
   it("uses one release lookup for desktop and Android, even during concurrent downloads", async () => {
     const urls = Object.values(desktop).map(asset);
-    const apk = APP + "/xian-wallet-app-1.2.3.apk";
+    const apk = asset("android.apk");
     const fetcher = vi.fn(release(...urls, apk, APP + "/SHA256SUMS", asset("windows-arm64.exe")));
     const download = createWalletFile(fetcher);
     await Promise.all(Object.entries(desktop).map(async ([route, suffix]) => {
