@@ -572,7 +572,8 @@ html.dark { background: #0b0b0d; color-scheme: dark }
 .wallet .word { white-space: nowrap }
 .wallet .more { font-size: 15px }
 #desktop-wallet { scroll-margin-top: 96px }
-#desktop-wallet .more { margin-top: 18px }
+#desktop-wallet p + p { margin-top: 14px }
+#desktop-wallet .more { display: flex; width: fit-content; margin-top: 18px }
 .desktop-downloads { border-top: 1px solid var(--line) }
 .desktop-downloads a {
   display: flex; justify-content: space-between; align-items: center; gap: 12px;

@@ -99,8 +99,8 @@ export const ANDROID_WALLET_DOWNLOAD = "/download/android-wallet";
 export const DESKTOP_DOWNLOADS = [
   { label: "Windows", platform: "x64", format: "EXE", href: "/download/windows-wallet" },
   { label: "macOS", platform: "14+ · Apple Silicon and Intel", format: "DMG", href: "/download/macos-wallet" },
-  { label: "Linux", platform: "x64", format: "AppImage", href: "/download/linux-wallet" },
-  { label: "Linux", platform: "x64 · Debian and Ubuntu", format: "DEB", href: "/download/linux-wallet-deb" },
+  { label: "Linux", platform: "x64 · Debian, Ubuntu and Linux Mint", format: "DEB", href: "/download/linux-wallet-deb" },
+  { label: "Linux", platform: "x64 · Other systems", format: "AppImage", href: "/download/linux-wallet" },
 ] as const;
 
 export const WALLETS: readonly Wallet[] = [

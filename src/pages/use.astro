@@ -28,7 +28,7 @@ const number = (n: number) => String(n).padStart(2, "0");
     <div>
       <h2>Desktop wallet</h2>
       <p>Windows and Linux packages are unsigned. The macOS app has an ad hoc signature and is not notarized. Your system may warn you or block installation.</p>
-      <p>On Linux, allow the AppImage to run in its file properties before you open it.</p>
+      <p>On Debian, Ubuntu and Linux Mint, open the DEB file to install the wallet. The AppImage only starts after you allow it to run in its file properties.</p>
       <More label="Help for Linux" href={docs("tools/xian-wallet-app.html#start-the-wallet-on-linux")} />
       <More label="Release notes and checksums" href={latestRelease("xian-wallet-app")} />
     </div>

@@ -120,6 +120,8 @@ describe("pages", () => {
       expect(page).toContain(`href="/download/${route}"`);
       expect(GUIDE).toContain(`https://xian.technology/download/${route}`);
     }
+    // The package opens with a click, the AppImage only once it may run.
+    expect(page.indexOf("/download/linux-wallet-deb")).toBeLessThan(page.indexOf('/download/linux-wallet"'));
     expect(page).toMatch(/Windows[^.]*unsigned/);
     expect(page).toMatch(/macOS[^.]*not notarized/);
   });
